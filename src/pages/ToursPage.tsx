@@ -1,28 +1,20 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent } from "react"
 import interactiveTourMap from "../assets/sri-lanka-interactive-tour-map.png"
 import toursHeroImage from "../assets/tours-hero-tea-country.jpg"
+import PlacesToExperience from "../components/PlacesToExperience"
+import SriLankaTravelGuide from "../components/SriLankaTravelGuide"
+import TourPicker, { type Tour } from "../components/TourPicker"
 import "../styles/tours-about.css"
 
-type Tour = { title:string; days:string; price:string; type:string; img:string; highlights:string[]; description:string; bestFor:string; rating:string; reviews:number }
 type ToursPageProps = { tours:Tour[]; onNavigate:(page:"home"|"experiences"|"gallery"|"reach-us")=>void }
 
-const filters=["All tours","Culture","Coast","Wildlife","Adventure"]
 const aboutCards=[
   { id: "history", icon: "◉", title: "History & Culture", copy: "Sri Lanka boasts over 2,500 years of history, with Buddhist cultural heritage and ancient kingdom ruins across the island. Sigiriya Fortress, Dambulla Cave Temple and Kandy’s Temple of the Tooth are essential landmarks." },
   { id: "climate", icon: "☀", title: "Climate", copy: "Sri Lanka has a warm tropical climate throughout the year. Coastal areas stay warm, while the central highlands offer cooler air. Two monsoons make route planning important." },
   { id: "food", icon: "♨", title: "Food", copy: "Sri Lankan cuisine is famous for richly spiced curries. Coconut, rice and fresh seafood are key ingredients, while Ceylon tea is considered among the world’s finest." },
   { id: "location", icon: "⌖", title: "Location", copy: "Sri Lanka is an island nation in the Indian Ocean, south of India. Its area is approximately 65,610 km², making culture, wildlife, mountains and coast easy to combine." },
 ]
-const destinations=[
-  {icon:"🏙️",name:"Colombo",note:"Capital, casino and shopping",highlights:["Galle Face Green","Gangaramaya Temple","Pettah Market"]},
-  {icon:"🛕",name:"Kandy",note:"Temple of the Tooth and gem traditions",highlights:["Kandy Lake","Royal Botanical Gardens","Cultural dance"]},
-  {icon:"🏰",name:"Sigiriya",note:"Ancient rock fortress",highlights:["Lion’s Gate","Royal frescoes","Water gardens"]},
-  {icon:"🍃",name:"Nuwara Eliya",note:"Tea plantations and waterfalls",highlights:["Gregory Lake","Tea factory","Victoria Park"]},
-  {icon:"🌉",name:"Ella",note:"Nine Arch Bridge and mountain scenery",highlights:["Little Adam’s Peak","Ella Rock","Scenic railway"]},
-  {icon:"🐆",name:"Yala National Park",note:"Leopards, elephants and safari",highlights:["Jeep safari","Birdlife","Coastal wilderness"]},
-  {icon:"🐋",name:"Mirissa",note:"Whale watching and beach",highlights:["Golden beach","Coconut Tree Hill","Ocean excursions"]},
-  {icon:"🏛️",name:"Galle",note:"Historic Dutch Fort",highlights:["Fort ramparts","Lighthouse","Colonial streets"]},
-]
+const aboutSlideDuration = 8_000
 const mapPlaces=[
   {name:"Sigiriya",district:"Matale District",category:"Heritage",image:"/assets/sigiriya-01.jpg",x:47,y:28,color:"#ef4444",rating:"4.9",summary:"Climb the legendary rock citadel and explore royal gardens shaped more than 1,500 years ago.",tags:["Heritage","Hiking","History","Nature"]},
   {name:"Kandy",district:"Kandy District",category:"Culture",image:"https://media.istockphoto.com/id/502631824/photo/temple-of-the-tooth-kandy-sri-lanka.jpg?s=612x612&w=0&k=20&c=2ltjIh94gedLEJ0rgu8djEXhrfatIcVBZCH6WVr3z0k=",x:41,y:43,color:"#f59e0b",rating:"4.8",summary:"Experience Sri Lanka's sacred hill capital, lakeside calm and living cultural traditions.",tags:["Temple","Culture","Gardens","Dance"]},
@@ -32,14 +24,6 @@ const mapPlaces=[
   {name:"Mirissa",district:"Matara District",category:"Coast",image:"/assets/mirissa-01.jpg",x:50,y:80,color:"#ec4899",rating:"4.9",summary:"Slow down on a palm-fringed beach and head offshore for responsible whale watching.",tags:["Beach","Whales","Surf","Sunset"]},
   {name:"Yala National Park",district:"Hambantota District",category:"Wildlife",image:"/assets/kandalama-01.jpg",x:69,y:67,color:"#d97706",rating:"4.9",summary:"Search for leopards, elephants and brilliant birdlife across wild coastal landscapes.",tags:["Safari","Leopards","Birds","Nature"]},
   {name:"Trincomalee",district:"Trincomalee District",category:"Coast",image:"/assets/trincomalee-01.jpg",x:56,y:17,color:"#2563eb",rating:"4.8",summary:"Discover clear eastern water, cliff-top temples and calm beaches around a vast natural harbour.",tags:["Beach","Temple","Diving","Harbour"]},
-]
-const travelGuide=[
-  {icon:"✈",title:"Visa Information",copy:"Entry requirements depend on nationality and can change.",items:["Check Sri Lanka’s official immigration guidance","Keep passport and onward-travel details available","Confirm your airport pickup before arrival"]},
-  {icon:"☀",title:"Weather & Season",copy:"Two monsoons make Sri Lanka a year-round destination.",items:["December–April: west, south and hills","May–September: east coast and Cultural Triangle","Highland evenings can feel cool"]},
-  {icon:"▣",title:"What to Pack",copy:"Light, comfortable and respectful clothing works best.",items:["Walking shoes, sun protection and repellent","A light rain layer and warm highland layer","Shoulders and knees covered at temples"]},
-  {icon:"$",title:"Budget Planning",copy:"Choose the travel style that works for you.",items:["Value, comfort, boutique or premium stays","Entrance fees and activities listed clearly","Carry local currency for small purchases"]},
-  {icon:"◎",title:"Safety Information",copy:"Simple preparation makes island travel straightforward.",items:["Use sealed or properly filtered water","Follow guides around wildlife and ocean conditions","Comprehensive travel insurance is recommended"]},
-  {icon:"✦",title:"Culture & Etiquette",copy:"Small gestures create warmer local encounters.",items:["Remove shoes and hats at temples","Do not pose with your back to a Buddha image","Ask before photographing people"]},
 ]
 const vehicleFleet=[
   {name:"Toyota Prius",type:"Hybrid sedan",image:"/assets/vehicles/toyota-prius.png",accent:"from-sky-400 to-cyan-300"},
@@ -56,17 +40,33 @@ const sampleRoute=[
   {day:"4",title:"Ella & Yala National Park",theme:"Nature & Wildlife",activities:[["08:00","Nine Arch Bridge"],["10:00","Little Adam’s Peak"],["12:30","Ella Lunch"],["14:00","Transfer to Yala"],["16:00","Jeep Safari"]],stay:"Yala · safari lodge"},
   {day:"5",title:"Mirissa & Return to Colombo",theme:"Beach & Whale Watching",activities:[["05:00","Optional Whale Watching"],["10:30","Mirissa Beach"],["12:30","Seafood Lunch"],["14:00","Galle Fort Visit"],["16:30","Return to Colombo"]],stay:"Departure or optional Colombo stay"},
 ]
-function categoryOf(tour:Tour){
-  const value=`${tour.type} ${tour.title} ${tour.description}`.toLowerCase()
-  if(/wild|safari|elephant|leopard/.test(value)) return "Wildlife"
-  if(/beach|coast|ocean|surf|wellness/.test(value)) return "Coast"
-  if(/hike|trek|adventure|rail|active/.test(value)) return "Adventure"
-  return "Culture"
-}
-
 function AboutSriLanka() {
   const [activeTopic, setActiveTopic] = useState(0)
+  const [autoplayPreference, setAutoplayPreference] = useState<boolean | null>(null)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  )
+  const [isHovered, setIsHovered] = useState(false)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const autoplayEnabled = autoplayPreference ?? !prefersReducedMotion
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const updateMotionPreference = () => setPrefersReducedMotion(motionPreference.matches)
+    motionPreference.addEventListener("change", updateMotionPreference)
+    return () => motionPreference.removeEventListener("change", updateMotionPreference)
+  }, [])
+
+  useEffect(() => {
+    if (!autoplayEnabled || isHovered) return
+
+    const timer = window.setInterval(() => {
+      setActiveTopic((index) => (index + 1) % aboutCards.length)
+    }, aboutSlideDuration)
+    return () => window.clearInterval(timer)
+  }, [autoplayEnabled, isHovered])
+
+  const pauseAutoplay = () => setAutoplayPreference(false)
 
   const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const last = aboutCards.length - 1
@@ -101,29 +101,51 @@ function AboutSriLanka() {
         <p className="mx-auto max-w-3xl text-lg text-gray-600">Discover the history, climate, food and location that make this compact island an extraordinary place to tour.</p>
       </header>
 
-      <div className="tour-about-stage mx-auto grid max-w-5xl items-center gap-8 rounded-[1.75rem] px-4 py-6 sm:gap-12 sm:px-8 sm:py-10 md:grid-cols-[minmax(0,18rem)_minmax(0,22rem)] md:justify-center md:px-10">
-        <div role="tablist" aria-label="About Sri Lanka topics" className="tour-about-topics mx-auto grid w-full max-w-md grid-cols-2 gap-2 md:grid-cols-1 md:gap-3">
-          {aboutCards.map(({ id, icon, title }, index) => (
-            <button
-              key={id}
-              ref={(element) => { tabRefs.current[index] = element }}
-              type="button"
-              role="tab"
-              id={`tour-about-tab-${id}`}
-              aria-controls={`tour-about-panel-${id}`}
-              aria-selected={index === activeTopic}
-              tabIndex={index === activeTopic ? 0 : -1}
-              className="tour-about-tab"
-              onClick={() => setActiveTopic(index)}
-              onKeyDown={(event) => handleTabKey(event, index)}
-            >
-              <span className="tour-about-tab__icon" aria-hidden="true">{icon}</span>
-              <span>{title}</span>
-            </button>
-          ))}
+      <div
+        className="tour-about-stage mx-auto grid max-w-5xl items-center gap-8 rounded-[1.75rem] px-4 py-6 sm:gap-12 sm:px-8 sm:py-10 md:grid-cols-[minmax(0,18rem)_minmax(0,22rem)] md:justify-center md:px-10"
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") setIsHovered(true) }}
+        onPointerLeave={(event) => { if (event.pointerType === "mouse") setIsHovered(false) }}
+      >
+        <div className="mx-auto w-full max-w-md">
+          <button
+            type="button"
+            className="mb-2 flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-semibold text-[#103e37] hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a67]"
+            onClick={() => setAutoplayPreference(!autoplayEnabled)}
+          >
+            <span aria-hidden="true">{autoplayEnabled ? "⏸" : "▶"}</span>
+            {autoplayEnabled ? "Pause slideshow" : "Play slideshow"}
+          </button>
+          <div
+            role="tablist"
+            aria-label="About Sri Lanka topics"
+            className="tour-about-topics grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-3"
+            onFocusCapture={pauseAutoplay}
+          >
+            {aboutCards.map(({ id, icon, title }, index) => (
+              <button
+                key={id}
+                ref={(element) => { tabRefs.current[index] = element }}
+                type="button"
+                role="tab"
+                id={`tour-about-tab-${id}`}
+                aria-controls={`tour-about-panel-${id}`}
+                aria-selected={index === activeTopic}
+                tabIndex={index === activeTopic ? 0 : -1}
+                className="tour-about-tab"
+                onClick={() => {
+                  pauseAutoplay()
+                  setActiveTopic(index)
+                }}
+                onKeyDown={(event) => handleTabKey(event, index)}
+              >
+                <span className="tour-about-tab__icon" aria-hidden="true">{icon}</span>
+                <span>{title}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="tour-about-watch">
+        <div className="tour-about-watch" onFocusCapture={pauseAutoplay}>
           <div className="tour-about-watch__case">
             <span className="tour-about-watch__crown" aria-hidden="true" />
             <span className="tour-about-watch__button" aria-hidden="true" />
@@ -155,14 +177,10 @@ function AboutSriLanka() {
 }
 
 export default function ToursPage({tours,onNavigate}:ToursPageProps){
-  const [filter,setFilter]=useState("All tours")
-  const [showAll,setShowAll]=useState(false)
   const [selectedMapPlace,setSelectedMapPlace]=useState<string|null>(null)
   const [mapZoom,setMapZoom]=useState(1)
   const [selectedVehicle,setSelectedVehicle]=useState(0)
   const fleetVideoRef=useRef<HTMLVideoElement>(null)
-  const filtered=useMemo(()=>filter==="All tours"?tours:tours.filter((tour)=>categoryOf(tour)===filter),[filter,tours])
-  const visible=showAll?filtered:filtered.slice(0,6)
   const activeMapPlace=mapPlaces.find((place)=>place.name===selectedMapPlace)??mapPlaces[0]
   const activeVehicle=vehicleFleet[selectedVehicle]
 
@@ -200,25 +218,7 @@ export default function ToursPage({tours,onNavigate}:ToursPageProps){
       <div className="container mx-auto max-w-7xl px-4">
         <AboutSriLanka />
 
-        <div id="tour-options" className="mb-10 scroll-mt-28 text-center"><h2 className="mb-4 text-4xl font-medium text-[#0A2342] md:text-5xl">Choose Your Tour</h2><p className="text-lg text-gray-600">Our most-loved routes across the island</p></div>
-        <div className="mb-8 flex flex-wrap justify-center gap-3">
-          {filters.map((item)=><button type="button" key={item} onClick={()=>{setFilter(item);setShowAll(false)}} className={`rounded-full px-5 py-2 text-sm font-semibold transition ${filter===item?"bg-[#0A2342] text-white shadow-lg":"border border-gray-200 bg-white text-gray-600 hover:border-[#FFD700]"}`}>{item}</button>)}
-        </div>
-
-        <div className="mx-auto max-w-6xl space-y-8">
-          {visible.map((tour,index)=><article key={tour.title} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md transition hover:shadow-xl">
-            <div className="grid md:grid-cols-3">
-              <div className="relative h-64 md:h-auto"><img src={tour.img} alt={tour.title} loading="lazy" className="h-full w-full object-cover"/><div className="absolute left-4 top-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFD700] text-xl font-semibold text-[#0A2342]">{String(index+1).padStart(2,"0")}</div></div>
-              <div className="p-5 sm:p-7 md:col-span-2 md:p-8">
-                <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#0A2342] px-3 py-1 text-xs font-semibold text-white">{categoryOf(tour)}</span><span className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600">◷ {tour.days}</span><span className="text-sm text-amber-500">★ {tour.rating} ({tour.reviews})</span></div>
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><h3 className="mb-3 text-3xl font-medium text-[#0A2342]">{tour.title}</h3><p className="max-w-2xl leading-7 text-gray-600">{tour.description}</p></div><strong className="whitespace-nowrap text-2xl text-[#0A2342]">{tour.price}<small className="block text-right text-xs font-normal text-gray-500">starting price</small></strong></div>
-                <div className="my-5 flex flex-wrap gap-2">{tour.highlights.map((place)=><span key={place} className="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-600">⌖ {place}</span>)}</div>
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 pt-5"><p className="text-sm text-gray-500">Best for <strong className="text-gray-700">{tour.bestFor}</strong></p><button type="button" onClick={()=>onNavigate("reach-us")} className="rounded-lg bg-[#FFD700] px-5 py-2.5 font-semibold text-[#0A2342] transition hover:bg-[#FFA500]">View Tour →</button></div>
-              </div>
-            </div>
-          </article>)}
-        </div>
-        {!showAll&&filtered.length>6&&<div className="mt-10 text-center"><button type="button" onClick={()=>setShowAll(true)} className="rounded-lg bg-[#0A2342] px-7 py-3 font-semibold text-white shadow-lg">Show All Tours</button></div>}
+        <TourPicker tours={tours} />
 
         <section id="tour-map" className="relative left-1/2 my-20 w-screen -translate-x-1/2 scroll-mt-24 overflow-hidden bg-[#021d31] text-white shadow-[0_35px_100px_rgba(3,29,50,.35)]" aria-labelledby="tour-route-map-title">
           <div className="mobile-map-shell relative min-h-[62rem] overflow-hidden lg:aspect-[16/9] lg:min-h-0">
@@ -267,16 +267,9 @@ export default function ToursPage({tours,onNavigate}:ToursPageProps){
           </div>
         </section>
 
-        <section className="mb-20">
-          <div className="mb-12 text-center"><span className="inline-block rounded-full border border-[#FFD700]/40 bg-white px-6 py-2 text-sm uppercase tracking-wider text-[#0A2342]">Location Guide</span><h2 className="mt-4 text-4xl font-medium text-[#0A2342] md:text-5xl">Places to Experience</h2><p className="mx-auto mt-3 max-w-2xl text-lg text-gray-600">Eight essential destinations from the original About Sri Lanka guide</p></div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{destinations.map((destination)=><article key={destination.name} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"><div className="bg-gradient-to-br from-[#0A2342] to-[#1a4a7a] p-6 text-white"><span className="text-4xl">{destination.icon}</span><h3 className="mt-4 text-2xl font-medium">{destination.name}</h3><p className="mt-1 text-sm text-white/70">{destination.note}</p></div><div className="p-5"><h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-amber-600">Highlights</h4><ul className="space-y-2">{destination.highlights.map((item)=><li key={item} className="flex gap-2 text-sm text-gray-600"><span className="text-amber-500">✓</span>{item}</li>)}</ul></div></article>)}</div>
-        </section>
+        <PlacesToExperience />
 
-        <section id="travel-guide" className="mb-20 scroll-mt-28">
-          <div className="mb-12 text-center"><span className="inline-block rounded-full border border-[#FFD700]/40 bg-white px-6 py-2 text-sm uppercase tracking-wider text-[#0A2342]">Good to Know</span><h2 className="mt-4 text-4xl font-medium text-[#0A2342] md:text-5xl">Sri Lanka Travel Guide</h2><p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">Practical essentials for a smoother, more confident journey around the island.</p></div>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{travelGuide.map((guide)=><article key={guide.title} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg transition hover:border-[#FFD700] hover:shadow-xl"><div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFD700] to-[#FFA500] text-xl text-[#0A2342]">{guide.icon}</div><h3 className="mb-2 text-xl font-medium text-[#0A2342]">{guide.title}</h3><p className="mb-4 text-sm leading-6 text-gray-600">{guide.copy}</p><ul className="space-y-2">{guide.items.map((item)=><li key={item} className="flex gap-2 text-sm text-gray-600"><span className="font-bold text-amber-500">✓</span>{item}</li>)}</ul></article>)}</div>
-        </section>
+        <SriLankaTravelGuide />
 
         <section id="vehicle-fleet" className="relative left-1/2 mb-20 w-screen -translate-x-1/2 scroll-mt-24 overflow-hidden bg-[#07131f] py-16 text-white sm:py-20" aria-labelledby="fleet-title">
           <div className="pointer-events-none absolute -left-28 top-12 h-80 w-80 rounded-full bg-cyan-400/10 blur-[100px]" aria-hidden="true" />

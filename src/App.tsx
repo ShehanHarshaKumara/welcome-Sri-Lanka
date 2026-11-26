@@ -6,6 +6,7 @@ import ReachUsPage from "./pages/ReachUsPage"
 import ToursPage from "./pages/ToursPage"
 import ScrollVanStory from "./components/ScrollVanStory"
 import SectionNavigator from "./components/SectionNavigator"
+import type { Tour } from "./components/TourPicker"
 import FooterClock from "./components/FooterClock"
 import FooterContact from "./components/FooterContact"
 import footerLogo from "./assets/lanka-ravana-tours-logo.jpg"
@@ -211,7 +212,7 @@ const DESTINATION_THEMES = [
   "#b87854",
 ]
 
-const TOURS = [
+const TOURS: Tour[] = [
   {
     title: "Cultural Triangle Trail",
 
@@ -222,10 +223,22 @@ const TOURS = [
     type: "Cultural",
 
     img: DESTINATIONS[0].img,
+    style: "Discovery",
+    photos: [
+      { file: "sigiriya-02.jpg", location: "Sigiriya Rock" },
+      { file: "dambulla-cave-temple-main.png", location: "Dambulla Cave Temple" },
+      { file: "area-guides/minneriya/polonnaruwa-02.jpg", location: "Polonnaruwa" },
+      { file: "ruwanwelisaya-golden-hour-courtyard.jpg", location: "Ruwanwelisaya, Anuradhapura" },
+    ],
 
     highlights: ["Sigiriya", "Polonnaruwa", "Anuradhapura"],
 
     description: "Ancient capitals, cave temples, and Sigiriya's rock gardens across Sri Lanka's UNESCO-rich heartland.",
+    itinerary: [
+      { days: "Day 1", plan: "Arrive and settle near Sigiriya." },
+      { days: "Days 2–4", plan: "Explore Sigiriya Rock and its gardens, visit Dambulla’s cave temples, and tour the ruins of Polonnaruwa." },
+      { days: "Days 5–7", plan: "Visit Anuradhapura’s sacred sites, leave time for Mihintale, then return for departure." },
+    ],
 
     bestFor: "History & architecture",
 
@@ -244,10 +257,23 @@ const TOURS = [
     type: "Beach",
 
     img: DESTINATIONS[2].img,
+    style: "Relaxed",
+    photos: [
+      { file: "tour-carousels/southern-coast-escape-1.jpg", location: "Galle Fort and lighthouse" },
+      { file: "tour-carousels/southern-coast-escape-2.jpg", location: "Palm-lined southern beach" },
+      { file: "tour-carousels/southern-coast-escape-3.jpg", location: "Coconut Tree Hill, Mirissa" },
+      { file: "tour-carousels/southern-coast-escape-4.jpg", location: "Aerial view of the south coast" },
+      { file: "tour-carousels/southern-coast-escape-5.jpg", location: "Southern shoreline" },
+    ],
 
     highlights: ["Mirissa", "Galle", "Unawatuna"],
 
     description: "Whale-watching waters, Galle Fort, and palm-fringed beaches along the island's relaxed southern coast.",
+    itinerary: [
+      { days: "Day 1", plan: "Transfer to the south coast and settle in near Mirissa." },
+      { days: "Days 2–3", plan: "Spend a morning in Mirissa, with an optional whale-watching trip if conditions allow. Walk the ramparts and lanes of Galle Fort." },
+      { days: "Days 4–5", plan: "Keep a day free for Unawatuna Beach and a coastal lunch before the return transfer." },
+    ],
 
     bestFor: "Ocean & heritage",
 
@@ -266,10 +292,23 @@ const TOURS = [
     type: "Adventure",
 
     img: DESTINATIONS[1].img,
+    style: "Relaxed",
+    photos: [
+      { file: "tour-carousels/hill-country-immersion-1.jpg", location: "Train at Nine Arch Bridge" },
+      { file: "tour-carousels/hill-country-immersion-2.jpg", location: "Hill-country tea estates" },
+      { file: "tour-carousels/hill-country-immersion-3.jpg", location: "Misty highland ridges" },
+      { file: "tour-carousels/hill-country-immersion-4.jpg", location: "Hill-country waterfall" },
+      { file: "tour-carousels/hill-country-immersion-5.jpg", location: "Train through the highlands" },
+    ],
 
     highlights: ["Nuwara Eliya", "Ella", "Adam's Peak"],
 
     description: "Tea estates, waterfalls, cool mountain towns, and the celebrated rail journey through the central highlands.",
+    itinerary: [
+      { days: "Day 1", plan: "Travel into the hills and settle in around Nuwara Eliya." },
+      { days: "Days 2–3", plan: "Visit a tea estate and take the train toward Ella if seats are available." },
+      { days: "Days 4–5", plan: "See Nine Arch Bridge and choose a short Ella walk or arrange extra time for the Adam’s Peak climb." },
+    ],
 
     bestFor: "Scenery & slow travel",
 
@@ -288,10 +327,23 @@ const TOURS = [
     type: "Wildlife",
 
     img: DESTINATIONS[4].img,
+    style: "Discovery",
+    photos: [
+      { file: "tour-carousels/wildlife-wilderness-1.jpg", location: "Leopard in a tree" },
+      { file: "tour-carousels/wildlife-wilderness-2.jpg", location: "Elephant herd" },
+      { file: "tour-carousels/wildlife-wilderness-3.jpg", location: "Elephants by the water" },
+      { file: "tour-carousels/wildlife-wilderness-4.jpg", location: "Elephant swimming" },
+      { file: "tour-carousels/wildlife-wilderness-5.jpg", location: "Forested hills" },
+    ],
 
     highlights: ["Yala", "Udawalawe", "Minneriya"],
 
     description: "Dawn safaris through leopard and elephant country, paired with quiet wilderness lodges and open landscapes.",
+    itinerary: [
+      { days: "Days 1–2", plan: "Start near Minneriya and plan a guided drive where wildlife is currently active." },
+      { days: "Days 3–4", plan: "Continue to Udawalawe for a safari and time around the reservoir." },
+      { days: "Days 5–6", plan: "Set aside an early safari in Yala, followed by the return transfer." },
+    ],
 
     bestFor: "Safaris & nature",
 
@@ -306,8 +358,21 @@ const TOURS = [
     price: "$1,190",
     type: "Culture",
     img: DESTINATIONS[14].img,
+    style: "Discovery",
+    photos: [
+      { file: "tour-carousels/northern-heritage-passage-1.jpg", location: "Hindu temple entrance" },
+      { file: "tour-carousels/northern-heritage-passage-2.jpg", location: "Jaffna Fort" },
+      { file: "tour-carousels/northern-heritage-passage-3.jpg", location: "Island temple" },
+      { file: "tour-carousels/northern-heritage-passage-4.jpg", location: "Horses on the northern islands" },
+      { file: "tour-carousels/northern-heritage-passage-5.jpg", location: "Jaffna Public Library" },
+    ],
     highlights: ["Anuradhapura", "Jaffna", "Trincomalee"],
     description: "Sacred ruins, Jaffna's distinctive Tamil culture, island temples, and the clear-water northeastern coast.",
+    itinerary: [
+      { days: "Days 1–2", plan: "Explore Anuradhapura’s stupas, monasteries and temple grounds." },
+      { days: "Days 3–5", plan: "Base yourself in Jaffna for the fort, local markets, Tamil cooking and an optional island temple visit." },
+      { days: "Days 6–7", plan: "Spend time around Trincomalee’s harbour and coast before returning." },
+    ],
     bestFor: "Living culture",
     rating: "4.8",
     reviews: 96,
@@ -319,8 +384,21 @@ const TOURS = [
     price: "$1,060",
     type: "Coastal",
     img: DESTINATIONS[13].img,
+    style: "Relaxed",
+    photos: [
+      { file: "tour-carousels/east-coast-sunrise-trail-1.jpg", location: "East-coast reef" },
+      { file: "tour-carousels/east-coast-sunrise-trail-2.jpg", location: "Fishing boat at sunrise" },
+      { file: "tour-carousels/east-coast-sunrise-trail-3.jpg", location: "Koneswaram Temple, Trincomalee" },
+      { file: "tour-carousels/east-coast-sunrise-trail-4.jpg", location: "Sunrise along the coast" },
+      { file: "tour-carousels/east-coast-sunrise-trail-5.jpg", location: "Waves at sunrise" },
+    ],
     highlights: ["Trincomalee", "Pasikudah", "Arugam Bay"],
     description: "Harbour history, calm beaches, colourful places of worship, and sunrise coastlines along Sri Lanka's east.",
+    itinerary: [
+      { days: "Days 1–2", plan: "Explore Trincomalee’s harbour, Fort Frederick and the Koneswaram temple area." },
+      { days: "Days 3–4", plan: "Slow down on the shore at Pasikudah and leave time for a seaside lunch." },
+      { days: "Days 5–6", plan: "Watch the sunrise in Arugam Bay, then start the return journey." },
+    ],
     bestFor: "Sunrise & sea",
     rating: "4.9",
     reviews: 121,
@@ -332,8 +410,21 @@ const TOURS = [
     price: "$1,340",
     type: "Active",
     img: DESTINATIONS[12].img,
+    style: "Active",
+    photos: [
+      { file: "tour-carousels/surf-river-adventure-1.jpg", location: "Kitulgala river rapids" },
+      { file: "tour-carousels/surf-river-adventure-2.jpg", location: "Surfing lesson" },
+      { file: "tour-carousels/surf-river-adventure-3.jpg", location: "Surfer on a breaking wave" },
+      { file: "tour-carousels/surf-river-adventure-4.jpg", location: "Kayaking through mangroves" },
+      { file: "tour-carousels/surf-river-adventure-5.jpg", location: "Boat among the mangroves" },
+    ],
     highlights: ["Arugam Bay", "Kithulgala", "Weligama"],
     description: "Surf breaks, rainforest rapids, and laid-back beach towns shaped for travellers who prefer to keep moving.",
+    itinerary: [
+      { days: "Days 1–3", plan: "Start in Kitulgala and arrange guided rafting when river conditions are suitable." },
+      { days: "Days 4–5", plan: "Continue to Arugam Bay for surf sessions suited to your experience and the swell." },
+      { days: "Days 6–8", plan: "Finish in Weligama with time for a lesson, a free beach day and the return transfer." },
+    ],
     bestFor: "Surf & white water",
     rating: "4.8",
     reviews: 88,
@@ -345,8 +436,21 @@ const TOURS = [
     price: "$1,120",
     type: "Wellness",
     img: DESTINATIONS[10].img,
+    style: "Relaxed",
+    photos: [
+      { file: "tour-carousels/ayurveda-coastal-calm-1.jpg", location: "Traditional Ayurveda treatment" },
+      { file: "tour-carousels/ayurveda-coastal-calm-2.jpg", location: "Beachside yoga" },
+      { file: "tour-carousels/ayurveda-coastal-calm-3.jpg", location: "Ayurveda oils and herbs" },
+      { file: "tour-carousels/ayurveda-coastal-calm-4.jpg", location: "Pool overlooking the coast" },
+      { file: "tour-carousels/ayurveda-coastal-calm-5.jpg", location: "Sunset on the southern shore" },
+    ],
     highlights: ["Bentota", "Hikkaduwa", "Galle"],
     description: "Ayurvedic rituals, spa time, lagoon calm, and an unhurried southern-coast reset rooted in island wellness.",
+    itinerary: [
+      { days: "Day 1", plan: "Arrive in Bentota and settle in near the river or coast." },
+      { days: "Days 2–3", plan: "Leave mornings free for optional spa sessions and take an unhurried trip to Hikkaduwa." },
+      { days: "Days 4–5", plan: "Walk through Galle Fort, with time for the lighthouse and a relaxed departure." },
+    ],
     bestFor: "Rest & renewal",
     rating: "4.9",
     reviews: 109,
@@ -358,8 +462,21 @@ const TOURS = [
     price: "$1,890",
     type: "Signature",
     img: DESTINATIONS[24].img,
+    style: "Discovery",
+    photos: [
+      { file: "tour-carousels/grand-island-discovery-1.jpg", location: "Train at Nine Arch Bridge" },
+      { file: "tour-carousels/grand-island-discovery-2.jpg", location: "Sri Lankan leopard" },
+      { file: "tour-carousels/southern-coast-escape-1.jpg", location: "Galle Fort and lighthouse" },
+      { file: "tour-carousels/grand-island-discovery-4.jpg", location: "Coastal sunset" },
+      { file: "kandy-temple-of-the-tooth.png", location: "Temple of the Tooth, Kandy" },
+    ],
     highlights: ["Colombo", "Sigiriya", "Kandy & Ella"],
     description: "A first-time visitor's sweep from Colombo to ancient kingdoms, sacred Kandy, and the tea-covered highlands.",
+    itinerary: [
+      { days: "Days 1–3", plan: "Start in Colombo, then travel inland to explore Sigiriya and the Cultural Triangle." },
+      { days: "Days 4–7", plan: "Visit the Temple of the Tooth in Kandy and continue through the tea country with time for a train ride if space is available." },
+      { days: "Days 8–10", plan: "Explore Ella’s viewpoints and railway landmarks, then leave time for the return to Colombo." },
+    ],
     bestFor: "First-time visitors",
     rating: "5.0",
     reviews: 204,
@@ -748,11 +865,26 @@ function TourCard({ tour, interactive = true }: { tour: typeof TOURS[0]; interac
 }
 
 function TransportShowcase({ onPlan }: { onPlan: () => void }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [isInView, setIsInView] = useState(false)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || typeof IntersectionObserver === "undefined") return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsInView(entry.isIntersecting && entry.intersectionRatio >= 0.1)
+    }, { threshold: 0.1 })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="transport-showcase experience-reveal" aria-labelledby="transport-showcase-title">
+    <section ref={sectionRef} className={`transport-showcase${isInView ? " is-visible" : ""}`} aria-labelledby="transport-showcase-title">
       <div
         className="transport-showcase-canvas"
         onPointerMove={(event) => {
+          if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
           const scene = event.currentTarget
           const bounds = scene.getBoundingClientRect()
           const x = (event.clientX - bounds.left) / bounds.width
@@ -769,6 +901,9 @@ function TransportShowcase({ onPlan }: { onPlan: () => void }) {
         }}
         onPointerLeave={(event) => {
           const scene = event.currentTarget
+          const currentFrame = Number(scene.dataset.pointerFrame || 0)
+          if (currentFrame) window.cancelAnimationFrame(currentFrame)
+          delete scene.dataset.pointerFrame
           scene.style.setProperty("--scene-rx", "0deg")
           scene.style.setProperty("--scene-ry", "0deg")
           scene.style.setProperty("--pointer-x", "66%")

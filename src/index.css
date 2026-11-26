@@ -815,7 +815,19 @@ body {
   }
 
   .site-footer-top-button {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    justify-content: center;
+    gap: 0;
+    border-radius: 50%;
     font-size: 0;
+  }
+
+  .site-footer-top-button span {
+    border: 0;
+    font-size: 1.15rem;
+    line-height: 1;
   }
 
   .site-footer-nav {
@@ -881,15 +893,7 @@ body {
   box-shadow: 0 2.2rem 5rem rgba(9, 60, 50, 0.18);
   color: #f7f3e9;
   isolation: isolate;
-  opacity: 0;
-  transform: translateY(2.5rem) scale(0.975);
   transform-style: preserve-3d;
-  transition: opacity 850ms ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.transport-showcase.is-visible .transport-showcase-canvas {
-  opacity: 1;
-  transform: translateY(0) scale(1);
 }
 
 .transport-showcase-canvas::after {
@@ -1075,12 +1079,8 @@ body {
   background: rgba(6, 55, 46, 0.74);
   box-shadow: 0 1.6rem 4rem rgba(6, 47, 39, 0.2);
   backdrop-filter: blur(20px) saturate(1.15);
-  opacity: 0;
-  transform: translateX(-2rem) translateZ(80px);
-  transition: opacity 700ms 250ms ease, transform 850ms 250ms cubic-bezier(.2,.8,.2,1);
+  transform: translateZ(80px);
 }
-
-.transport-showcase.is-visible .transport-showcase-copy { opacity: 1; transform: translateX(0) translateZ(80px); }
 
 .transport-showcase-eyebrow {
   display: flex;
@@ -1272,11 +1272,8 @@ body {
   border-radius: 1rem;
   background: rgba(6,55,46,.63);
   backdrop-filter: blur(16px);
-  opacity: 0;
-  transform: translateY(1rem) translateZ(75px);
-  transition: opacity 700ms 650ms ease, transform 700ms 650ms ease;
+  transform: translateZ(75px);
 }
-.transport-showcase.is-visible .transport-showcase-specs { opacity: 1; transform: translateY(0) translateZ(75px); }
 .transport-showcase-specs span { display: grid; min-width: 4.2rem; gap: .1rem; padding: .5rem .65rem; border-right: 1px solid rgba(255,255,255,.11); text-align: center; }
 .transport-showcase-specs span:last-child { border-right: 0; }
 .transport-showcase-specs i { color: #fff; font-family: 'Instrument Serif', serif; font-size: .95rem; font-style: normal; }
@@ -1300,11 +1297,7 @@ body {
   letter-spacing: .08em;
   text-transform: uppercase;
   backdrop-filter: blur(12px);
-  opacity: 0;
-  transform: translateY(-.7rem);
-  transition: opacity 600ms 500ms ease, transform 600ms 500ms ease;
 }
-.transport-showcase.is-visible .transport-showcase-status { opacity: 1; transform: translateY(0); }
 .transport-showcase-status i { width: .45rem; height: .45rem; border-radius: 50%; background: #60c88a; box-shadow: 0 0 0 .26rem rgba(96,200,138,.16); }
 
 .transport-showcase-glare {
@@ -1370,10 +1363,8 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
-  .transport-showcase-canvas,
   .transport-showcase-copy,
-  .transport-showcase-specs,
-  .transport-showcase-status { opacity: 1; transform: none; }
+  .transport-showcase-specs { transform: none; }
   .transport-vehicle-stage { transform: translateZ(55px); }
 }
 
@@ -5302,10 +5293,6 @@ video {
 }
 
 @media (max-width: 767px) {
-  .app-shell {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-  }
-
   .mobile-app-nav {
     position: fixed;
     z-index: 90;
@@ -5582,7 +5569,7 @@ video {
   }
 
   .site-footer {
-    padding-bottom: 1rem;
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
 

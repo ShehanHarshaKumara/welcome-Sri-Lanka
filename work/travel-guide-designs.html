@@ -1,0 +1,234 @@
+<div id="lanka-guide-designs" class="viz-carousel viz-dotted-background" aria-label="Sri Lanka Travel Guide design choices">
+  <section data-variant="Guide dashboard" aria-label="Guide dashboard preview">
+    <div class="guide-preview dashboard" aria-label="Dashboard styling">
+      <header class="guide-header">
+        <h2>Sri Lanka Travel Guide</h2>
+        <p>Choose a topic for practical trip advice.</p>
+      </header>
+      <div class="dashboard-body">
+        <nav class="topic-nav" aria-label="Guide topics">
+          <button type="button" data-topic="visa" aria-pressed="false"><i data-lucide="file-text" aria-hidden="true"></i> Visa</button>
+          <button type="button" data-topic="weather" aria-pressed="true"><i data-lucide="cloud-sun" aria-hidden="true"></i> Weather</button>
+          <button type="button" data-topic="packing" aria-pressed="false"><i data-lucide="backpack" aria-hidden="true"></i> Packing</button>
+          <button type="button" data-topic="budget" aria-pressed="false"><i data-lucide="wallet" aria-hidden="true"></i> Budget</button>
+          <button type="button" data-topic="safety" aria-pressed="false"><i data-lucide="shield-check" aria-hidden="true"></i> Safety</button>
+          <button type="button" data-topic="culture" aria-pressed="false"><i data-lucide="landmark" aria-hidden="true"></i> Etiquette</button>
+        </nav>
+        <div class="topic-panel" aria-live="polite">
+          <h3>Weather and seasons</h3>
+          <p>Plan around the region you want to visit.</p>
+          <ul>
+            <li>West and south coasts · December to April</li>
+            <li>East coast · May to September</li>
+            <li>Check local forecasts before heading out.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <button class="use-design" type="button" data-apply="Guide dashboard" hidden>Use Guide dashboard</button>
+  </section>
+  <section data-variant="Quick-reference tiles" aria-label="Quick-reference tiles preview" hidden>
+    <div class="guide-preview tiles" aria-label="Tile styling">
+      <header class="guide-header">
+        <h2>Sri Lanka Travel Guide</h2>
+        <p>Six things to check as you plan your trip.</p>
+      </header>
+      <div class="tile-grid">
+        <div class="guide-tile">
+          <span class="tile-icon" aria-hidden="true"><i data-lucide="file-text"></i></span>
+          <h3>Visa</h3>
+          <p>Check entry rules for your passport.</p>
+        </div>
+        <div class="guide-tile">
+          <span class="tile-icon coast" aria-hidden="true"><i data-lucide="cloud-sun"></i></span>
+          <h3>Weather</h3>
+          <p>Choose a coast and check the forecast.</p>
+        </div>
+        <div class="guide-tile">
+          <span class="tile-icon sand" aria-hidden="true"><i data-lucide="backpack"></i></span>
+          <h3>Packing</h3>
+          <p>Bring sun protection and a light rain jacket.</p>
+        </div>
+        <div class="guide-tile">
+          <span class="tile-icon sand" aria-hidden="true"><i data-lucide="wallet"></i></span>
+          <h3>Budget</h3>
+          <p>Compare stays, transport and activities.</p>
+        </div>
+        <div class="guide-tile">
+          <span class="tile-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+          <h3>Safety</h3>
+          <p>Check local advice before swimming.</p>
+        </div>
+        <div class="guide-tile">
+          <span class="tile-icon coast" aria-hidden="true"><i data-lucide="landmark"></i></span>
+          <h3>Etiquette</h3>
+          <p>Follow customs at temples and sacred sites.</p>
+        </div>
+      </div>
+    </div>
+    <button class="use-design" type="button" data-apply="Quick-reference tiles" hidden>Use Quick-reference tiles</button>
+  </section>
+</div>
+
+<style>
+  #lanka-guide-designs {
+    color-scheme: light dark;
+    --guide-ink: light-dark(#14352e, #ecf8f3);
+    --guide-muted: light-dark(#4c6560, #b1cbc4);
+    --guide-paper: light-dark(#f2f7f5, #102723);
+    --guide-card: light-dark(#ffffff, #18352e);
+    --guide-rule: light-dark(#c9ded7, #375d51);
+    --guide-selected: light-dark(#145448, #a3dfce);
+    --guide-selected-text: light-dark(#ffffff, #10352d);
+    --guide-sea: light-dark(#ddf2f8, #194852);
+    --guide-leaf: light-dark(#dff2e6, #245344);
+    --guide-sand: light-dark(#fff0d9, #503e29);
+    font-family: Inter, system-ui, sans-serif;
+  }
+  #lanka-guide-designs > [data-variant] { padding: 12px 12px 16px; }
+  #lanka-guide-designs .guide-preview {
+    box-sizing: border-box;
+    min-height: 430px;
+    overflow: hidden;
+    border: 1px solid var(--guide-rule);
+    border-radius: var(--guide-radius, 22px);
+    background: var(--guide-paper);
+    color: var(--guide-ink);
+  }
+  #lanka-guide-designs .guide-header { padding: 24px; }
+  #lanka-guide-designs .guide-header h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 730;
+    letter-spacing: -.04em;
+    line-height: 1.08;
+  }
+  #lanka-guide-designs .guide-header p { margin: 8px 0 0; font-size: .9rem; line-height: 1.5; }
+  #lanka-guide-designs .dashboard .guide-header { background: #103c36; color: #f2fffa; }
+  #lanka-guide-designs .dashboard .guide-header p { color: #cfe8df; }
+  #lanka-guide-designs .dashboard-body { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 16px; padding: 20px; }
+  #lanka-guide-designs .topic-nav { display: grid; align-content: start; gap: 4px; }
+  #lanka-guide-designs .topic-nav button {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--guide-ink);
+    font: 620 .84rem/1.2 Inter, system-ui, sans-serif;
+    text-align: left;
+  }
+  #lanka-guide-designs .topic-nav button:hover { border-color: var(--guide-rule); }
+  #lanka-guide-designs .topic-nav button[aria-pressed="true"] { background: var(--guide-selected); color: var(--guide-selected-text); }
+  #lanka-guide-designs .topic-panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--guide-rule);
+    border-radius: 14px;
+    background: var(--guide-card);
+  }
+  #lanka-guide-designs .topic-panel h3, #lanka-guide-designs .guide-tile h3 { margin: 0; font-weight: 680; }
+  #lanka-guide-designs .topic-panel h3 { font-size: 1.32rem; }
+  #lanka-guide-designs .topic-panel p { margin: 8px 0 16px; color: var(--guide-muted); font-size: .88rem; line-height: 1.55; }
+  #lanka-guide-designs .topic-panel ul { margin: 0; padding-inline-start: 20px; font-size: .86rem; line-height: 1.5; }
+  #lanka-guide-designs .topic-panel li + li { margin-top: 7px; }
+  #lanka-guide-designs .tiles { background: var(--guide-card); }
+  #lanka-guide-designs .tiles .guide-header { text-align: center; }
+  #lanka-guide-designs .tiles .guide-header p { color: var(--guide-muted); }
+  #lanka-guide-designs .tile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0 20px 22px; }
+  #lanka-guide-designs .guide-tile { min-width: 0; padding: 13px; border: 1px solid var(--guide-rule); border-radius: 13px; background: var(--guide-paper); }
+  #lanka-guide-designs .guide-tile h3 { margin: 8px 0 5px; font-size: 1rem; }
+  #lanka-guide-designs .guide-tile p { margin: 0; color: var(--guide-muted); font-size: .82rem; line-height: 1.4; }
+  #lanka-guide-designs .tile-icon { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 9px; background: var(--guide-leaf); }
+  #lanka-guide-designs .tile-icon.coast { background: var(--guide-sea); }
+  #lanka-guide-designs .tile-icon.sand { background: var(--guide-sand); }
+  #lanka-guide-designs .topic-nav svg, #lanka-guide-designs .tile-icon svg { width: 16px; height: 16px; flex: none; }
+  #lanka-guide-designs .use-design {
+    display: block;
+    width: fit-content;
+    min-height: 44px;
+    margin: 12px auto 0;
+    padding: 8px 14px;
+    border: 1px solid var(--guide-rule);
+    border-radius: 8px;
+    background: var(--guide-selected);
+    color: var(--guide-selected-text);
+    font: 610 .85rem/1.25 Inter, system-ui, sans-serif;
+  }
+  #lanka-guide-designs .use-design[hidden] { display: none; }
+  @media (max-width: 560px) {
+    #lanka-guide-designs .guide-preview { min-height: 545px; }
+    #lanka-guide-designs .guide-header { padding: 18px; }
+    #lanka-guide-designs .dashboard-body { grid-template-columns: 1fr; gap: 10px; padding: 12px; }
+    #lanka-guide-designs .topic-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #lanka-guide-designs .topic-nav button { min-height: 44px; }
+    #lanka-guide-designs .topic-panel { padding: 15px; }
+    #lanka-guide-designs .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 12px 14px; }
+    #lanka-guide-designs .guide-tile { padding: 10px; }
+  }
+</style>
+
+<script>
+  (() => {
+    const preview = document.getElementById("lanka-guide-designs");
+    const topics = {
+      visa: ["Visa information", "Check the requirements for your passport before you travel.", ["Use Sri Lanka’s official visa and ETA information.", "Keep your passport and onward-travel details handy.", "Confirm where to meet your airport pickup."]],
+      weather: ["Weather and seasons", "Plan around the region you want to visit.", ["West and south coasts · December to April", "East coast · May to September", "Check local forecasts before heading out."]],
+      packing: ["Packing", "Pack for hot days, rain and cooler evenings.", ["Walking shoes and sun protection", "A light rain jacket and a warm layer", "Clothing that covers shoulders and knees for temples"]],
+      budget: ["Budget", "Compare the main costs before you book.", ["Accommodation and transport", "Activity prices and entry fees", "Local currency for small purchases"]],
+      safety: ["Travel safety", "Check conditions before activities.", ["Carry sealed or properly filtered drinking water.", "Follow your guide around wildlife.", "Check local advice before swimming."]],
+      culture: ["Culture and etiquette", "Follow local customs at sacred sites.", ["Remove shoes and hats where required.", "Follow signs about photography.", "Ask people before photographing them."]]
+    };
+
+    let selectedTopic = window.openai?.widgetState?.privateContent?.topic ?? "weather";
+    function renderTopic(topic) {
+      const [title, intro, tips] = topics[topic];
+      selectedTopic = topic;
+      const panel = preview.querySelector(".topic-panel");
+      panel.querySelector("h3").textContent = title;
+      panel.querySelector("p").textContent = intro;
+      panel.querySelector("ul").replaceChildren(...tips.map((tip) => {
+        const item = document.createElement("li");
+        item.textContent = tip;
+        return item;
+      }));
+      for (const button of preview.querySelectorAll("[data-topic]")) {
+        button.setAttribute("aria-pressed", String(button.dataset.topic === topic));
+      }
+    }
+
+    renderTopic(Object.hasOwn(topics, selectedTopic) ? selectedTopic : "weather");
+    for (const button of preview.querySelectorAll("[data-topic]")) {
+      button.addEventListener("click", () => {
+        renderTopic(button.dataset.topic);
+        window.openai?.setWidgetState?.({ privateContent: { topic: selectedTopic } }).catch(() => {});
+      });
+    }
+    window.addEventListener("openai:set_globals", (event) => {
+      const topic = event.detail?.globals?.widgetState?.privateContent?.topic;
+      if (Object.hasOwn(topics, topic)) renderTopic(topic);
+    });
+
+    if (window.openai?.sendFollowUpMessage) {
+      for (const button of preview.querySelectorAll("[data-apply]")) {
+        button.hidden = false;
+        button.addEventListener("click", () => window.openai.sendFollowUpMessage({
+          title: "Use " + button.dataset.apply,
+          prompt: "Apply the " + button.dataset.apply + " layout shown in the preview to the Sri Lanka Travel Guide section on my Tours page."
+        }).catch(() => {}));
+      }
+    }
+
+    if (globalThis.Tweak) {
+      for (const surface of preview.querySelectorAll(".guide-preview")) {
+        const values = { radius: 22 };
+        const render = () => surface.style.setProperty("--guide-radius", values.radius + "px");
+        const tweak = new Tweak({ container: surface, onChange: render });
+        tweak.addSlider(values, "radius", { label: "Corner radius", min: 0, max: 32, unit: "px" });
+      }
+    }
+  })();
+</script>
