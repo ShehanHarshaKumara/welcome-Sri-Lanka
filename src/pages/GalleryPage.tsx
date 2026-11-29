@@ -1,3 +1,4 @@
+import { useLocale, type Translate } from "../locale"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { type Destination } from "./DestinationsPage"
 
@@ -9,7 +10,22 @@ type GalleryPageProps = {
 const FILTERS = ["All", "Coast", "Heritage", "Highlands"] as const
 type GalleryFilter = (typeof FILTERS)[number]
 
-type GalleryImage = { src: string; title: string; detail: string }
+type GalleryImage = { src: string; title: string } & (
+  | { detail: string }
+  | { place: string; number?: string }
+)
+
+function imageTitle(image: GalleryImage, t: Translate) {
+  return "number" in image && image.number ? `${t(image.title)} · ${image.number}` : t(image.title)
+}
+
+function imageDetail(image: GalleryImage, t: Translate) {
+  if ("detail" in image) return t(image.detail)
+  if (image.number) {
+    return t("A closer view of {0} and the distinctive scenery of {1}.", t(image.title).toLowerCase(), t(image.place))
+  }
+  return t("{0}, captured among the distinctive landscapes and local character of {1}.", t(image.title), t(image.place))
+}
 type GalleryCollection = {
   id: string
   name: string
@@ -164,7 +180,7 @@ const GALLE_FORT_GALLERY: GalleryImage[] = [
 const makeGallery = (slug: string, place: string, titles: string[]): GalleryImage[] => titles.map((title, index) => ({
   src: `/assets/${slug}-${String(index + 1).padStart(2, "0")}.jpg`,
   title,
-  detail: `${title}, captured among the distinctive landscapes and local character of ${place}.`,
+  place,
 }))
 
 const KADIYANLENA_GALLERY = makeGallery("kadiyanlena", "Kadiyanlena", ["Twin falls", "Falls beside the road", "Turquoise pool", "At the waterfall", "Terraced cascade", "Forest cascade"])
@@ -192,8 +208,9 @@ const MIRISSA_GALLERY = makeGallery("mirissa", "Mirissa", ["Coconut Tree Hill", 
 
 const makeSeriesGallery = (slug: string, place: string, count: number, theme: string): GalleryImage[] => Array.from({ length: count }, (_, index) => ({
   src: `/assets/${slug}-${String(index + 1).padStart(2, "0")}.jpg`,
-  title: `${theme} · ${String(index + 1).padStart(2, "0")}`,
-  detail: `A closer view of ${theme.toLowerCase()} and the distinctive scenery of ${place}.`,
+  title: theme,
+  place,
+  number: String(index + 1).padStart(2, "0"),
 }))
 
 const SEMBUWATHTHA_LAKE_UPLOAD = makeSeriesGallery("sembuwaththa-lake", "Sembuwatta Lake", 7, "Misty lake and forest")
@@ -254,6 +271,7 @@ const SANDAGIRI_MAHA_SEYA_GALLERY: GalleryImage[] = [
 ]
 
 export default function GalleryPage({ onNavigate }: GalleryPageProps) {
+  const { t } = useLocale()
   const collections = useMemo<GalleryCollection[]>(() => {
     return [
       { id: "meemure", name: "Meemure", category: "Highlands", location: "Knuckles Mountain Range · Central Province", eyebrow: "Remote mountain village", description: "Lakegala, clear forest streams, terraced paddy fields and traditional village landscapes near the Kandy–Matale district border.", mapQuery: "Meemure, Sri Lanka", images: MEEMURE_GALLERY },
@@ -337,9 +355,10 @@ export default function GalleryPage({ onNavigate }: GalleryPageProps) {
 
   const filteredCollections = useMemo(() => collections.filter((collection) => {
     const matchesFilter = filter === "All" || collection.category === filter
-    const matchesQuery = collection.name.toLowerCase().includes(query.trim().toLowerCase())
+    const normalizedQuery = query.trim().toLowerCase()
+    const matchesQuery = [collection.name, t(collection.name)].some((name) => name.toLowerCase().includes(normalizedQuery))
     return matchesFilter && matchesQuery
-  }), [collections, filter, query])
+  }), [collections, filter, query, t])
 
   const activeCollection = collections.find((collection) => collection.id === activeId) ?? collections[0]
   const activeImage = activeCollection.images[imageIndex] ?? activeCollection.images[0]
@@ -386,7 +405,7 @@ export default function GalleryPage({ onNavigate }: GalleryPageProps) {
         <img
           className="island-gallery__hero-image"
           src={`${import.meta.env.BASE_URL}assets/sigiriya-01.jpg`}
-          alt="Aerial view of Sigiriya Rock Fortress rising above the forest"
+          alt={t("Aerial view of Sigiriya Rock Fortress rising above the forest")}
           width={1153}
           height={1440}
           fetchPriority="high"
@@ -394,44 +413,44 @@ export default function GalleryPage({ onNavigate }: GalleryPageProps) {
         />
         <div className="island-gallery__hero-shade" aria-hidden="true" />
         <div className="island-gallery__hero-content">
-          <p><span /> Lanka Ravana Tours image library</p>
-          <h1 id="gallery-hero-title">See the island.<br /><em>One frame at a time.</em></h1>
+          <p><span />{" "}{t("Lanka Ravana Tours image library")}</p>
+          <h1 id="gallery-hero-title">{t("See the island.")}<br /><em>{t("One frame at a time.")}</em></h1>
           <div className="island-gallery__hero-bottom">
-            <span>Choose a destination, move through every view, and open any image full screen.</span>
-            <div><strong>{String(totalImages).padStart(3, "0")}</strong><small>island views</small></div>
-            <div><strong>{String(collections.length).padStart(2, "0")}</strong><small>collections</small></div>
+            <span>{t("Choose a destination, move through every view, and open any image full screen.")}</span>
+            <div><strong>{String(totalImages).padStart(3, "0")}</strong><small>{t("island views")}</small></div>
+            <div><strong>{String(collections.length).padStart(2, "0")}</strong><small>{t("collections")}</small></div>
           </div>
-          <div className="island-gallery__hero-caption"><strong>Sigiriya Rock Fortress</strong><span>Central Province, Sri Lanka</span></div>
+          <div className="island-gallery__hero-caption"><strong>{t("Sigiriya Rock Fortress")}</strong><span>{t("Central Province, Sri Lanka")}</span></div>
         </div>
       </section>
 
       <section className="island-gallery__browser" id="island-gallery-viewer" aria-labelledby="gallery-browser-title">
         <header className="island-gallery__browser-head">
-          <div><p>Destination selector</p><h2 id="gallery-browser-title">Choose a place.<br />Take in every view.</h2></div>
-          <span>Use the destination list, thumbnails or arrow keys to explore images one by one.</span>
+          <div><p>{t("Destination selector")}</p><h2 id="gallery-browser-title">{t("Choose a place.")}<br />{t("Take in every view.")}</h2></div>
+          <span>{t("Use the destination list, thumbnails or arrow keys to explore images one by one.")}</span>
         </header>
 
-        <div className="island-gallery__filters" role="group" aria-label="Filter gallery collections">
-          {FILTERS.map((item) => <button type="button" key={item} className={filter === item ? "is-active" : ""} onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</button>)}
+        <div className="island-gallery__filters" role="group" aria-label={t("Filter gallery collections")}>
+          {FILTERS.map((item) => <button type="button" key={item} className={filter === item ? "is-active" : ""} onClick={() => setFilter(item)} aria-pressed={filter === item}>{t(item)}</button>)}
         </div>
 
         <div className="island-gallery__workspace">
-          <aside className="island-gallery__navigator" aria-label="Destination collections">
-            <label><span>Find a destination</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places…" /><i aria-hidden="true">⌕</i></label>
+          <aside className="island-gallery__navigator" aria-label={t("Destination collections")}>
+            <label><span>{t("Find a destination")}</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("Search places…")} /><i aria-hidden="true">⌕</i></label>
             <div className="island-gallery__collection-list">
               {filteredCollections.map((collection, index) => (
                 <button type="button" key={collection.id} className={activeCollection.id === collection.id ? "is-active" : ""} onClick={() => selectCollection(collection)}>
                   <img src={collection.images[0].src} alt="" loading="lazy" />
-                  <span><small>{collection.category} · {collection.images.length} {collection.images.length === 1 ? "view" : "views"}</small><strong>{collection.name}</strong></span>
+                  <span><small>{t(collection.category)} · {collection.images.length} {collection.images.length === 1 ? t("view") : t("views")}</small><strong>{t(collection.name)}</strong></span>
                   <em>{String(index + 1).padStart(2, "0")}</em>
                 </button>
               ))}
-              {filteredCollections.length === 0 && <p className="island-gallery__empty">No collections match that search.</p>}
+              {filteredCollections.length === 0 && <p className="island-gallery__empty">{t("No collections match that search.")}</p>}
             </div>
           </aside>
 
           <div className="island-gallery__stage">
-            <div className="island-gallery__stage-topline"><div><p>{activeCollection.eyebrow}</p><h3>{activeCollection.name}</h3></div><span>{activeCollection.location}</span></div>
+            <div className="island-gallery__stage-topline"><div><p>{t(activeCollection.eyebrow)}</p><h3>{t(activeCollection.name)}</h3></div><span>{t(activeCollection.location)}</span></div>
 
             <figure className="island-gallery__selected-view" onMouseEnter={() => setCarouselHovered(true)} onMouseLeave={() => setCarouselHovered(false)}>
               <div
@@ -451,53 +470,53 @@ export default function GalleryPage({ onNavigate }: GalleryPageProps) {
               >
                 <div className="island-gallery__carousel-track" style={{ transform: `translate3d(-${imageIndex * 100}%,0,0)` }}>
                   {activeCollection.images.map((image) => (
-                    <button type="button" className="island-gallery__image-button" key={image.src} onClick={() => { if (didSwipe.current) { didSwipe.current = false; return }; setExpanded(true) }} aria-label={`Open ${image.title} full screen`}>
-                      <img src={image.src} alt={`${image.title}, ${activeCollection.name}`} />
+                    <button type="button" className="island-gallery__image-button" key={image.src} onClick={() => { if (didSwipe.current) { didSwipe.current = false; return }; setExpanded(true) }} aria-label={t("Open {0} full screen", imageTitle(image, t))}>
+                      <img src={image.src} alt={`${imageTitle(image, t)}, ${t(activeCollection.name)}`} />
                       <span className="island-gallery__image-shade" />
                     </button>
                   ))}
                 </div>
-                {activeCollection.images.length > 1 && <button type="button" className="island-gallery__carousel-toggle" onClick={() => setCarouselPaused((current) => !current)} aria-label={carouselPaused ? "Play image carousel" : "Pause image carousel"}>{carouselPaused ? "▶ Play" : "Ⅱ Pause"}</button>}
-                <button type="button" className="island-gallery__expand" onClick={() => setExpanded(true)} aria-label={`Expand ${activeImage.title}`}>Expand <i aria-hidden="true">↗</i></button>
-                {activeCollection.images.length > 1 && <div className="island-gallery__carousel-dots" aria-label="Carousel position">{activeCollection.images.map((image, index) => <button type="button" key={image.src} className={imageIndex === index ? "is-active" : ""} onClick={() => setImageIndex(index)} aria-label={`Show slide ${index + 1}`} />)}</div>}
+                {activeCollection.images.length > 1 && <button type="button" className="island-gallery__carousel-toggle" onClick={() => setCarouselPaused((current) => !current)} aria-label={carouselPaused ? t("Play image carousel") : t("Pause image carousel")}>{carouselPaused ? t("▶ Play") : t("Ⅱ Pause")}</button>}
+                <button type="button" className="island-gallery__expand" onClick={() => setExpanded(true)} aria-label={t("Expand {0}", imageTitle(activeImage, t))}>{t("Expand")}{" "}<i aria-hidden="true">↗</i></button>
+                {activeCollection.images.length > 1 && <div className="island-gallery__carousel-dots" aria-label={t("Carousel position")}>{activeCollection.images.map((image, index) => <button type="button" key={image.src} className={imageIndex === index ? "is-active" : ""} onClick={() => setImageIndex(index)} aria-label={t("Show slide {0}", index + 1)} />)}</div>}
               </div>
-              <figcaption><span>{String(imageIndex + 1).padStart(2, "0")} <i /> {String(activeCollection.images.length).padStart(2, "0")}</span><div><strong>{activeImage.title}</strong><p>{activeImage.detail}</p></div></figcaption>
-              <button type="button" className="island-gallery__arrow island-gallery__arrow--previous" onClick={showPrevious} aria-label="Previous image">←</button>
-              <button type="button" className="island-gallery__arrow island-gallery__arrow--next" onClick={showNext} aria-label="Next image">→</button>
+              <figcaption><span>{String(imageIndex + 1).padStart(2, "0")} <i /> {String(activeCollection.images.length).padStart(2, "0")}</span><div><strong>{imageTitle(activeImage, t)}</strong><p>{imageDetail(activeImage, t)}</p></div></figcaption>
+              <button type="button" className="island-gallery__arrow island-gallery__arrow--previous" onClick={showPrevious} aria-label={t("Previous image")}>←</button>
+              <button type="button" className="island-gallery__arrow island-gallery__arrow--next" onClick={showNext} aria-label={t("Next image")}>→</button>
             </figure>
 
-            <div className="island-gallery__thumbs" aria-label={`${activeCollection.name} image thumbnails`}>
+            <div className="island-gallery__thumbs" aria-label={t("{0} image thumbnails", t(activeCollection.name))}>
               {activeCollection.images.map((image, index) => (
-                <button type="button" key={image.src} className={imageIndex === index ? "is-active" : ""} onClick={() => setImageIndex(index)} aria-label={`View image ${index + 1}: ${image.title}`} aria-current={imageIndex === index ? "true" : undefined}>
+                <button type="button" key={image.src} className={imageIndex === index ? "is-active" : ""} onClick={() => setImageIndex(index)} aria-label={t("View image {0}: {1}", index + 1, imageTitle(image, t))} aria-current={imageIndex === index ? "true" : undefined}>
                   <img src={image.src} alt="" /><span>{String(index + 1).padStart(2, "0")}</span>
                 </button>
               ))}
             </div>
 
-            <div className="island-gallery__details"><p>{activeCollection.description}</p><div><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeCollection.mapQuery)}`} target="_blank" rel="noreferrer">Open location ↗</a><button type="button" onClick={() => onNavigate("destinations")}>Destination guide</button></div></div>
+            <div className="island-gallery__details"><p>{t(activeCollection.description)}</p><div><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeCollection.mapQuery)}`} target="_blank" rel="noreferrer">{t("Open location ↗")}</a><button type="button" onClick={() => onNavigate("destinations")}>{t("Destination guide")}</button></div></div>
           </div>
         </div>
       </section>
 
       <section id="gallery-index" className="island-gallery__index scroll-mt-20" aria-labelledby="gallery-index-title">
-        <div className="island-gallery__index-heading"><div><p>Complete visual index</p><h2 id="gallery-index-title">Every collection,<br />ready to explore.</h2></div><span>{filteredCollections.length} places currently shown</span></div>
+        <div className="island-gallery__index-heading"><div><p>{t("Complete visual index")}</p><h2 id="gallery-index-title">{t("Every collection,")}<br />{t("ready to explore.")}</h2></div><span>{filteredCollections.length}{" "}{t("places currently shown")}</span></div>
         <div className="island-gallery__index-grid">
           {filteredCollections.map((collection, index) => (
             <button type="button" key={collection.id} onClick={() => selectCollection(collection)}>
-              <img src={collection.images[0].src} alt={`${collection.name} collection cover`} loading="lazy" /><span className="island-gallery__index-shade" /><span className="island-gallery__index-number">{String(index + 1).padStart(2, "0")}</span><span className="island-gallery__index-copy"><small>{collection.category} · {collection.images.length} views</small><strong>{collection.name}</strong></span><i aria-hidden="true">↗</i>
+              <img src={collection.images[0].src} alt={t("{0} collection cover", t(collection.name))} loading="lazy" /><span className="island-gallery__index-shade" /><span className="island-gallery__index-number">{String(index + 1).padStart(2, "0")}</span><span className="island-gallery__index-copy"><small>{t(collection.category)} · {collection.images.length}{" "}{t("views")}</small><strong>{t(collection.name)}</strong></span><i aria-hidden="true">↗</i>
             </button>
           ))}
         </div>
       </section>
 
-      <section id="gallery-journey" className="island-gallery__cta scroll-mt-20"><div><p>Found your next place?</p><h2>Turn the view into a journey.</h2></div><div><button type="button" onClick={() => onNavigate("destinations")}>Explore destination guides</button><button type="button" onClick={() => onNavigate("reach-us")}>Plan my journey ↗</button></div></section>
+      <section id="gallery-journey" className="island-gallery__cta scroll-mt-20"><div><p>{t("Found your next place?")}</p><h2>{t("Turn the view into a journey.")}</h2></div><div><button type="button" onClick={() => onNavigate("destinations")}>{t("Explore destination guides")}</button><button type="button" onClick={() => onNavigate("reach-us")}>{t("Plan my journey ↗")}</button></div></section>
 
       {expanded && (
-        <div className="island-gallery__lightbox" role="dialog" aria-modal="true" aria-label={`${activeCollection.name} full-screen image viewer`} onClick={() => setExpanded(false)}>
-          <button type="button" className="island-gallery__lightbox-close" onClick={() => setExpanded(false)} aria-label="Close full-screen viewer">×</button>
-          <button type="button" className="island-gallery__lightbox-arrow island-gallery__lightbox-arrow--previous" onClick={(event) => { event.stopPropagation(); showPrevious() }} aria-label="Previous image">←</button>
-          <figure onClick={(event) => event.stopPropagation()}><img src={activeImage.src} alt={`${activeImage.title}, ${activeCollection.name}`} /><figcaption><span>{String(imageIndex + 1).padStart(2, "0")} / {String(activeCollection.images.length).padStart(2, "0")}</span><div><small>{activeCollection.name}</small><strong>{activeImage.title}</strong></div></figcaption></figure>
-          <button type="button" className="island-gallery__lightbox-arrow island-gallery__lightbox-arrow--next" onClick={(event) => { event.stopPropagation(); showNext() }} aria-label="Next image">→</button>
+        <div className="island-gallery__lightbox" role="dialog" aria-modal="true" aria-label={t("{0} full-screen image viewer", t(activeCollection.name))} onClick={() => setExpanded(false)}>
+          <button type="button" className="island-gallery__lightbox-close" onClick={() => setExpanded(false)} aria-label={t("Close full-screen viewer")}>×</button>
+          <button type="button" className="island-gallery__lightbox-arrow island-gallery__lightbox-arrow--previous" onClick={(event) => { event.stopPropagation(); showPrevious() }} aria-label={t("Previous image")}>←</button>
+          <figure onClick={(event) => event.stopPropagation()}><img src={activeImage.src} alt={`${imageTitle(activeImage, t)}, ${t(activeCollection.name)}`} /><figcaption><span>{String(imageIndex + 1).padStart(2, "0")} / {String(activeCollection.images.length).padStart(2, "0")}</span><div><small>{t(activeCollection.name)}</small><strong>{imageTitle(activeImage, t)}</strong></div></figcaption></figure>
+          <button type="button" className="island-gallery__lightbox-arrow island-gallery__lightbox-arrow--next" onClick={(event) => { event.stopPropagation(); showNext() }} aria-label={t("Next image")}>→</button>
         </div>
       )}
     </main>

@@ -1,3 +1,4 @@
+import { LANGUAGES, useLocale } from "./locale"
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import DestinationsPage from "./pages/DestinationsPage"
 import ExperiencesPage from "./pages/ExperiencesPage"
@@ -9,6 +10,7 @@ import SectionNavigator from "./components/SectionNavigator"
 import type { Tour } from "./components/TourPicker"
 import FooterClock from "./components/FooterClock"
 import FooterContact from "./components/FooterContact"
+import LanguagePicker from "./components/LanguagePicker"
 import footerLogo from "./assets/lanka-ravana-tours-logo.jpg"
 
 // ─── Data ────────────────────────────────────────────────────────────────────
@@ -22,15 +24,6 @@ const NAV_ITEMS = [
   { label: "Reach Us", target: "reach-us" },
 ]
 
-const LANGUAGES = [
-  { code: "en", flag: "🇬🇧", label: "English" },
-
-  { code: "ja", flag: "🇯🇵", label: "日本語" },
-
-  { code: "ko", flag: "🇰🇷", label: "한국어" },
-
-  { code: "ru", flag: "🇷🇺", label: "Русский" },
-]
 
 const DESTINATIONS = [
   {
@@ -731,7 +724,7 @@ const TRANSLATIONS: Record<string, Record<string, string>> = {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function t(lang: string, key: string): string {
+function homeText(lang: string, key: string): string {
   return TRANSLATIONS[lang]?.[key] ?? TRANSLATIONS["en"][key] ?? key
 }
 
@@ -760,13 +753,14 @@ function WildlifePhoto({ photo, alt, fallbackAlt = alt, className }: {
   fallbackAlt?: string
   className?: string
 }) {
+  const { t } = useLocale()
   const [failed, setFailed] = useState(false)
 
   return (
     <img
       className={className}
       src={failed ? `${import.meta.env.BASE_URL}assets/${photo.fallback}` : photo.src}
-      alt={failed ? fallbackAlt : alt}
+      alt={failed ? t(fallbackAlt) : t(alt)}
       draggable={false}
       onError={failed ? undefined : () => setFailed(true)}
     />
@@ -810,29 +804,30 @@ function StarRating({ rating }: { rating: number }) {
 }
 
 function TourCard({ tour, interactive = true }: { tour: typeof TOURS[0]; interactive?: boolean }) {
+  const { t } = useLocale()
   return (
     <article
       className="tour-flip-card"
       tabIndex={interactive ? 0 : -1}
-      aria-label={`${tour.title}. Flip card for journey details.`}
+      aria-label={t("{0}. Flip card for journey details.", t(tour.title))}
     >
       <div className="tour-flip-content">
         <div className="tour-flip-face tour-flip-front">
-          <img src={tour.img} alt={tour.title} loading="lazy" />
+          <img src={tour.img} alt={t(tour.title)} loading="lazy" />
           <div className="tour-flip-image-shade" aria-hidden="true" />
           <div className="tour-flip-topline">
-            <span className="tour-flip-badge">{tour.type}</span>
-            <span>{tour.days}</span>
+            <span className="tour-flip-badge">{t(tour.type)}</span>
+            <span>{t(tour.days)}</span>
           </div>
           <div className="tour-flip-description">
-            <p>Best for · {tour.bestFor}</p>
+            <p>{t("Best for ·")}{" "}{t(tour.bestFor)}</p>
             <div className="tour-flip-title-row">
-              <h3>{tour.title}</h3>
+              <h3>{t(tour.title)}</h3>
               <span aria-hidden="true">↗</span>
             </div>
             <div className="tour-flip-footer">
-              <span>★ {tour.rating} · {tour.reviews} reviews</span>
-              <strong>From {tour.price}</strong>
+              <span>★ {tour.rating} · {tour.reviews}{" "}{t("reviews")}</span>
+              <strong>{t("From")}{" "}{tour.price}</strong>
             </div>
           </div>
         </div>
@@ -841,21 +836,21 @@ function TourCard({ tour, interactive = true }: { tour: typeof TOURS[0]; interac
           <div className="tour-flip-back-content">
             <div className="tour-flip-compass" aria-hidden="true">✦</div>
             <div>
-              <p>{tour.type} · {tour.days}</p>
-              <h3>{tour.title}</h3>
-              <p className="tour-flip-summary">{tour.description}</p>
+              <p>{t(tour.type)} · {t(tour.days)}</p>
+              <h3>{t(tour.title)}</h3>
+              <p className="tour-flip-summary">{t(tour.description)}</p>
             </div>
-            <div className="tour-flip-route" aria-label="Journey highlights">
+            <div className="tour-flip-route" aria-label={t("Journey highlights")}>
               {tour.highlights.map((highlight, index) => (
                 <span key={highlight}>
                   <b>{String(index + 1).padStart(2, "0")}</b>
-                  {highlight}
+                  {t(highlight)}
                 </span>
               ))}
             </div>
             <div className="tour-flip-back-footer">
-              <span><strong>{tour.price}</strong> / person</span>
-              <span>Explore journey →</span>
+              <span><strong>{tour.price}</strong>{" "}{t("/ person")}</span>
+              <span>{t("Explore journey →")}</span>
             </div>
           </div>
         </div>
@@ -865,6 +860,7 @@ function TourCard({ tour, interactive = true }: { tour: typeof TOURS[0]; interac
 }
 
 function TransportShowcase({ onPlan }: { onPlan: () => void }) {
+  const { t } = useLocale()
   const sectionRef = useRef<HTMLElement>(null)
   const [isInView, setIsInView] = useState(false)
 
@@ -922,24 +918,24 @@ function TransportShowcase({ onPlan }: { onPlan: () => void }) {
         </div>
 
         <div className="transport-showcase-copy">
-          <p className="transport-showcase-eyebrow"><i aria-hidden="true" /> Private island transfer</p>
-          <h2 id="transport-showcase-title">Ride the island.<br /><em>Keep the freedom.</em></h2>
+          <p className="transport-showcase-eyebrow"><i aria-hidden="true" />{" "}{t("Private island transfer")}</p>
+          <h2 id="transport-showcase-title">{t("Ride the island.")}<br /><em>{t("Keep the freedom.")}</em></h2>
           <p className="transport-showcase-description">
-            Your air-conditioned Suzuki Every, a trusted local driver, and a route that changes whenever curiosity calls.
+            {t("Your air-conditioned Suzuki Every, a trusted local driver, and a route that changes whenever curiosity calls.")}
           </p>
-          <div className="transport-showcase-route" aria-label="Example route from Colombo to Ella">
-            <span><b>01</b> Colombo</span><i><strong /></i><span><b>02</b> Ella</span>
+          <div className="transport-showcase-route" aria-label={t("Example route from Colombo to Ella")}>
+            <span><b>01</b>{" "}{t("Colombo")}</span><i><strong /></i><span><b>02</b>{" "}{t("Ella")}</span>
           </div>
           <button type="button" className="transport-showcase-cta" onClick={onPlan}>
-            Plan your ride <span aria-hidden="true">↗</span>
+            {t("Plan your ride")}{" "}<span aria-hidden="true">↗</span>
           </button>
         </div>
 
-        <div className="transport-vehicle-stage" aria-label="Animated white Suzuki Every van">
+        <div className="transport-vehicle-stage" aria-label={t("Animated white Suzuki Every van")}>
           <div className="transport-vehicle-shadow" aria-hidden="true" />
           <div className="transport-vehicle-bob">
             <div className="transport-vehicle-asset">
-              <img src="/suzuki-every-3d-cutout.png" alt="White Suzuki Every compact van" loading="lazy" />
+              <img src="/suzuki-every-3d-cutout.png" alt={t("White Suzuki Every compact van")} loading="lazy" />
               <span className="transport-vehicle-wheel transport-vehicle-wheel-front" aria-hidden="true"><i /></span>
               <span className="transport-vehicle-wheel transport-vehicle-wheel-rear" aria-hidden="true"><i /></span>
             </div>
@@ -949,12 +945,12 @@ function TransportShowcase({ onPlan }: { onPlan: () => void }) {
           <span className="transport-vehicle-speed transport-vehicle-speed-three" aria-hidden="true" />
         </div>
 
-        <div className="transport-showcase-specs" aria-label="Vehicle features">
-          <span><i>04</i><b>Travellers</b></span>
-          <span><i>AC</i><b>Climate</b></span>
-          <span><i>24/7</i><b>Pickup</b></span>
+        <div className="transport-showcase-specs" aria-label={t("Vehicle features")}>
+          <span><i>04</i><b>{t("Travellers")}</b></span>
+          <span><i>{t("AC")}</i><b>{t("Climate")}</b></span>
+          <span><i>24/7</i><b>{t("Pickup")}</b></span>
         </div>
-        <div className="transport-showcase-status"><i aria-hidden="true" /> Suzuki Every · Ready now</div>
+        <div className="transport-showcase-status"><i aria-hidden="true" />{" "}{t("Suzuki Every · Ready now")}</div>
         <div className="transport-showcase-glare" aria-hidden="true" />
       </div>
     </section>
@@ -964,11 +960,8 @@ function TransportShowcase({ onPlan }: { onPlan: () => void }) {
 // ─── Main Component ──────────────────────────────────────────────────────────
 
 export default function App() {
+  const { lang, setLang, t } = useLocale()
   const [navScrolled, setNavScrolled] = useState(false)
-
-  const [langOpen, setLangOpen] = useState(false)
-
-  const [lang, setLang] = useState("en")
 
   const [email, setEmail] = useState("")
 
@@ -980,6 +973,14 @@ export default function App() {
     return ["destinations", "tours", "experiences", "gallery", "reach-us"].includes(route) ? route : "home"
   }
   const [page, setPage] = useState<Page>(getPageFromPath)
+
+  useEffect(() => {
+    const title = page === "home" ? "Explore Sri Lanka" : NAV_ITEMS.find(({ target }) => target === page)?.label
+    document.title = title ? `Lanka Ravana Tours | ${t(title)}` : "Lanka Ravana Tours"
+    document.querySelectorAll('meta[name="description"]').forEach((meta) => {
+      meta.setAttribute("content", t("Explore Sri Lanka's destinations, tours, experiences, and island stories with Lanka Ravana Tours."))
+    })
+  }, [page, t])
   const mobileNavItems: Array<{ label: string; icon: string; target: Page }> = [
     { label: "Home", icon: "⌂", target: "home" },
     { label: "Places", icon: "⌖", target: "destinations" },
@@ -1001,11 +1002,12 @@ export default function App() {
 
   // ── Video fade loop ──
 
-  // ── Scroll detection ──
+  // ── Navbar tint ──
 
   useEffect(() => {
     const onScroll = () => setNavScrolled(window.scrollY > 40)
 
+    onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
 
     return () => window.removeEventListener("scroll", onScroll)
@@ -1230,7 +1232,6 @@ export default function App() {
 
   const showHomeSection = (target: string) => {
     setMenuOpen(false)
-    setLangOpen(false)
     const scroll = () =>
       document.getElementById(target)?.scrollIntoView({ behavior: "smooth" })
 
@@ -1246,7 +1247,6 @@ export default function App() {
 
   const showDestinations = () => {
     setMenuOpen(false)
-    setLangOpen(false)
     if (window.location.pathname !== "/destinations") {
       window.history.pushState({}, "", "/destinations")
     }
@@ -1256,7 +1256,6 @@ export default function App() {
 
   const showPage = (target: Page) => {
     setMenuOpen(false)
-    setLangOpen(false)
     const path = target === "home" ? "/" : `/${target}`
     if (window.location.pathname !== path) window.history.pushState({}, "", path)
     setPage(target)
@@ -1275,33 +1274,16 @@ export default function App() {
       <ScrollVanStory hidden={page === "home" || page === "tours" || page === "experiences" || page === "gallery" || page === "reach-us"} />
       {/* ── Navigation ── */}
       <nav
-        aria-label="Main navigation"
-        className={`site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${page === "reach-us" ? "site-header--glass" : ""}`}
+        aria-label={t("Main navigation")}
+        className={`site-header pointer-events-none fixed inset-x-0 top-0 z-50 ${navScrolled ? "site-header--scrolled" : ""}`}
       >
-        <div
-          className="site-header-bar w-full px-3 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-3 transition-all duration-300"
-          style={{
-            pointerEvents: "auto",
-
-            background: navScrolled
-              ? "rgba(8,18,15,0.96)"
-              : "rgba(8,18,15,0.86)",
-
-            backdropFilter: "blur(18px) saturate(150%)",
-
-            borderBottom: "1px solid rgba(255,255,255,0.1)",
-
-            boxShadow: navScrolled
-              ? "0 12px 34px rgba(0,0,0,0.28)"
-              : "0 8px 28px rgba(0,0,0,0.18)",
-          }}
-        >
+        <div className="site-header-bar pointer-events-auto flex w-full items-center justify-between gap-3 px-3 py-3 transition-colors sm:px-6 lg:px-10 motion-reduce:transition-none">
           {/* Logo */}
           <button
             type="button"
-            className="flex min-w-0 items-center gap-2 sm:gap-2.5"
+            className="flex min-w-0 items-center gap-2 rounded-full bg-[#051d2b]/58 px-1.5 py-1 text-left sm:gap-2.5 sm:px-2"
             onClick={() => showHomeSection("home")}
-            aria-label="Lanka Ravana Tours home"
+            aria-label={t("Lanka Ravana Tours home")}
           >
             <span
               className="grid place-items-center w-8 h-8 rounded-lg text-[1.35rem]"
@@ -1318,10 +1300,9 @@ export default function App() {
               />
             </span>
             <span
+              className="text-[clamp(1.08rem,5.25vw,1.45rem)] md:text-[clamp(1.22rem,2.1vw,1.875rem)]"
               style={{
                 fontFamily: "'Instrument Serif', serif",
-
-                fontSize: "clamp(1.35rem, 7vw, 1.875rem)",
 
                 letterSpacing: "-0.02em",
 
@@ -1332,17 +1313,13 @@ export default function App() {
                 fontWeight: 400,
               }}
             >
-              Lanka Ravana Tours
+              {t("Lanka Ravana Tours")}
             </span>
           </button>
 
           {/* Desktop nav */}
           <div
-            className="hidden md:flex items-center gap-1 p-1 rounded-full"
-            style={{
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.08)",
-            }}
+            className="hidden items-center gap-0.5 rounded-full border border-white/12 bg-[#051d2b]/58 p-1 md:flex lg:gap-1"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = item.target === page
@@ -1355,82 +1332,27 @@ export default function App() {
                     showPage(item.target as Page)
                   }
                   aria-current={isActive ? "page" : undefined}
-                  className="text-xs px-3.5 py-2 rounded-full transition-all duration-200"
+                  className="rounded-full px-1.5 py-2 text-center text-xs transition-all duration-200 lg:px-3.5"
                   style={{
                     fontFamily: "Inter, sans-serif",
-                    color: isActive ? "#071a15" : "rgba(255,255,255,0.68)",
+                    color: isActive ? "#071a15" : "#eff8fb",
                     background: isActive ? "#b8f5d8" : "transparent",
                     fontWeight: isActive ? 600 : 400,
                   }}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </button>
               )
             })}
           </div>
 
           {/* Right controls */}
-          <div className="flex items-center gap-3">
-            {/* Language switcher */}
-            <div className="relative hidden md:block">
-              <button
-                className="flex items-center gap-1.5 text-xs px-3 py-2 rounded-full transition-colors"
-                style={{
-                  color: "#ffffff",
-                  fontFamily: "Inter, sans-serif",
-                  background: "rgba(255,255,255,0.08)",
-                }}
-                onClick={() => setLangOpen((v) => !v)}
-                aria-expanded={langOpen}
-                aria-haspopup="menu"
-                aria-label="Choose language"
-              >
-                🌐 {LANGUAGES.find((l) => l.code === lang)?.flag}
-                <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
-                  <path
-                    d="M1 1l4 4 4-4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </button>
-              {langOpen && (
-                <div
-                  className="absolute right-0 top-full mt-2 rounded-xl overflow-hidden shadow-lg"
-                  style={{
-                    background: "#fff",
-                    border: "1px solid rgba(0,0,0,0.08)",
-                    minWidth: "140px",
-                  }}
-                >
-                  {LANGUAGES.map((l) => (
-                    <button
-                      key={l.code}
-                      className="w-full text-left px-4 py-2.5 text-sm flex items-center gap-2 hover:bg-black/5 transition-colors"
-                      style={{
-                        fontFamily: "Inter, sans-serif",
-
-                        color: lang === l.code ? "#000" : "#6f6f6f",
-
-                        fontWeight: lang === l.code ? 500 : 400,
-                      }}
-                      onClick={() => {
-                        setLang(l.code)
-                        setLangOpen(false)
-                      }}
-                      role="menuitem"
-                    >
-                      {l.flag} {l.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+          <div className="flex shrink-0 items-center gap-2 lg:gap-3">
+            <LanguagePicker onOpen={() => setMenuOpen(false)} />
 
             {/* CTA */}
             <button
-              className="hidden md:block text-xs font-semibold px-5 py-2.5 rounded-full transition-transform duration-200"
+              className="hidden shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold transition-transform duration-200 lg:block"
               style={{
                 background: "#ffffff",
 
@@ -1448,15 +1370,14 @@ export default function App() {
               }
               onClick={() => showPage("destinations")}
             >
-              {t(lang, "cta")}
+              {homeText(lang, "cta")}
             </button>
 
             {/* Mobile menu */}
             <button
-              className="md:hidden p-2 rounded-xl"
-              style={{ background: "rgba(255,255,255,0.1)" }}
+              className="rounded-xl bg-[#051d2b]/58 p-2 md:hidden"
               onClick={() => setMenuOpen((v) => !v)}
-              aria-label="Toggle menu"
+              aria-label={t("Toggle menu")}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
             >
@@ -1472,11 +1393,6 @@ export default function App() {
           <div
             id="mobile-navigation"
             className="mobile-navigation md:hidden px-5 py-3"
-            style={{
-              background: "rgba(8,18,15,0.98)",
-              backdropFilter: "blur(18px)",
-              borderBottom: "1px solid rgba(255,255,255,0.1)",
-            }}
           >
             {NAV_ITEMS.map((item) => {
               const isActive = item.target === page
@@ -1492,12 +1408,12 @@ export default function App() {
                   className="block w-full py-3 text-left text-sm border-b"
                   style={{
                     fontFamily: "Inter, sans-serif",
-                    color: isActive ? "#b8f5d8" : "rgba(255,255,255,0.7)",
+                    color: isActive ? "#b8f5d8" : "#eff8fb",
                     borderColor: "rgba(255,255,255,0.08)",
                     fontWeight: isActive ? 600 : 400,
                   }}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </button>
               )
             })}
@@ -1589,7 +1505,7 @@ export default function App() {
               border: "1px solid rgba(255,255,255,0.28)",
             }}
           >
-            <span>🇱🇰</span> The Pearl of the Indian Ocean
+            <span>🇱🇰</span>{" "}{t("The Pearl of the Indian Ocean")}
           </div>
 
           {/* Headline */}
@@ -1611,11 +1527,11 @@ export default function App() {
               marginBottom: 0,
             }}
           >
-            {t(lang, "hero_headline_1")}{" "}
+            {homeText(lang, "hero_headline_1")}{" "}
             <em style={{ color: "rgba(255,255,255,0.8)", fontStyle: "italic" }}>
-              {t(lang, "hero_headline_2")}
+              {homeText(lang, "hero_headline_2")}
             </em>{" "}
-            <span style={{ color: "#fff" }}>{t(lang, "hero_headline_3")}</span>
+            <span style={{ color: "#fff" }}>{homeText(lang, "hero_headline_3")}</span>
           </h1>
 
           {/* Description */}
@@ -1629,7 +1545,7 @@ export default function App() {
               color: "rgba(255,255,255,0.85)",
             }}
           >
-            {t(lang, "hero_desc")}
+            {homeText(lang, "hero_desc")}
           </p>
 
           {/* Stats */}
@@ -1659,7 +1575,7 @@ export default function App() {
                     marginTop: "4px",
                   }}
                 >
-                  {s.label}
+                  {t(s.label)}
                 </div>
               </div>
             ))}
@@ -1679,7 +1595,7 @@ export default function App() {
               textTransform: "uppercase",
             }}
           >
-            Explore
+            {t("Explore")}
           </p>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2
@@ -1695,7 +1611,7 @@ export default function App() {
                 lineHeight: 1.05,
               }}
             >
-              {t(lang, "destinations_heading")}
+              {homeText(lang, "destinations_heading")}
             </h2>
             <p
               style={{
@@ -1706,12 +1622,12 @@ export default function App() {
                 textAlign: "right",
               }}
             >
-              {t(lang, "destinations_sub")}
+              {homeText(lang, "destinations_sub")}
             </p>
           </div>
         </div>
 
-        <div className="destinations-slider" aria-label="Featured destinations">
+        <div className="destinations-slider" aria-label={t("Featured destinations")}>
           <div className="destinations-slider-list">
             {[...DESTINATIONS, ...DESTINATIONS].map((dest, index) => (
               <article
@@ -1721,14 +1637,14 @@ export default function App() {
               >
                 <img
                   src={dest.img}
-                  alt={index < DESTINATIONS.length ? dest.name : ""}
+                  alt={index < DESTINATIONS.length ? t(dest.name) : ""}
                   loading="lazy"
                 />
                 <div className="destinations-slider-shade" />
-                <span className="destinations-slider-tag">{dest.tag}</span>
+                <span className="destinations-slider-tag">{t(dest.tag)}</span>
                 <div className="destinations-slider-copy">
-                  <p>{dest.type}</p>
-                  <h3>{dest.name}</h3>
+                  <p>{t(dest.type)}</p>
+                  <h3>{t(dest.name)}</h3>
                 </div>
               </article>
             ))}
@@ -1746,7 +1662,7 @@ export default function App() {
               boxShadow: "0 12px 24px rgba(7,133,111,0.2)",
             }}
           >
-            Explore More Destinations →
+            {t("Explore More Destinations →")}
           </button>
         </div>
       </section>
@@ -1762,7 +1678,7 @@ export default function App() {
             : "7s",
         } as CSSProperties}
         aria-roledescription="carousel"
-        aria-label="Extraordinary experiences"
+        aria-label={t("Extraordinary experiences")}
         tabIndex={0}
         onFocusCapture={() => setExperiencePaused(true)}
         onBlurCapture={(event) => {
@@ -1821,16 +1737,16 @@ export default function App() {
           <WildlifePhoto
             className="experience-cover-photo"
             photo={WILDLIFE_PHOTOS.cover}
-            alt="Elephant crossing golden grassland"
-            fallbackAlt="Elephants crossing open grassland beside the water"
+            alt={t("Elephant crossing golden grassland")}
+            fallbackAlt={t("Elephants crossing open grassland beside the water")}
           />
           <div className="experience-cover-title">
-            <p>{t(lang, "activities_heading")}</p>
+            <p>{homeText(lang, "activities_heading")}</p>
             <h2>
-              <LetterReveal text="WILD" />
+              <LetterReveal text={t("WILD")} />
               <span className="experience-cover-title-space" aria-hidden="true"> </span>
               <br className="experience-cover-mobile-break" />
-              <LetterReveal text="ENCOUNTERS" />
+              <LetterReveal text={t("ENCOUNTERS")} />
             </h2>
           </div>
           <button
@@ -1838,7 +1754,7 @@ export default function App() {
             className="experience-cover-pill"
             onClick={() => goToExperienceSlide(1)}
           >
-            Enter the story <span aria-hidden="true">→</span>
+            {t("Enter the story")}{" "}<span aria-hidden="true">→</span>
           </button>
           <div className="experience-cover-melt" aria-hidden="true" />
         </div>
@@ -1857,46 +1773,46 @@ export default function App() {
           <div className="experience-statement-shade" aria-hidden="true" />
 
           <div className="experience-statement-panel">
-            <p className="experience-editorial-label">The island, fully alive</p>
-            <div className="experience-statement-copy" aria-label="The wild is not watched, it is felt">
-              <div><LetterReveal text="THE WILD" /></div>
+            <p className="experience-editorial-label">{t("The island, fully alive")}</p>
+            <div className="experience-statement-copy" aria-label={t("The wild is not watched, it is felt")}>
+              <div><LetterReveal text={t("THE WILD")} /></div>
               <div>
                 <span className="experience-photo-pill">
                   <WildlifePhoto photo={WILDLIFE_PHOTOS.open} alt="" />
                 </span>
-                <LetterReveal text="IS NOT" />
+                <LetterReveal text={t("IS NOT")} />
               </div>
               <div>
-                <LetterReveal text="WATCHED" />
+                <LetterReveal text={t("WATCHED")} />
                 <span className="experience-photo-pill">
                   <WildlifePhoto photo={WILDLIFE_PHOTOS.sunset} alt="" />
                 </span>
               </div>
-              <div><LetterReveal text="IT IS FELT" /></div>
+              <div><LetterReveal text={t("IT IS FELT")} /></div>
             </div>
             <div className="experience-emblem" aria-hidden="true"><span>✦</span></div>
           </div>
 
-          <div className="experience-statement-gallery" aria-label="Wildlife moments">
+          <div className="experience-statement-gallery" aria-label={t("Wildlife moments")}>
             <figure className="experience-statement-photo experience-statement-photo-main">
               <WildlifePhoto
                 photo={WILDLIFE_PHOTOS.sunset}
-                alt="Mother elephant and calf at sunset"
-                fallbackAlt="A herd of elephants passing a safari jeep"
+                alt={t("Mother elephant and calf at sunset")}
+                fallbackAlt={t("A herd of elephants passing a safari jeep")}
               />
-              <figcaption><span>01</span> Golden-hour encounters</figcaption>
+              <figcaption><span>01</span>{" "}{t("Golden-hour encounters")}</figcaption>
             </figure>
             <figure className="experience-statement-photo experience-statement-photo-small">
               <WildlifePhoto
                 photo={WILDLIFE_PHOTOS.open}
-                alt="Elephant in a wide savanna"
-                fallbackAlt="Elephants splashing in the shallows"
+                alt={t("Elephant in a wide savanna")}
+                fallbackAlt={t("Elephants splashing in the shallows")}
               />
-              <figcaption><span>02</span> Into the open</figcaption>
+              <figcaption><span>02</span>{" "}{t("Into the open")}</figcaption>
             </figure>
             <div className="experience-statement-note">
-              <span>Field note</span>
-              <strong>Move slowly.<br />Notice everything.</strong>
+              <span>{t("Field note")}</span>
+              <strong>{t("Move slowly.")}<br />{t("Notice everything.")}</strong>
             </div>
           </div>
         </div>
@@ -1914,27 +1830,26 @@ export default function App() {
           <div className="experience-guide-background-shade" aria-hidden="true" />
 
           <div className="experience-guide-heading">
-            <p className="experience-editorial-label">Choose your pace</p>
+            <p className="experience-editorial-label">{t("Choose your pace")}</p>
             <h3>
-              <LetterReveal text="FIND YOUR" /><br />
-              <LetterReveal text="OWN WAY" /><br />
-              <LetterReveal text="INTO THE" /><br />
-              <LetterReveal text="ISLAND" />
+              <LetterReveal text={t("FIND YOUR")} /><br />
+              <LetterReveal text={t("OWN WAY")} /><br />
+              <LetterReveal text={t("INTO THE")} /><br />
+              <LetterReveal text={t("ISLAND")} />
             </h3>
-            <a href="#reach-us" className="experience-play-badge" aria-label="Plan an experience">
+            <a href="#reach-us" className="experience-play-badge" aria-label={t("Plan an experience")}>
               <span className="experience-play-ticks" aria-hidden="true" />
               <span className="experience-play-icon" aria-hidden="true">→</span>
             </a>
-            <span className="experience-play-caption">Plan your journey</span>
+            <span className="experience-play-caption">{t("Plan your journey")}</span>
           </div>
 
           <div className="experience-destination-showcase">
             <div className="experience-destination-intro">
               <p>
-                One island, many moods. Select a place and let the landscape
-                take over the story.
+                {t("One island, many moods. Select a place and let the landscape take over the story.")}
               </p>
-              <span><strong>{String(DESTINATIONS.length).padStart(2, "0")}</strong> curated places</span>
+              <span><strong>{String(DESTINATIONS.length).padStart(2, "0")}</strong>{" "}{t("curated places")}</span>
             </div>
 
             <div
@@ -1947,7 +1862,7 @@ export default function App() {
                 <img
                   key={DESTINATIONS[destinationFocus].name}
                   src={DESTINATIONS[destinationFocus].img}
-                  alt={DESTINATIONS[destinationFocus].name}
+                  alt={t(DESTINATIONS[destinationFocus].name)}
                   draggable={false}
                 />
                 <div className="experience-destination-visual-shade" aria-hidden="true" />
@@ -1955,13 +1870,13 @@ export default function App() {
                   {String(destinationFocus + 1).padStart(2, "0")}
                 </span>
                 <div className="experience-destination-feature-copy">
-                  <p>{DESTINATIONS[destinationFocus].tag}</p>
-                  <h4>{DESTINATIONS[destinationFocus].name}</h4>
-                  <span>{DESTINATIONS[destinationFocus].type}</span>
+                  <p>{t(DESTINATIONS[destinationFocus].tag)}</p>
+                  <h4>{t(DESTINATIONS[destinationFocus].name)}</h4>
+                  <span>{t(DESTINATIONS[destinationFocus].type)}</span>
                 </div>
               </div>
 
-              <div className="experience-destination-selector" role="tablist" aria-label="Choose a destination">
+              <div className="experience-destination-selector" role="tablist" aria-label={t("Choose a destination")}>
                 {Array.from({ length: 6 }, (_, offset) => {
                   const index = (destinationFocus + offset) % DESTINATIONS.length
                   const destination = DESTINATIONS[index]
@@ -1975,7 +1890,7 @@ export default function App() {
                       onClick={() => setDestinationFocus(index)}
                     >
                       <span>{String(index + 1).padStart(2, "0")}</span>
-                      <strong>{destination.name}</strong>
+                      <strong>{t(destination.name)}</strong>
                       <i aria-hidden="true">↗</i>
                     </button>
                   )
@@ -1987,12 +1902,12 @@ export default function App() {
           </div>
         </div>
 
-        <div className="experience-slider-nav" aria-label="Experience slides">
+        <div className="experience-slider-nav" aria-label={t("Experience slides")}>
           <button
             type="button"
             className="experience-slider-arrow"
             onClick={() => goToExperienceSlide((experienceSlide + 2) % 3)}
-            aria-label="Previous experience slide"
+            aria-label={t("Previous experience slide")}
           >
             ←
           </button>
@@ -2003,7 +1918,7 @@ export default function App() {
                 key={label}
                 className={experienceSlide === index ? "is-active" : ""}
                 onClick={() => goToExperienceSlide(index)}
-                aria-label={`Show ${label}`}
+                aria-label={t("Show {0}", t(label))}
                 aria-current={experienceSlide === index ? "true" : undefined}
               />
             ))}
@@ -2015,7 +1930,7 @@ export default function App() {
             type="button"
             className="experience-slider-arrow"
             onClick={() => goToExperienceSlide((experienceSlide + 1) % 3)}
-            aria-label="Next experience slide"
+            aria-label={t("Next experience slide")}
           >
             →
           </button>
@@ -2045,7 +1960,7 @@ export default function App() {
               textTransform: "uppercase",
             }}
           >
-            Packages
+            {t("Packages")}
           </p>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2
@@ -2061,14 +1976,14 @@ export default function App() {
                 lineHeight: 1.05,
               }}
             >
-              {t(lang, "tours_heading")}
+              {homeText(lang, "tours_heading")}
             </h2>
             <div className="tour-carousel-heading-actions">
-              <p>{t(lang, "tours_sub")}</p>
-              <div className="tour-carousel-controls" aria-label="Journey slider controls">
+              <p>{homeText(lang, "tours_sub")}</p>
+              <div className="tour-carousel-controls" aria-label={t("Journey slider controls")}>
                 <button
                   type="button"
-                  aria-label="Previous journeys"
+                  aria-label={t("Previous journeys")}
                   onClick={() => {
                     const track = toursTrackRef.current
                     if (!track) return
@@ -2079,10 +1994,10 @@ export default function App() {
                 >
                   ←
                 </button>
-                <span>Auto · swipe to explore</span>
+                <span>{t("Auto · swipe to explore")}</span>
                 <button
                   type="button"
-                  aria-label="Next journeys"
+                  aria-label={t("Next journeys")}
                   onClick={() => {
                     const track = toursTrackRef.current
                     if (!track) return
@@ -2101,7 +2016,7 @@ export default function App() {
         <div
           ref={toursTrackRef}
           className="tour-carousel-track"
-          aria-label="Curated journey packages"
+          aria-label={t("Curated journey packages")}
           onMouseEnter={() => setToursPaused(true)}
           onMouseLeave={() => setToursPaused(false)}
           onTouchStart={() => setToursPaused(true)}
@@ -2131,44 +2046,44 @@ export default function App() {
             <div>
               <p className="wanderer-stories-eyebrow">
                 <span aria-hidden="true">✦</span>
-                {t(lang, "reviews_eyebrow")}
+                {homeText(lang, "reviews_eyebrow")}
               </p>
-              <h2 id="wanderer-stories-title">{t(lang, "reviews_heading")}</h2>
+              <h2 id="wanderer-stories-title">{homeText(lang, "reviews_heading")}</h2>
             </div>
             <div className="wanderer-stories-intro">
-              <p>{t(lang, "reviews_intro")}</p>
-              <div aria-label="Five out of five average rating">
+              <p>{homeText(lang, "reviews_intro")}</p>
+              <div aria-label={t("Five out of five average rating")}>
                 <strong>4.9</strong>
-                <span><StarRating rating={5} /> 1,240+ stories</span>
+                <span><StarRating rating={5} />{" "}{t("1,240+ stories")}</span>
               </div>
             </div>
           </header>
 
           <div className="wanderer-stories-grid">
             <article className="wanderer-feature-card">
-              <img src={REVIEWS[0].cover} alt="Tea-covered hills around Ella" loading="lazy" />
+              <img src={REVIEWS[0].cover} alt={t("Tea-covered hills around Ella")} loading="lazy" />
               <div className="wanderer-feature-shade" />
               <div className="wanderer-feature-topline">
-                <span>{REVIEWS[0].destination}</span>
+                <span>{t(REVIEWS[0].destination)}</span>
                 <span className="wanderer-verified">
                   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.7 13.2-3-3 1.4-1.4 1.6 1.6 5-5 1.4 1.4-6.4 6.4Z" /></svg>
-                  {t(lang, "reviews_verified")}
+                  {homeText(lang, "reviews_verified")}
                 </span>
               </div>
               <div className="wanderer-feature-copy">
                 <span className="wanderer-quote-mark" aria-hidden="true">“</span>
-                <blockquote>{REVIEWS[0].text}</blockquote>
+                <blockquote>{t(REVIEWS[0].text)}</blockquote>
                 <footer>
                   <div className="wanderer-person">
                     <img src={REVIEWS[0].img} alt="" loading="lazy" />
                     <div>
                       <strong>{REVIEWS[0].name} <span>{REVIEWS[0].flag}</span></strong>
-                      <small>{REVIEWS[0].origin}</small>
+                      <small>{t(REVIEWS[0].origin)}</small>
                     </div>
                   </div>
                   <div className="wanderer-trip-meta">
-                    <span>{REVIEWS[0].trip}</span>
-                    <small>{REVIEWS[0].date}</small>
+                    <span>{t(REVIEWS[0].trip)}</span>
+                    <small>{t(REVIEWS[0].date)}</small>
                   </div>
                 </footer>
               </div>
@@ -2180,20 +2095,20 @@ export default function App() {
                   <div className="wanderer-story-number">0{index + 2}</div>
                   <div className="wanderer-story-rating">
                     <StarRating rating={review.rating} />
-                    <span>{t(lang, "reviews_verified")}</span>
+                    <span>{homeText(lang, "reviews_verified")}</span>
                   </div>
-                  <blockquote>“{review.text}”</blockquote>
+                  <blockquote>“{t(review.text)}”</blockquote>
                   <footer>
                     <div className="wanderer-person">
                       <img src={review.img} alt="" loading="lazy" />
                       <div>
                         <strong>{review.name} <span>{review.flag}</span></strong>
-                        <small>{review.origin}</small>
+                        <small>{t(review.origin)}</small>
                       </div>
                     </div>
                     <div className="wanderer-place-pill">
-                      <span>{review.destination}</span>
-                      <small>{review.date}</small>
+                      <span>{t(review.destination)}</span>
+                      <small>{t(review.date)}</small>
                     </div>
                   </footer>
                 </article>
@@ -2228,7 +2143,7 @@ export default function App() {
               lineHeight: 1.1,
             }}
           >
-            {t(lang, "newsletter_heading")}
+            {homeText(lang, "newsletter_heading")}
           </h2>
           <p
             className="mb-10"
@@ -2238,7 +2153,7 @@ export default function App() {
               fontSize: "1rem",
             }}
           >
-            {t(lang, "newsletter_sub")}
+            {homeText(lang, "newsletter_sub")}
           </p>
           <form
             className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
@@ -2252,8 +2167,8 @@ export default function App() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={t(lang, "newsletter_placeholder")}
-              aria-label={t(lang, "newsletter_placeholder")}
+              placeholder={homeText(lang, "newsletter_placeholder")}
+              aria-label={homeText(lang, "newsletter_placeholder")}
               required
               className="flex-1 px-5 py-3 rounded-full text-sm outline-none"
               style={{
@@ -2281,7 +2196,7 @@ export default function App() {
                 (e.currentTarget.style.transform = "scale(1)")
               }
             >
-              {t(lang, "newsletter_btn")}
+              {homeText(lang, "newsletter_btn")}
             </button>
           </form>
           {subscribed && (
@@ -2290,7 +2205,7 @@ export default function App() {
               style={{ color: "#064e3b" }}
               role="status"
             >
-              Thank you! Your travel updates are ready to go.
+              {t("Thank you! Your travel updates are ready to go.")}
             </p>
           )}
         </div>
@@ -2316,7 +2231,7 @@ export default function App() {
         <div className="site-footer-inner">
           <div className="site-footer-topline">
             <span className="site-footer-kicker">
-              <i aria-hidden="true" /> Plan less. Feel more.
+              <i aria-hidden="true" />{" "}{t("Plan less. Feel more.")}
             </span>
             <button
               type="button"
@@ -2325,9 +2240,9 @@ export default function App() {
                 top: 0,
                 behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
               })}
-              aria-label="Back to the top"
+              aria-label={t("Back to the top")}
             >
-              Back to top <span aria-hidden="true">↑</span>
+              {t("Back to top")}{" "}<span aria-hidden="true">↑</span>
             </button>
           </div>
 
@@ -2341,20 +2256,19 @@ export default function App() {
                 type="button"
                 className="site-footer-wordmark"
                 onClick={() => showHomeSection("home")}
-                aria-label="Lanka Ravana Tours home"
+                aria-label={t("Lanka Ravana Tours home")}
               >
                 <img src={footerLogo} alt="" width={384} height={384} loading="lazy" className="aspect-square h-auto w-[clamp(7rem,11vw,9.5rem)] max-w-full shrink-0 rounded-full object-cover ring-1 ring-amber-200/55" />
-                <span>Lanka Ravana<br />Tours</span>
+                <span>{t("Lanka Ravana")}<br />{t("Tours")}</span>
               </button>
               <p>
-                Thoughtful journeys through an island of ancient stories,
-                wild landscapes, and generous welcomes.
+                {t("Thoughtful journeys through an island of ancient stories, wild landscapes, and generous welcomes.")}
               </p>
             </div>
 
             <FooterContact />
 
-            <nav className="site-footer-nav" aria-label="Footer navigation">
+            <nav className="site-footer-nav" aria-label={t("Footer navigation")}>
               {[
                 {
                   heading: "Discover",
@@ -2383,7 +2297,7 @@ export default function App() {
                 },
               ].map((column) => (
                 <div className="site-footer-column" key={column.heading}>
-                  <p>{column.heading}</p>
+                  <p>{t(column.heading)}</p>
                   <ul>
                     {column.links.map((link) => (
                       <li key={link.label}>
@@ -2394,10 +2308,10 @@ export default function App() {
                               showPage(link.target as Page)
                             }
                           >
-                            {link.label}<span aria-hidden="true">↗</span>
+                            {t(link.label)}<span aria-hidden="true">↗</span>
                           </button>
                         ) : (
-                          <span>{link.label}</span>
+                          <span>{t(link.label)}</span>
                         )}
                       </li>
                     ))}
@@ -2408,19 +2322,21 @@ export default function App() {
           </div>
 
           <div className="site-footer-bottom">
-            <p>© 2026 Lanka Ravana Tours. Made with care for curious travellers.</p>
-            <div className="site-footer-legal" aria-label="Legal information">
-              <span>Privacy</span>
-              <span>Terms</span>
-              <span>Cookies</span>
+            <p>{t("© 2026 Lanka Ravana Tours. Made with care for curious travellers.")}</p>
+            <div className="site-footer-legal" aria-label={t("Legal information")}>
+              <span>{t("Privacy")}</span>
+              <span>{t("Terms")}</span>
+              <span>{t("Cookies")}</span>
             </div>
-            <div className="site-footer-languages" aria-label="Choose language">
+            <div className="site-footer-languages" role="group" aria-label={t("Choose language")}>
               {LANGUAGES.map((language) => (
                 <button
                   type="button"
                   key={language.code}
                   className={lang === language.code ? "is-active" : ""}
                   onClick={() => setLang(language.code)}
+                  lang={language.code}
+                  aria-pressed={lang === language.code}
                   title={language.label}
                   aria-label={language.label}
                 >
@@ -2432,7 +2348,7 @@ export default function App() {
         </div>
       </footer>
 
-      <nav className={`mobile-app-nav ${page === "reach-us" ? "mobile-app-nav--glass" : ""}`} aria-label="Mobile app navigation">
+      <nav className={`mobile-app-nav ${page === "reach-us" ? "mobile-app-nav--glass" : ""}`} aria-label={t("Mobile app navigation")}>
         {mobileNavItems.map((item) => {
           const isActive = page === item.target
           return (
@@ -2444,7 +2360,7 @@ export default function App() {
               onClick={() => showPage(item.target)}
             >
               <span aria-hidden="true">{item.icon}</span>
-              <small>{item.label}</small>
+              <small>{t(item.label)}</small>
             </button>
           )
         })}

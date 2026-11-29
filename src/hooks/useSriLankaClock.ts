@@ -1,11 +1,5 @@
-import { useEffect, useState } from "react"
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Colombo",
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-})
+import { useEffect, useMemo, useState } from "react"
+import { useLocale } from "../locale"
 
 const timeFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Colombo",
@@ -15,6 +9,13 @@ const timeFormat = new Intl.DateTimeFormat("en-GB", {
 })
 
 export function useSriLankaClock() {
+  const { lang } = useLocale()
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, {
+    timeZone: "Asia/Colombo",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  }), [lang])
   const [currentMinute, setCurrentMinute] = useState(() => Math.floor(Date.now() / 60_000))
 
   useEffect(() => {

@@ -1,0 +1,684 @@
+{
+  "expressions": [
+    "DestinationsPage.tsx:941 alt",
+    "DestinationsPage.tsx:949 destination.name",
+    "DestinationsPage.tsx:1003 destination.name",
+    "DestinationsPage.tsx:1005 district",
+    "DestinationsPage.tsx:1006 destination.name",
+    "DestinationsPage.tsx:1019 item",
+    "DestinationsPage.tsx:1031 place.category",
+    "DestinationsPage.tsx:1034 destination.name",
+    "DestinationsPage.tsx:1034 place.name",
+    "DestinationsPage.tsx:1034 place.description",
+    "DestinationsPage.tsx:1044 artworkAlt",
+    "DestinationsPage.tsx:1053 place.best",
+    "DestinationsPage.tsx:1053 place.time",
+    "DestinationsPage.tsx:1053 place.tip",
+    "DestinationsPage.tsx:1055 place.name",
+    "DestinationsPage.tsx:1328 label",
+    "DestinationsPage.tsx:1346 getCategory(destination)",
+    "DestinationsPage.tsx:1346 destination.name",
+    "DestinationsPage.tsx:1346 destination.tag",
+    "DestinationsPage.tsx:1367 point.label",
+    "DestinationsPage.tsx:1390 point.label",
+    "DestinationsPage.tsx:1398 mapSelection.name",
+    "DestinationsPage.tsx:1399 mapSelection.name",
+    "DestinationsPage.tsx:1400 mapIntel?.district",
+    "DestinationsPage.tsx:1402 mapGuide.intro",
+    "DestinationsPage.tsx:1403 getCategory(mapSelection)",
+    "DestinationsPage.tsx:1403 mapIntel?.bestFor",
+    "DestinationsPage.tsx:1403 mapSelection.tag",
+    "DestinationsPage.tsx:1404 mapSelection.name",
+    "DestinationsPage.tsx:1441 getCategory(destination)",
+    "DestinationsPage.tsx:1441 destination.name",
+    "DestinationsPage.tsx:1441 destination.tag",
+    "DestinationsPage.tsx:1452 mapSelection.tag",
+    "DestinationsPage.tsx:1452 getCategory(mapSelection)",
+    "DestinationsPage.tsx:1453 mapSelection.name",
+    "DestinationsPage.tsx:1454 mapGuide.intro",
+    "DestinationsPage.tsx:1458 mapGuide.bestTime",
+    "DestinationsPage.tsx:1459 mapGuide.stay",
+    "DestinationsPage.tsx:1460 smartTrip.distance",
+    "DestinationsPage.tsx:1460 smartTrip.drive",
+    "DestinationsPage.tsx:1464 highlight",
+    "DestinationsPage.tsx:1465 place",
+    "DestinationsPage.tsx:1468 mapIntel?.routeNote",
+    "DestinationsPage.tsx:1472 mapSelection.name",
+    "DestinationsPage.tsx:1477 mapSelection.name",
+    "DestinationsPage.tsx:1481 mapIntel?.bestFor",
+    "DestinationsPage.tsx:1481 smartTrip.mood",
+    "DestinationsPage.tsx:1481 mapSelection.name",
+    "DestinationsPage.tsx:1525 smartTrip.mood",
+    "DestinationsPage.tsx:1528 getCategory(mapSelection)",
+    "DestinationsPage.tsx:1529 mapSelection.name",
+    "DestinationsPage.tsx:1530 mapSelection.tag",
+    "DestinationsPage.tsx:1530 mapSelection.type",
+    "DestinationsPage.tsx:1532 smartTrip.distance",
+    "DestinationsPage.tsx:1533 smartTrip.drive",
+    "DestinationsPage.tsx:1561 getCategory(destination)",
+    "DestinationsPage.tsx:1562 destination.name",
+    "DestinationsPage.tsx:1563 destination.type",
+    "DestinationsPage.tsx:1588 getCategory(mapSelection)",
+    "DestinationsPage.tsx:1595 getCategory(mapSelection)",
+    "DestinationsPage.tsx:1596 mapSelection.name",
+    "DestinationsPage.tsx:1597 mapSelection.tag",
+    "DestinationsPage.tsx:1597 mapSelection.type",
+    "DestinationsPage.tsx:1601 smartTrip.distance",
+    "DestinationsPage.tsx:1602 smartTrip.drive",
+    "DestinationsPage.tsx:1648 mapSelection.name",
+    "DestinationsPage.tsx:1653 destination.name",
+    "DestinationsPage.tsx:1658 mapSelection.name",
+    "DestinationsPage.tsx:1661 mapSelection.name",
+    "DestinationsPage.tsx:1680 smartTrip.distance",
+    "DestinationsPage.tsx:1681 smartTrip.drive",
+    "DestinationsPage.tsx:1682 smartTrip.mood",
+    "DestinationsPage.tsx:1684 mapSelection.name",
+    "DestinationsPage.tsx:1711 value",
+    "DestinationsPage.tsx:1712 label",
+    "DestinationsPage.tsx:1713 note",
+    "DestinationsPage.tsx:1729 filter",
+    "DestinationsPage.tsx:1753 destination.tag",
+    "DestinationsPage.tsx:1757 intelligence?.district",
+    "DestinationsPage.tsx:1757 category",
+    "DestinationsPage.tsx:1763 intelligence?.bestFor",
+    "DestinationsPage.tsx:1763 destination.type",
+    "DestinationsPage.tsx:1764 destination.name",
+    "DestinationsPage.tsx:1765 intelligence?.routeNote",
+    "DestinationsPage.tsx:1765 guide.intro",
+    "DestinationsPage.tsx:1770 place",
+    "DestinationsPage.tsx:1776 guide.bestTime",
+    "DestinationsPage.tsx:1776 guide.stay",
+    "DestinationsPage.tsx:1817 selected.tag",
+    "DestinationsPage.tsx:1821 selectedCategory",
+    "DestinationsPage.tsx:1821 selected.type",
+    "DestinationsPage.tsx:1822 selected.name",
+    "DestinationsPage.tsx:1835 selectedGuide?.intro",
+    "DestinationsPage.tsx:1836 selectedIntel?.routeNote",
+    "DestinationsPage.tsx:1840 label",
+    "DestinationsPage.tsx:1840 value",
+    "DestinationsPage.tsx:1847 selected.name",
+    "DestinationsPage.tsx:1848 selectedIntel.district",
+    "DestinationsPage.tsx:1854 place",
+    "DestinationsPage.tsx:1866 highlight",
+    "DestinationsPage.tsx:1881 getCategory(destination)",
+    "DestinationsPage.tsx:1881 destination.name",
+    "DestinationsPage.tsx:1887 selected.name",
+    "DestinationsPage.tsx:1904 nearbySelection.parent.name",
+    "DestinationsPage.tsx:1905 nearbyStory.kind",
+    "DestinationsPage.tsx:1908 nearbyParentIntel?.district",
+    "DestinationsPage.tsx:1909 nearbySelection.place",
+    "DestinationsPage.tsx:1911 nearbySelection.parent.name",
+    "DestinationsPage.tsx:1912 nearbyStory.bestMoment",
+    "DestinationsPage.tsx:1913 nearbyStory.visitTime",
+    "DestinationsPage.tsx:1922 nearbyStory.intro",
+    "DestinationsPage.tsx:1926 label",
+    "DestinationsPage.tsx:1926 value",
+    "DestinationsPage.tsx:1934 highlight",
+    "DestinationsPage.tsx:1941 nearbyStory.travelTip",
+    "DestinationsPage.tsx:1947 nearbySelection.place",
+    "DestinationsPage.tsx:1960 destination.name",
+    "ExperiencesPage.tsx:154 item",
+    "ExperiencesPage.tsx:163 experience.category",
+    "ExperiencesPage.tsx:163 experience.places[0]",
+    "ExperiencesPage.tsx:163 experience.title",
+    "ExperiencesPage.tsx:163 experience.short",
+    "ExperiencesPage.tsx:164 experience.duration",
+    "ExperiencesPage.tsx:194 selected.category",
+    "ExperiencesPage.tsx:195 selected.short",
+    "ExperiencesPage.tsx:195 selected.title",
+    "ExperiencesPage.tsx:195 selected.description",
+    "ExperiencesPage.tsx:195 selected.places.join(\" · \")",
+    "ExperiencesPage.tsx:195 selected.duration",
+    "ExperiencesPage.tsx:195 selected.season",
+    "ExperiencesPage.tsx:195 activity",
+    "ExperiencesPage.tsx:195 selected.tip",
+    "GalleryPage.tsx:415 item",
+    "GalleryPage.tsx:425 collection.category",
+    "GalleryPage.tsx:425 collection.name",
+    "GalleryPage.tsx:434 activeCollection.eyebrow",
+    "GalleryPage.tsx:434 activeCollection.name",
+    "GalleryPage.tsx:434 activeCollection.location",
+    "GalleryPage.tsx:455 image.title",
+    "GalleryPage.tsx:455 activeCollection.name",
+    "GalleryPage.tsx:464 activeImage.title",
+    "GalleryPage.tsx:464 activeImage.detail",
+    "GalleryPage.tsx:477 activeCollection.description",
+    "GalleryPage.tsx:487 collection.category",
+    "GalleryPage.tsx:487 collection.name",
+    "GalleryPage.tsx:499 activeImage.title",
+    "GalleryPage.tsx:499 activeCollection.name",
+    "TravellerFeedback.tsx:121 ratingLabels[selectedRating - 1]",
+    "ReachUsPage.tsx:97 style",
+    "PlacesToExperience.tsx:109 option",
+    "PlacesToExperience.tsx:133 place.area",
+    "PlacesToExperience.tsx:134 place.name",
+    "PlacesToExperience.tsx:138 place.description",
+    "PlacesToExperience.tsx:142 highlight",
+    "SriLankaTravelGuide.tsx:94 item",
+    "SriLankaTravelGuide.tsx:120 title",
+    "SriLankaTravelGuide.tsx:129 tip",
+    "SriLankaTravelGuide.tsx:139 resource.label",
+    "TourPicker.tsx:68 tour.days.toLowerCase()",
+    "TourPicker.tsx:68 experienceOf(tour)",
+    "TourPicker.tsx:69 tour.title",
+    "TourPicker.tsx:168 label",
+    "TourPicker.tsx:180 option",
+    "TourPicker.tsx:257 photo.location",
+    "TourPicker.tsx:406 experienceOf(tour)",
+    "TourPicker.tsx:407 tour.days.toLowerCase()",
+    "TourPicker.tsx:414 tour.title",
+    "TourPicker.tsx:417 dailyEstimate(tour)",
+    "TourPicker.tsx:420 tour.description",
+    "TourPicker.tsx:427 place",
+    "TourPicker.tsx:437 tour.style",
+    "TourPicker.tsx:475 selectedTour?.title",
+    "TourPicker.tsx:482 selectedTour.days",
+    "TourPicker.tsx:484 experienceOf(selectedTour)",
+    "TourPicker.tsx:485 selectedTour.bestFor",
+    "TourPicker.tsx:487 selectedTour.description",
+    "TourPicker.tsx:492 days",
+    "TourPicker.tsx:493 plan",
+    "TourPicker.tsx:498 dailyEstimate(selectedTour)",
+    "ToursPage.tsx:142 title",
+    "ToursPage.tsx:164 title",
+    "ToursPage.tsx:165 copy",
+    "ToursPage.tsx:228 place.name",
+    "ToursPage.tsx:242 place.name",
+    "ToursPage.tsx:249 activeMapPlace.name",
+    "ToursPage.tsx:250 activeMapPlace.name",
+    "ToursPage.tsx:251 activeMapPlace.district",
+    "ToursPage.tsx:253 activeMapPlace.summary",
+    "ToursPage.tsx:254 tag",
+    "ToursPage.tsx:301 activeVehicle.name",
+    "ToursPage.tsx:306 activeVehicle.name",
+    "ToursPage.tsx:307 activeVehicle.type",
+    "ToursPage.tsx:315 vehicle.name",
+    "ToursPage.tsx:315 vehicle.type",
+    "ToursPage.tsx:323 day.day",
+    "ToursPage.tsx:323 day.theme",
+    "ToursPage.tsx:323 day.title",
+    "ToursPage.tsx:323 activity",
+    "ToursPage.tsx:323 day.stay",
+    "SectionNavigator.tsx:125 item.label",
+    "FooterContact.tsx:39 contactDetails.location",
+    "App.tsx:769 fallbackAlt",
+    "App.tsx:769 alt",
+    "App.tsx:821 tour.title",
+    "App.tsx:824 tour.type",
+    "App.tsx:825 tour.days",
+    "App.tsx:828 tour.bestFor",
+    "App.tsx:830 tour.title",
+    "App.tsx:844 tour.type",
+    "App.tsx:844 tour.days",
+    "App.tsx:845 tour.title",
+    "App.tsx:846 tour.description",
+    "App.tsx:852 highlight",
+    "App.tsx:1366 item.label",
+    "App.tsx:1500 item.label",
+    "App.tsx:1662 s.label",
+    "App.tsx:1724 dest.name",
+    "App.tsx:1728 dest.tag",
+    "App.tsx:1730 dest.type",
+    "App.tsx:1731 dest.name",
+    "App.tsx:1950 DESTINATIONS[destinationFocus].name",
+    "App.tsx:1958 DESTINATIONS[destinationFocus].tag",
+    "App.tsx:1959 DESTINATIONS[destinationFocus].name",
+    "App.tsx:1960 DESTINATIONS[destinationFocus].type",
+    "App.tsx:1978 destination.name",
+    "App.tsx:2152 REVIEWS[0].destination",
+    "App.tsx:2160 REVIEWS[0].text",
+    "App.tsx:2166 REVIEWS[0].origin",
+    "App.tsx:2170 REVIEWS[0].trip",
+    "App.tsx:2171 REVIEWS[0].date",
+    "App.tsx:2185 review.text",
+    "App.tsx:2191 review.origin",
+    "App.tsx:2195 review.destination",
+    "App.tsx:2196 review.date",
+    "App.tsx:2386 column.heading",
+    "App.tsx:2397 link.label",
+    "App.tsx:2400 link.label",
+    "App.tsx:2447 item.label"
+  ],
+  "templates": [
+    [
+      "DestinationsPage.tsx:90",
+      "{0}assets/"
+    ],
+    [
+      "DestinationsPage.tsx:279",
+      "{0} adds another layer to {1}'s story through sacred traditions, architecture and local history. Move slowly, observe respectfully and leave space for the details that make the site meaningful."
+    ],
+    [
+      "DestinationsPage.tsx:282",
+      "{0} opens a wilder side of the region around {1}, with protected habitats and opportunities to understand Sri Lanka's biodiversity beyond the main attraction."
+    ],
+    [
+      "DestinationsPage.tsx:285",
+      "{0} is a refreshing extension of {1}, shaped by water, local livelihoods and an unhurried tropical rhythm. It works especially well as a sunrise, sunset or half-day escape."
+    ],
+    [
+      "DestinationsPage.tsx:288",
+      "{0} reveals the landscape around {1} from a different angle—through trails, viewpoints, gardens or cool-climate scenery that rewards a slower visit."
+    ],
+    [
+      "DestinationsPage.tsx:290",
+      "{0} is a worthwhile addition around {1}, offering a closer look at the region's everyday character, community, food and lesser-known stories."
+    ],
+    [
+      "DestinationsPage.tsx:933",
+      "{0} — photo unavailable"
+    ],
+    [
+      "DestinationsPage.tsx:974",
+      "{0}, {1}, Sri Lanka"
+    ],
+    [
+      "DestinationsPage.tsx:978",
+      "Local flavours of {0}"
+    ],
+    [
+      "DestinationsPage.tsx:978",
+      "Discover the food culture around {0} through locally owned rice-and-curry kitchens, family restaurants and regional specialities prepared with seasonal Sri Lankan ingredients."
+    ],
+    [
+      "DestinationsPage.tsx:978",
+      "local restaurants near {0}, Sri Lanka"
+    ],
+    [
+      "DestinationsPage.tsx:979",
+      "{0} market & café trail"
+    ],
+    [
+      "DestinationsPage.tsx:979",
+      "cafes and markets near {0}, Sri Lanka"
+    ],
+    [
+      "DestinationsPage.tsx:980",
+      "Boutique stays near {0}"
+    ],
+    [
+      "DestinationsPage.tsx:980",
+      "boutique hotels near {0}, Sri Lanka"
+    ],
+    [
+      "DestinationsPage.tsx:981",
+      "{0} guesthouses & nature lodges"
+    ],
+    [
+      "DestinationsPage.tsx:981",
+      "guest houses and nature lodges near {0}, Sri Lanka"
+    ],
+    [
+      "DestinationsPage.tsx:986",
+      "{0}area-guides/{1}"
+    ],
+    [
+      "DestinationsPage.tsx:996",
+      "Landscape around {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1015",
+      "Back to {0} destination guide"
+    ],
+    [
+      "DestinationsPage.tsx:1031",
+      "Regional view for {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1041",
+      "{0}-gallery-{1}"
+    ],
+    [
+      "DestinationsPage.tsx:1044",
+      "{0} travel view {1}"
+    ],
+    [
+      "DestinationsPage.tsx:1055",
+      "Map of {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1157",
+      "{0}, Sri Lanka"
+    ],
+    [
+      "DestinationsPage.tsx:1169",
+      "{0}, {1}, Sri Lanka"
+    ],
+    [
+      "DestinationsPage.tsx:1343",
+      "destination-hero-postcard destination-hero-postcard-{0}"
+    ],
+    [
+      "DestinationsPage.tsx:1357",
+      "{0}rem"
+    ],
+    [
+      "DestinationsPage.tsx:1363",
+      "translate3d({0}%, {1}%, 0) scale({2})"
+    ],
+    [
+      "DestinationsPage.tsx:1367",
+      "Zoom to {0} and show details"
+    ],
+    [
+      "DestinationsPage.tsx:1468",
+      "Allow enough time to experience {0} at a relaxed pace."
+    ],
+    [
+      "DestinationsPage.tsx:1476",
+      "guide-map-{0}"
+    ],
+    [
+      "DestinationsPage.tsx:1476",
+      "Satellite map of {0}, Sri Lanka"
+    ],
+    [
+      "DestinationsPage.tsx:1490",
+      "background-{0}"
+    ],
+    [
+      "DestinationsPage.tsx:1520",
+      "spotlight-{0}"
+    ],
+    [
+      "DestinationsPage.tsx:1565",
+      "transition group-hover:translate-x-1 {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1576",
+      "Google satellite map of {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1623",
+      "{0}deg"
+    ],
+    [
+      "DestinationsPage.tsx:1624",
+      "{0}deg"
+    ],
+    [
+      "DestinationsPage.tsx:1657",
+      "Example route from Colombo to {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1748",
+      "Open full guide to {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1808",
+      "{0} destination guide"
+    ],
+    [
+      "DestinationsPage.tsx:1814",
+      "Landscape around {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1836",
+      "Known for {0}, {1} brings together beautiful scenery, local character and memorable island experiences."
+    ],
+    [
+      "DestinationsPage.tsx:1895",
+      "{0} nearby place details"
+    ],
+    [
+      "DestinationsPage.tsx:1900",
+      "Regional view near {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1925",
+      "{0} District"
+    ],
+    [
+      "DestinationsPage.tsx:1949",
+      "Satellite map of {0}"
+    ],
+    [
+      "DestinationsPage.tsx:1958",
+      "Regional inspiration from {0}"
+    ],
+    [
+      "ExperiencesPage.tsx:158",
+      "atlas-card {0}"
+    ],
+    [
+      "ExperiencesPage.tsx:159",
+      "Explore {0}"
+    ],
+    [
+      "ExperiencesPage.tsx:160",
+      "{0} in Sri Lanka"
+    ],
+    [
+      "ExperiencesPage.tsx:194",
+      "{0} in Sri Lanka"
+    ],
+    [
+      "GalleryPage.tsx:167",
+      "{0}, captured among the distinctive landscapes and local character of {1}."
+    ],
+    [
+      "GalleryPage.tsx:196",
+      "A closer view of {0} and the distinctive scenery of {1}."
+    ],
+    [
+      "GalleryPage.tsx:452",
+      "translate3d(-{0}%,0,0)"
+    ],
+    [
+      "GalleryPage.tsx:454",
+      "Open {0} full screen"
+    ],
+    [
+      "GalleryPage.tsx:461",
+      "Expand {0}"
+    ],
+    [
+      "GalleryPage.tsx:462",
+      "Show slide {0}"
+    ],
+    [
+      "GalleryPage.tsx:469",
+      "{0} image thumbnails"
+    ],
+    [
+      "GalleryPage.tsx:471",
+      "View image {0}: {1}"
+    ],
+    [
+      "GalleryPage.tsx:487",
+      "{0} collection cover"
+    ],
+    [
+      "GalleryPage.tsx:496",
+      "{0} full-screen image viewer"
+    ],
+    [
+      "TravellerFeedback.tsx:113",
+      "{0} out of 5 stars, {1}"
+    ],
+    [
+      "TravellerFeedback.tsx:132",
+      "{0} block resize-y"
+    ],
+    [
+      "ReachUsPage.tsx:83",
+      "mailto:{0}"
+    ],
+    [
+      "PlacesToExperience.tsx:15",
+      "{0}assets/"
+    ],
+    [
+      "PlacesToExperience.tsx:139",
+      "Highlights in {0}"
+    ],
+    [
+      "SriLankaTravelGuide.tsx:12",
+      "{0}assets/"
+    ],
+    [
+      "TourPicker.tsx:55",
+      "About ${0} per person per day"
+    ],
+    [
+      "TourPicker.tsx:63",
+      "{0}assets/{1}"
+    ],
+    [
+      "TourPicker.tsx:84",
+      "Tour quote request - {0}"
+    ],
+    [
+      "TourPicker.tsx:88",
+      "I'd like an itemized quote for {0} ({1})."
+    ],
+    [
+      "TourPicker.tsx:89",
+      "Travel dates: {0}"
+    ],
+    [
+      "TourPicker.tsx:90",
+      "Travellers: {0}"
+    ],
+    [
+      "TourPicker.tsx:91",
+      "Hotel or activity preferences: {0}"
+    ],
+    [
+      "TourPicker.tsx:96",
+      "To: {0}\r\nSubject: {1}\r\n\r\n{2}"
+    ],
+    [
+      "TourPicker.tsx:98",
+      "mailto:{0}?subject={1}&body={2}"
+    ],
+    [
+      "TourPicker.tsx:136",
+      "{0} resize-y"
+    ],
+    [
+      "TourPicker.tsx:203",
+      "{0}assets/"
+    ],
+    [
+      "TourPicker.tsx:237",
+      "Photos for {0}"
+    ],
+    [
+      "TourPicker.tsx:263",
+      "{0} photo slideshow for {1}"
+    ],
+    [
+      "TourPicker.tsx:271",
+      "Photo controls for {0}"
+    ],
+    [
+      "TourPicker.tsx:283",
+      "Show photo of {0}"
+    ],
+    [
+      "TourPicker.tsx:378",
+      "space-y-5 {0}"
+    ],
+    [
+      "TourPicker.tsx:433",
+      "View details for {0}"
+    ],
+    [
+      "TourPicker.tsx:436",
+      "Request a quote for {0}"
+    ],
+    [
+      "ToursPage.tsx:130",
+      "tour-about-tab-{0}"
+    ],
+    [
+      "ToursPage.tsx:131",
+      "tour-about-panel-{0}"
+    ],
+    [
+      "ToursPage.tsx:156",
+      "tour-about-panel-{0}"
+    ],
+    [
+      "ToursPage.tsx:158",
+      "tour-about-tab-{0}"
+    ],
+    [
+      "ToursPage.tsx:225",
+      "scale({0})"
+    ],
+    [
+      "ToursPage.tsx:228",
+      "Show {0} details"
+    ],
+    [
+      "ToursPage.tsx:313",
+      "Preview {0}"
+    ],
+    [
+      "ScrollVanStory.tsx:36",
+      "translate3d(calc(-50% + {0}px), calc(-50% + {1}px), 0) scale({2}) rotateX({3}deg) rotateY({4}deg) rotateZ({5}deg)"
+    ],
+    [
+      "SectionNavigator.tsx:118",
+      "{0} page sections"
+    ],
+    [
+      "SectionNavigator.tsx:123",
+      "Go to {0}"
+    ],
+    [
+      "FooterClock.tsx:32",
+      "{0} cursor-pointer"
+    ],
+    [
+      "FooterContact.tsx:31",
+      "mailto:{0}"
+    ],
+    [
+      "FooterContact.tsx:31",
+      "{0} [overflow-wrap:anywhere]"
+    ],
+    [
+      "App.tsx:768",
+      "{0}assets/{1}"
+    ],
+    [
+      "App.tsx:817",
+      "{0}. Flip card for journey details."
+    ],
+    [
+      "App.tsx:883",
+      "transport-showcase{0}"
+    ],
+    [
+      "App.tsx:895",
+      "{0}deg"
+    ],
+    [
+      "App.tsx:896",
+      "{0}deg"
+    ],
+    [
+      "App.tsx:1761",
+      "{0}s"
+    ],
+    [
+      "App.tsx:1813",
+      "translate3d(-{0}%, 0, 0)"
+    ],
+    [
+      "App.tsx:1911",
+      "url({0})"
+    ],
+    [
+      "App.tsx:2006",
+      "Show {0}"
+    ],
+    [
+      "App.tsx:2435",
+      "mobile-app-nav {0}"
+    ]
+  ]
+}

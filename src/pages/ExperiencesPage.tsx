@@ -1,3 +1,4 @@
+import { useLocale } from "../locale"
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import type { Destination } from "./DestinationsPage"
 
@@ -47,6 +48,7 @@ const EXPERIENCES: Experience[] = [
 const FILTERS = ["All", "Nature", "Culture", "Coast", "Lifestyle"] as const
 
 export default function ExperiencesPage({ onNavigate }: ExperiencesPageProps) {
+  const { t } = useLocale()
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All")
   const [selected, setSelected] = useState<Experience | null>(null)
   const heroRef = useRef<HTMLElement | null>(null)
@@ -112,28 +114,28 @@ export default function ExperiencesPage({ onNavigate }: ExperiencesPageProps) {
       <section id="experiences-overview" ref={heroRef} className="experience-atlas__hero" aria-labelledby="experience-hero-title">
         <div className="experience-atlas__hero-stage">
           <div className="experience-atlas__hero-scene">
-            <img className="experience-atlas__hero-image experience-atlas__hero-image--base" src="/assets/experiences-hero-sri-lanka.png" alt="Sri Lanka landscape with Sigiriya, a hill-country train, tea fields, an elephant and tropical coast" width="1672" height="941" decoding="async" fetchPriority="high" draggable={false} />
+            <img className="experience-atlas__hero-image experience-atlas__hero-image--base" src="/assets/experiences-hero-sri-lanka.png" alt={t("Sri Lanka landscape with Sigiriya, a hill-country train, tea fields, an elephant and tropical coast")} width="1672" height="941" decoding="async" fetchPriority="high" draggable={false} />
             <div className="experience-atlas__hero-light" aria-hidden="true" />
           </div>
           <div className="experience-atlas__hero-overlay" />
-          <div className="experience-atlas__navline"><span>06° 56′ N · 79° 51′ E</span><span>Move to look · scroll to enter ↓</span></div>
+          <div className="experience-atlas__navline"><span>{t("06° 56′ N · 79° 51′ E")}</span><span>{t("Move to look · scroll to enter ↓")}</span></div>
           <div className="experience-atlas__hero-copy">
-            <p className="experience-atlas__kicker"><span /> The island, experienced</p>
-            <h1 id="experience-hero-title"><span>Discover the</span><em>Magic of Sri Lanka</em></h1>
+            <p className="experience-atlas__kicker"><span />{" "}{t("The island, experienced")}</p>
+            <h1 id="experience-hero-title"><span>{t("Discover the")}</span><em>{t("Magic of Sri Lanka")}</em></h1>
             <div className="experience-atlas__hero-bottom">
-              <p>From first-light safaris to last-light swims, discover 18 ways to experience one unforgettable island.</p>
-              <button type="button" onClick={() => document.getElementById("experience-finder")?.scrollIntoView({ behavior: "smooth" })}>Explore experiences <span>↘</span></button>
+              <p>{t("From first-light safaris to last-light swims, discover 18 ways to experience one unforgettable island.")}</p>
+              <button type="button" onClick={() => document.getElementById("experience-finder")?.scrollIntoView({ behavior: "smooth" })}>{t("Explore experiences")}{" "}<span>↘</span></button>
             </div>
           </div>
-          <div className="experience-atlas__hero-stamp"><strong>18</strong><span>curated<br />experiences</span></div>
-          <div className="experience-atlas__hero-scroll" aria-hidden="true"><span /><b>Scroll into the island</b></div>
+          <div className="experience-atlas__hero-stamp"><strong>18</strong><span>{t("curated")}<br />{t("experiences")}</span></div>
+          <div className="experience-atlas__hero-scroll" aria-hidden="true"><span /><b>{t("Scroll into the island")}</b></div>
         </div>
       </section>
 
       <section id="experiences-intro" className="experience-atlas__manifesto scroll-mt-24">
-        <div><p className="experience-atlas__kicker"><span /> More than a destination</p><h2>Come for the view.<br /><em>Leave with a story.</em></h2></div>
-        <div><p>Sri Lanka fits astonishing variety into one small island: cloud forests and coral bays, ancient capitals and living kitchens, quiet rituals and wild encounters.</p><p>This guide turns that variety into an easy starting point. Choose a feeling, see where it leads, then shape the pace around you.</p></div>
-        <div className="experience-atlas__manifesto-image"><img src="/assets/minneriya-national-park-main.png" alt="Elephants crossing the grassland at Minneriya" /><span>Wild encounters · Minneriya</span></div>
+        <div><p className="experience-atlas__kicker"><span />{" "}{t("More than a destination")}</p><h2>{t("Come for the view.")}<br /><em>{t("Leave with a story.")}</em></h2></div>
+        <div><p>{t("Sri Lanka fits astonishing variety into one small island: cloud forests and coral bays, ancient capitals and living kitchens, quiet rituals and wild encounters.")}</p><p>{t("This guide turns that variety into an easy starting point. Choose a feeling, see where it leads, then shape the pace around you.")}</p></div>
+        <div className="experience-atlas__manifesto-image"><img src="/assets/minneriya-national-park-main.png" alt={t("Elephants crossing the grassland at Minneriya")} /><span>{t("Wild encounters · Minneriya")}</span></div>
       </section>
 
       <section id="experience-finder" className="experience-finder scroll-mt-24">
@@ -147,21 +149,21 @@ export default function ExperiencesPage({ onNavigate }: ExperiencesPageProps) {
           <span className="experience-finder__moon" />
         </div>
         <header>
-          <div><p className="experience-atlas__kicker"><span /> Your experience atlas</p><h2>Choose what<br />moves you.</h2></div>
-          <p>Filter by the kind of day you want. Open any card for the best places, ideal timing and a few thoughtful travel notes.</p>
+          <div><p className="experience-atlas__kicker"><span />{" "}{t("Your experience atlas")}</p><h2>{t("Choose what")}<br />{t("moves you.")}</h2></div>
+          <p>{t("Filter by the kind of day you want. Open any card for the best places, ideal timing and a few thoughtful travel notes.")}</p>
         </header>
-        <div className="experience-finder__filters" role="group" aria-label="Filter experiences by type">
-          {FILTERS.map((item) => <button type="button" key={item} className={filter === item ? "is-active" : ""} onClick={() => setFilter(item)}><span>{item}</span><b>{item === "All" ? EXPERIENCES.length : EXPERIENCES.filter((exp) => exp.category === item).length}</b></button>)}
+        <div className="experience-finder__filters" role="group" aria-label={t("Filter experiences by type")}>
+          {FILTERS.map((item) => <button type="button" key={item} className={filter === item ? "is-active" : ""} onClick={() => setFilter(item)}><span>{t(item)}</span><b>{item === "All" ? EXPERIENCES.length : EXPERIENCES.filter((exp) => exp.category === item).length}</b></button>)}
         </div>
         <div className="experience-finder__grid">
           {visible.map((experience, index) => (
             <article className={`atlas-card ${index === 0 ? "atlas-card--wide" : ""}`} key={experience.id} style={{ "--experience-accent": experience.accent } as CSSProperties}>
-              <button type="button" onClick={() => setSelected(experience)} aria-label={`Explore ${experience.title}`}>
-                <img src={experience.image} alt={`${experience.title} in Sri Lanka`} loading={index < 3 ? "eager" : "lazy"} />
+              <button type="button" onClick={() => setSelected(experience)} aria-label={t("Explore {0}", t(experience.title))}>
+                <img src={experience.image} alt={t("{0} in Sri Lanka", t(experience.title))} loading={index < 3 ? "eager" : "lazy"} />
                 <div className="atlas-card__shade" />
                 <div className="atlas-card__top"><span>{experience.number}</span><i>{experience.icon}</i></div>
-                <div className="atlas-card__copy"><p>{experience.category} · {experience.places[0]}</p><h3>{experience.title}</h3><span>{experience.short}</span></div>
-                <div className="atlas-card__foot"><span>{experience.duration}</span><b>Explore ↗</b></div>
+                <div className="atlas-card__copy"><p>{t(experience.category)} · {t(experience.places[0])}</p><h3>{t(experience.title)}</h3><span>{t(experience.short)}</span></div>
+                <div className="atlas-card__foot"><span>{t(experience.duration)}</span><b>{t("Explore ↗")}</b></div>
               </button>
             </article>
           ))}
@@ -169,30 +171,30 @@ export default function ExperiencesPage({ onNavigate }: ExperiencesPageProps) {
       </section>
 
       <section id="experiences-seasons" className="experience-season scroll-mt-24">
-        <div className="experience-season__intro"><p className="experience-atlas__kicker"><span /> Follow the good weather</p><h2>There is always<br />a coast in season.</h2><p>Sri Lanka’s two monsoon patterns mean the best beach, surf and wildlife conditions move around the island through the year.</p></div>
+        <div className="experience-season__intro"><p className="experience-atlas__kicker"><span />{" "}{t("Follow the good weather")}</p><h2>{t("There is always")}<br />{t("a coast in season.")}</h2><p>{t("Sri Lanka’s two monsoon patterns mean the best beach, surf and wildlife conditions move around the island through the year.")}</p></div>
         <div className="experience-season__board">
-          <article><span>DEC — APR</span><h3>South & west</h3><p>Beach days in Mirissa and Galle, hill-country trains, whale watching and dry-season trails.</p><div><b>28°C</b><small>Coast average</small></div></article>
-          <article><span>MAY — SEP</span><h3>East & north</h3><p>Arugam Bay surf, calm Trincomalee water, Pasikudah beaches and Cultural Triangle journeys.</p><div><b>30°C</b><small>Coast average</small></div></article>
-          <article><span>ALL YEAR</span><h3>Culture & flavour</h3><p>Temples, markets, craft, cuisine and city discoveries remain rewarding in every season.</p><div><b>365</b><small>Days to explore</small></div></article>
+          <article><span>{t("DEC — APR")}</span><h3>{t("South & west")}</h3><p>{t("Beach days in Mirissa and Galle, hill-country trains, whale watching and dry-season trails.")}</p><div><b>{t("28°C")}</b><small>{t("Coast average")}</small></div></article>
+          <article><span>{t("MAY — SEP")}</span><h3>{t("East & north")}</h3><p>{t("Arugam Bay surf, calm Trincomalee water, Pasikudah beaches and Cultural Triangle journeys.")}</p><div><b>{t("30°C")}</b><small>{t("Coast average")}</small></div></article>
+          <article><span>{t("ALL YEAR")}</span><h3>{t("Culture & flavour")}</h3><p>{t("Temples, markets, craft, cuisine and city discoveries remain rewarding in every season.")}</p><div><b>365</b><small>{t("Days to explore")}</small></div></article>
         </div>
       </section>
 
       <section id="experiences-day" className="experience-day scroll-mt-24">
-        <div className="experience-day__image"><img src="/assets/first-light-firelight-dining.png" alt="Sri Lankan rice and curry served at sunset overlooking the tea country" /><span>One island · a thousand stories</span></div>
-        <div className="experience-day__content"><p className="experience-atlas__kicker"><span /> A day worth travelling for</p><h2>First light<br />to firelight.</h2><ol><li><time>05:30</time><div><strong>Climb before sunrise</strong><p>Cool air, quiet paths and gold arriving over the plains.</p></div></li><li><time>10:30</time><div><strong>Cook with a local host</strong><p>Market vegetables, fresh hoppers and recipes told by memory.</p></div></li><li><time>15:30</time><div><strong>Follow the wild</strong><p>A slow safari as elephants emerge into evening light.</p></div></li><li><time>19:30</time><div><strong>Dinner under the stars</strong><p>Night sounds, warm spice and nowhere else to be.</p></div></li></ol></div>
+        <div className="experience-day__image"><img src="/assets/first-light-firelight-dining.png" alt={t("Sri Lankan rice and curry served at sunset overlooking the tea country")} /><span>{t("One island · a thousand stories")}</span></div>
+        <div className="experience-day__content"><p className="experience-atlas__kicker"><span />{" "}{t("A day worth travelling for")}</p><h2>{t("First light")}<br />{t("to firelight.")}</h2><ol><li><time>05:30</time><div><strong>{t("Climb before sunrise")}</strong><p>{t("Cool air, quiet paths and gold arriving over the plains.")}</p></div></li><li><time>10:30</time><div><strong>{t("Cook with a local host")}</strong><p>{t("Market vegetables, fresh hoppers and recipes told by memory.")}</p></div></li><li><time>15:30</time><div><strong>{t("Follow the wild")}</strong><p>{t("A slow safari as elephants emerge into evening light.")}</p></div></li><li><time>19:30</time><div><strong>{t("Dinner under the stars")}</strong><p>{t("Night sounds, warm spice and nowhere else to be.")}</p></div></li></ol></div>
       </section>
 
       <section id="experiences-closing" className="experience-atlas__closing scroll-mt-24">
-        <img src="/assets/mirissa-closing-sunset.png" alt="Mirissa coastline and Coconut Tree Hill glowing at sunset" />
+        <img src="/assets/mirissa-closing-sunset.png" alt={t("Mirissa coastline and Coconut Tree Hill glowing at sunset")} />
         <div className="experience-atlas__closing-overlay" />
-        <div><p className="experience-atlas__kicker"><span /> Your journey, your rhythm</p><h2>What will you<br /><em>remember?</em></h2><p>Tell us what draws you in. We’ll connect the right places, pace and experiences into one effortless island journey.</p><div><button type="button" onClick={() => onNavigate("reach-us")}>Create my journey <span>↗</span></button><button type="button" onClick={() => onNavigate("tours")}>Explore curated tours</button></div></div>
+        <div><p className="experience-atlas__kicker"><span />{" "}{t("Your journey, your rhythm")}</p><h2>{t("What will you")}<br /><em>{t("remember?")}</em></h2><p>{t("Tell us what draws you in. We’ll connect the right places, pace and experiences into one effortless island journey.")}</p><div><button type="button" onClick={() => onNavigate("reach-us")}>{t("Create my journey")}{" "}<span>↗</span></button><button type="button" onClick={() => onNavigate("tours")}>{t("Explore curated tours")}</button></div></div>
       </section>
 
       {selected && <div className="experience-modal" role="dialog" aria-modal="true" aria-labelledby="experience-modal-title" onMouseDown={(event) => { if (event.currentTarget === event.target) setSelected(null) }}>
         <div className="experience-modal__panel">
-          <button className="experience-modal__close" type="button" onClick={() => setSelected(null)} aria-label="Close experience details">×</button>
-          <div className="experience-modal__visual"><img src={selected.image} alt={`${selected.title} in Sri Lanka`} /><div><span>{selected.number}</span><p>{selected.category}</p></div></div>
-          <div className="experience-modal__content"><p className="experience-atlas__kicker"><span /> {selected.short}</p><h2 id="experience-modal-title">{selected.title}</h2><p className="experience-modal__lead">{selected.description}</p><div className="experience-modal__facts"><div><span>Best places</span><strong>{selected.places.join(" · ")}</strong></div><div><span>Make time for</span><strong>{selected.duration}</strong></div><div><span>Best season</span><strong>{selected.season}</strong></div></div><div className="experience-modal__activities">{selected.activities.map((activity) => <span key={activity}>{activity}</span>)}</div><aside><b>Travel well</b><p>{selected.tip}</p></aside><button className="experience-modal__cta" type="button" onClick={() => { setSelected(null); onNavigate("reach-us") }}>Add to my journey <span>↗</span></button></div>
+          <button className="experience-modal__close" type="button" onClick={() => setSelected(null)} aria-label={t("Close experience details")}>×</button>
+          <div className="experience-modal__visual"><img src={selected.image} alt={t("{0} in Sri Lanka", t(selected.title))} /><div><span>{selected.number}</span><p>{t(selected.category)}</p></div></div>
+          <div className="experience-modal__content"><p className="experience-atlas__kicker"><span /> {t(selected.short)}</p><h2 id="experience-modal-title">{t(selected.title)}</h2><p className="experience-modal__lead">{t(selected.description)}</p><div className="experience-modal__facts"><div><span>{t("Best places")}</span><strong>{selected.places.map((place) => t(place)).join(" · ")}</strong></div><div><span>{t("Make time for")}</span><strong>{t(selected.duration)}</strong></div><div><span>{t("Best season")}</span><strong>{t(selected.season)}</strong></div></div><div className="experience-modal__activities">{selected.activities.map((activity) => <span key={activity}>{t(activity)}</span>)}</div><aside><b>{t("Travel well")}</b><p>{t(selected.tip)}</p></aside><button className="experience-modal__cta" type="button" onClick={() => { setSelected(null); onNavigate("reach-us") }}>{t("Add to my journey")}{" "}<span>↗</span></button></div>
         </div>
       </div>}
     </main>

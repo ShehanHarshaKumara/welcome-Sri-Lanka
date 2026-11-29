@@ -1,0 +1,7460 @@
+{
+  ", Sri Lanka": [
+    "DestinationsPage.tsx:1472",
+    "DestinationsPage.tsx:1947"
+  ],
+  "· Selected scene": [
+    "DestinationsPage.tsx:1528"
+  ],
+  "'Instrument Serif', serif": [
+    "App.tsx:1322",
+    "App.tsx:1599",
+    "App.tsx:1641",
+    "App.tsx:1687",
+    "App.tsx:2053",
+    "App.tsx:2220"
+  ],
+  "(max-width: 1023px)": [
+    "DestinationsPage.tsx:1115"
+  ],
+  "(max-width: 767px)": [
+    "DestinationsPage.tsx:1093",
+    "DestinationsPage.tsx:1232"
+  ],
+  "(optional)": [
+    "TravellerFeedback.tsx:126",
+    "TourPicker.tsx:124"
+  ],
+  "(prefers-reduced-motion: reduce)": [
+    "ExperiencesPage.tsx:59",
+    "TourPicker.tsx:311",
+    "TourPicker.tsx:328",
+    "ToursPage.tsx:47",
+    "ToursPage.tsx:54",
+    "App.tsx:887",
+    "App.tsx:1095",
+    "App.tsx:1124",
+    "App.tsx:2326"
+  ],
+  "[data-tour-slide]": [
+    "App.tsx:1129",
+    "App.tsx:1167",
+    "App.tsx:1194",
+    "App.tsx:2075",
+    "App.tsx:2089"
+  ],
+  "{0} — photo unavailable": [
+    "DestinationsPage.tsx:933"
+  ],
+  "{0} collection cover": [
+    "GalleryPage.tsx:487"
+  ],
+  "{0} destination guide": [
+    "DestinationsPage.tsx:1808"
+  ],
+  "{0} full-screen image viewer": [
+    "GalleryPage.tsx:496"
+  ],
+  "{0} image thumbnails": [
+    "GalleryPage.tsx:469"
+  ],
+  "{0} in Sri Lanka": [
+    "ExperiencesPage.tsx:160",
+    "ExperiencesPage.tsx:194"
+  ],
+  "{0} nearby place details": [
+    "DestinationsPage.tsx:1895"
+  ],
+  "{0} out of 5 stars, {1}": [
+    "TravellerFeedback.tsx:113"
+  ],
+  "{0} page sections": [
+    "SectionNavigator.tsx:118"
+  ],
+  "{0} photo slideshow for {1}": [
+    "TourPicker.tsx:263"
+  ],
+  "{0} travel view {1}": [
+    "DestinationsPage.tsx:1044"
+  ],
+  "{0}. Flip card for journey details.": [
+    "App.tsx:817"
+  ],
+  "/ person": [
+    "App.tsx:857"
+  ],
+  "© 2026 Lanka Ravana Tours. Made with care for curious travellers.": [
+    "App.tsx:2411"
+  ],
+  "← Back home": [
+    "ReachUsPage.tsx:58"
+  ],
+  "← Back to": [
+    "DestinationsPage.tsx:1003",
+    "DestinationsPage.tsx:1904"
+  ],
+  "⌖ Live location": [
+    "DestinationsPage.tsx:1473"
+  ],
+  "▶ Play": [
+    "GalleryPage.tsx:460"
+  ],
+  "◷ 5–14 Days": [
+    "ToursPage.tsx:210"
+  ],
+  "♟ Private Travel": [
+    "ToursPage.tsx:211"
+  ],
+  "✓ Local travel designers": [
+    "ReachUsPage.tsx:78"
+  ],
+  "✓ Reply within one working day": [
+    "ReachUsPage.tsx:78"
+  ],
+  "✦ Private island rides": [
+    "DestinationsPage.tsx:1300"
+  ],
+  "0 12px 24px rgba(7,133,111,0.2)": [
+    "App.tsx:1746"
+  ],
+  "0 12px 34px rgba(0,0,0,0.28)": [
+    "App.tsx:1295"
+  ],
+  "0 8px 28px rgba(0,0,0,0.18)": [
+    "App.tsx:1296"
+  ],
+  "0 km": [
+    "DestinationsPage.tsx:902"
+  ],
+  "01 / Destination": [
+    "DestinationsPage.tsx:1832"
+  ],
+  "06° 56′ N · 79° 51′ E": [
+    "ExperiencesPage.tsx:119"
+  ],
+  "1 — 2 hours": [
+    "DestinationsPage.tsx:279",
+    "DestinationsPage.tsx:978"
+  ],
+  "1 — 3 days": [
+    "DestinationsPage.tsx:78"
+  ],
+  "1 — 3 hours": [
+    "DestinationsPage.tsx:290"
+  ],
+  "1 day": [
+    "DestinationsPage.tsx:186"
+  ],
+  "1–2 days": [
+    "DestinationsPage.tsx:144",
+    "DestinationsPage.tsx:172",
+    "DestinationsPage.tsx:242",
+    "ExperiencesPage.tsx:39"
+  ],
+  "1–2 hours": [
+    "DestinationsPage.tsx:228"
+  ],
+  "1–2 travellers": [
+    "ReachUsPage.tsx:106"
+  ],
+  "1,240+ stories": [
+    "App.tsx:2142"
+  ],
+  "10 Days": [
+    "App.tsx:461"
+  ],
+  "10–600 characters": [
+    "TravellerFeedback.tsx:134"
+  ],
+  "116 km": [
+    "DestinationsPage.tsx:894"
+  ],
+  "126 km": [
+    "DestinationsPage.tsx:897"
+  ],
+  "151 km": [
+    "DestinationsPage.tsx:898"
+  ],
+  "174 km": [
+    "DestinationsPage.tsx:893"
+  ],
+  "1px solid rgba(0,0,0,0.08)": [
+    "App.tsx:1403"
+  ],
+  "1px solid rgba(255,255,255,0.08)": [
+    "App.tsx:1344"
+  ],
+  "1px solid rgba(255,255,255,0.1)": [
+    "App.tsx:1292",
+    "App.tsx:1478"
+  ],
+  "1px solid rgba(255,255,255,0.28)": [
+    "App.tsx:1589"
+  ],
+  "1px solid rgba(6,78,59,0.16)": [
+    "App.tsx:2262"
+  ],
+  "2 — 3 days": [
+    "DestinationsPage.tsx:54",
+    "DestinationsPage.tsx:72",
+    "DestinationsPage.tsx:1839"
+  ],
+  "2 — 3 hours": [
+    "DestinationsPage.tsx:288",
+    "DestinationsPage.tsx:979"
+  ],
+  "2 — 4 days": [
+    "DestinationsPage.tsx:66"
+  ],
+  "2 — 4 hours": [
+    "DestinationsPage.tsx:285"
+  ],
+  "2 hours–2 days": [
+    "ExperiencesPage.tsx:30",
+    "ExperiencesPage.tsx:34",
+    "ExperiencesPage.tsx:44"
+  ],
+  "2 hours–5 days": [
+    "ExperiencesPage.tsx:32"
+  ],
+  "2–4 days": [
+    "ExperiencesPage.tsx:28",
+    "ExperiencesPage.tsx:31"
+  ],
+  "2–5 hours": [
+    "ExperiencesPage.tsx:43"
+  ],
+  "205 km": [
+    "DestinationsPage.tsx:895",
+    "DestinationsPage.tsx:899"
+  ],
+  "260 km": [
+    "DestinationsPage.tsx:896"
+  ],
+  "267 km": [
+    "DestinationsPage.tsx:900"
+  ],
+  "28°C": [
+    "ExperiencesPage.tsx:174"
+  ],
+  "2h 10m": [
+    "DestinationsPage.tsx:897"
+  ],
+  "2h 45m": [
+    "DestinationsPage.tsx:898"
+  ],
+  "3 — 5 days": [
+    "DestinationsPage.tsx:60"
+  ],
+  "3 — 5 hours": [
+    "DestinationsPage.tsx:282"
+  ],
+  "3–4 travellers": [
+    "ReachUsPage.tsx:106"
+  ],
+  "3–5 days": [
+    "ExperiencesPage.tsx:29"
+  ],
+  "3–5 hours": [
+    "ExperiencesPage.tsx:33",
+    "ExperiencesPage.tsx:37"
+  ],
+  "3–7 nights": [
+    "ExperiencesPage.tsx:38"
+  ],
+  "30°C": [
+    "ExperiencesPage.tsx:175"
+  ],
+  "320 km": [
+    "DestinationsPage.tsx:901"
+  ],
+  "3h 20m": [
+    "DestinationsPage.tsx:894"
+  ],
+  "4–10 days": [
+    "ExperiencesPage.tsx:40"
+  ],
+  "4h 05m": [
+    "DestinationsPage.tsx:893"
+  ],
+  "4h 15m": [
+    "DestinationsPage.tsx:899"
+  ],
+  "5 Days": [
+    "App.tsx:253",
+    "App.tsx:288",
+    "App.tsx:435"
+  ],
+  "5–8 travellers": [
+    "ReachUsPage.tsx:106"
+  ],
+  "5h 10m": [
+    "DestinationsPage.tsx:896"
+  ],
+  "5h 30m": [
+    "DestinationsPage.tsx:900"
+  ],
+  "5h 40m": [
+    "DestinationsPage.tsx:895"
+  ],
+  "6 Days": [
+    "App.tsx:323",
+    "App.tsx:383"
+  ],
+  "6.9271° N · 79.8612° E": [
+    "DestinationsPage.tsx:1336"
+  ],
+  "6h 45m": [
+    "DestinationsPage.tsx:901"
+  ],
+  "7 Days": [
+    "App.tsx:219",
+    "App.tsx:357"
+  ],
+  "7-day highland escape": [
+    "App.tsx:500"
+  ],
+  "7–10 days": [
+    "TourPicker.tsx:32"
+  ],
+  "8 Days": [
+    "App.tsx:409"
+  ],
+  "9+ travellers": [
+    "ReachUsPage.tsx:106"
+  ],
+  "A beach walk beside the distinctive sails of Negombo's fishing boats.": [
+    "GalleryPage.tsx:83"
+  ],
+  "A bend above the valley": [
+    "GalleryPage.tsx:310"
+  ],
+  "A broad aerial view of beach, reef and the coconut-covered coast.": [
+    "GalleryPage.tsx:91"
+  ],
+  "A broad curtain of mountain water tumbling through cool forest, mossy rocks and open camping country.": [
+    "GalleryPage.tsx:281"
+  ],
+  "A Buddha statue framed by trees, flags and the soft light of sunset.": [
+    "GalleryPage.tsx:249"
+  ],
+  "A Buddhist monk looking across the green plains beyond the ancient citadel.": [
+    "GalleryPage.tsx:71"
+  ],
+  "A celebrated hill-country railway stop surrounded by tea estates, pine forest, cloud-wrapped ridges and sweeping mountain views.": [
+    "GalleryPage.tsx:269"
+  ],
+  "A celebrated pair of broad cascades flowing through brilliant green estates in the heart of tea country.": [
+    "GalleryPage.tsx:289"
+  ],
+  "A classic car adding bright character to the fort's shaded verandas.": [
+    "GalleryPage.tsx:158"
+  ],
+  "A cliff-edge figure framed by Trincomalee's blue horizon.": [
+    "GalleryPage.tsx:32"
+  ],
+  "A close look at the detailed deities and musicians carved into the tower.": [
+    "GalleryPage.tsx:103"
+  ],
+  "A close view of the monumental stone lion beside the palace stairway.": [
+    "GalleryPage.tsx:69"
+  ],
+  "A close view of the temple's monumental Shiva statue.": [
+    "GalleryPage.tsx:33"
+  ],
+  "a coast in season.": [
+    "ExperiencesPage.tsx:172"
+  ],
+  "A colourful row of surfboards waiting beneath the tropical shade.": [
+    "GalleryPage.tsx:146"
+  ],
+  "A cool forest cascade dropping into a natural rock pool.": [
+    "GalleryPage.tsx:121"
+  ],
+  "A cool highland landscape of forest roads, clear streams, hidden cascades and cottages tucked beneath the hills.": [
+    "GalleryPage.tsx:270"
+  ],
+  "A cool, misty railway village of forest roads, old tunnels and quiet platforms high in the central mountains.": [
+    "GalleryPage.tsx:284"
+  ],
+  "A day": [
+    "SectionNavigator.tsx:35"
+  ],
+  "A day worth travelling for": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "A demanding ridge walk through pine forest and open grassland toward sweeping southern highland views.": [
+    "GalleryPage.tsx:308"
+  ],
+  "A distinctive chain of forested summits rising sharply above the Maskeliya landscape.": [
+    "GalleryPage.tsx:293"
+  ],
+  "A dramatic cascade and historic rock-cut railway passage framing wide views across green valleys.": [
+    "GalleryPage.tsx:292"
+  ],
+  "A dramatic isolated summit, twisted mountain trees and sunrise views steeped in local legend.": [
+    "GalleryPage.tsx:307"
+  ],
+  "A dramatic medieval citadel known for its carved stone staircase, guardian lions, sacred sculpture and far-reaching views.": [
+    "GalleryPage.tsx:264"
+  ],
+  "A first-time visitor's sweep from Colombo to ancient kingdoms, sacred Kandy, and the tea-covered highlands.": [
+    "App.tsx:474"
+  ],
+  "A forest trail opening toward the dramatic peak.": [
+    "GalleryPage.tsx:234"
+  ],
+  "A forested coastal hill with secluded coves, turquoise water and the white Japanese Peace Pagoda above the sea.": [
+    "GalleryPage.tsx:314"
+  ],
+  "A full view of the stupa above the inscribed approach wall.": [
+    "GalleryPage.tsx:253"
+  ],
+  "A glimpse of the island": [
+    "ReachUsPage.tsx:71"
+  ],
+  "A graceful multi-tiered waterfall dropping through dense hill-country forest into clear blue-green pools.": [
+    "GalleryPage.tsx:275"
+  ],
+  "A green sea turtle gliding above Hikkaduwa's shallow coral gardens.": [
+    "GalleryPage.tsx:38"
+  ],
+  "A herd of elephants passing a safari jeep": [
+    "App.tsx:1885"
+  ],
+  "A hiker looking across the deep green valleys and layered eastern highlands.": [
+    "GalleryPage.tsx:126"
+  ],
+  "A hill-country train tracing the narrow ridge through cloud-wrapped forest.": [
+    "GalleryPage.tsx:112"
+  ],
+  "A kitesurfer cutting above the lagoon in Kalpitiya's steady coastal wind.": [
+    "GalleryPage.tsx:61"
+  ],
+  "A legendary rock fortress of terraced gardens, carved gateways and remarkable fifth-century frescoes.": [
+    "GalleryPage.tsx:317"
+  ],
+  "A lively coastal city of church spires, fishing boats, mangrove waterways, traditional sails and glowing sunsets.": [
+    "GalleryPage.tsx:265"
+  ],
+  "A lively seafood lane woven into Galle's walkable heritage quarter.": [
+    "GalleryPage.tsx:156"
+  ],
+  "A living fortified town of colonial streets, landmark ramparts, courtyard cafes and dramatic Indian Ocean views.": [
+    "GalleryPage.tsx:274"
+  ],
+  "A local fisher carrying a large billfish beside the sea.": [
+    "GalleryPage.tsx:93"
+  ],
+  "A lone tuk-tuk travelling through a misty corridor of soaring hill-country pines.": [
+    "GalleryPage.tsx:118"
+  ],
+  "A long-distance trail linking forest paths, working estates, mountain villages and panoramic ridgelines.": [
+    "GalleryPage.tsx:320"
+  ],
+  "A memorable mountain-road curve overlooking cloud-filled valleys, tea estates and distant southern plains.": [
+    "GalleryPage.tsx:310"
+  ],
+  "A misty railway settlement surrounded by tea estates, forest tracks and one of the island's highest mountain ridges.": [
+    "GalleryPage.tsx:282"
+  ],
+  "A monumental figure watching over the Swami Rock headland.": [
+    "GalleryPage.tsx:27"
+  ],
+  "A natural gateway between Kandy and the ancient cities.": [
+    "DestinationsPage.tsx:304"
+  ],
+  "A passenger train winding beneath the tall trees of the Uva highlands.": [
+    "GalleryPage.tsx:113"
+  ],
+  "A peaceful viewpoint where worship and coastline meet.": [
+    "GalleryPage.tsx:34"
+  ],
+  "A place of worship": [
+    "GalleryPage.tsx:28"
+  ],
+  "A powerful highland waterfall plunging into a rocky pool amid dense tropical vegetation and drifting mist.": [
+    "GalleryPage.tsx:319"
+  ],
+  "A powerful single-drop waterfall descending through tropical forest into a deep natural pool.": [
+    "GalleryPage.tsx:291"
+  ],
+  "A quick look before you choose.": [
+    "ToursPage.tsx:295"
+  ],
+  "A quiet Buddha image beside the stupa's layered stone base.": [
+    "GalleryPage.tsx:247"
+  ],
+  "A quiet canoe on the shore beneath Kalpitiya's warm evening sky.": [
+    "GalleryPage.tsx:57"
+  ],
+  "A quiet mountain road passing village homes beneath dense tropical trees.": [
+    "GalleryPage.tsx:117"
+  ],
+  "A quiet ridge road crossing Meemure's remote mountain country.": [
+    "GalleryPage.tsx:239"
+  ],
+  "A quiet sacred space sheltered by stone and old trees.": [
+    "GalleryPage.tsx:29"
+  ],
+  "A quieter alternative to headline sights": [
+    "DestinationsPage.tsx:290"
+  ],
+  "A relaxed lawn beside the rocks and rolling Indian Ocean.": [
+    "GalleryPage.tsx:48"
+  ],
+  "A relaxed table setting inside one of the fort's restored old buildings.": [
+    "GalleryPage.tsx:160"
+  ],
+  "A remarkable catch": [
+    "GalleryPage.tsx:93"
+  ],
+  "A remarkable hilltop tower and multi-faith complex opening to immense views across Sri Lanka's central mountains.": [
+    "GalleryPage.tsx:306"
+  ],
+  "A richly sculpted Hindu tower filled with colour and sacred figures.": [
+    "GalleryPage.tsx:96"
+  ],
+  "A rider lifted above the sea against a deep orange sky.": [
+    "GalleryPage.tsx:60"
+  ],
+  "A rocky stream and waterfall sheltered by dense green forest.": [
+    "GalleryPage.tsx:240"
+  ],
+  "A rugged high point above the Sinharaja landscape, shaped by rock escarpments, mist and immense southern views.": [
+    "GalleryPage.tsx:280"
+  ],
+  "A sculpted stone stairway climbs the flank of Yapahuwa, a former royal capital that once housed the Sacred Tooth Relic.": [
+    "DestinationsPage.tsx:157"
+  ],
+  "A seated Buddha overlooking the green valleys around Hantana.": [
+    "GalleryPage.tsx:246"
+  ],
+  "A secluded cascade dropping into a striking blue-green rock basin deep within a narrow forest gorge.": [
+    "GalleryPage.tsx:294"
+  ],
+  "A secluded mountain settlement of waterfalls, rocky streams and steep green peaks often wrapped in mist.": [
+    "GalleryPage.tsx:313"
+  ],
+  "A secluded waterfall flowing through the cool, boulder-filled forest.": [
+    "GalleryPage.tsx:127"
+  ],
+  "A serene white stupa, Buddha statues, evening pathways and wide views across Hantana's green hill country.": [
+    "GalleryPage.tsx:260"
+  ],
+  "A simple shelter beneath the rugged, sunlit ridges of the Knuckles country.": [
+    "GalleryPage.tsx:125"
+  ],
+  "A slender fishing island of wind-shaped trees, simple camps and glowing sunsets far out in the Gulf of Mannar.": [
+    "GalleryPage.tsx:311"
+  ],
+  "A slow island moment above the clear shallows and rustic lagoon jetty.": [
+    "GalleryPage.tsx:58"
+  ],
+  "A slow safari as elephants emerge into evening light.": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "A slower alternative to Ella with extraordinary ridge views.": [
+    "DestinationsPage.tsx:314"
+  ],
+  "A small hillside retreat tucked into forest beneath the distant mountain ridges.": [
+    "GalleryPage.tsx:120"
+  ],
+  "A small pavilion sheltered by pines at the misty water's edge.": [
+    "GalleryPage.tsx:137"
+  ],
+  "A spectacular highland road crossing rolling grasslands, cloud forest and wide Knuckles mountain viewpoints.": [
+    "GalleryPage.tsx:299"
+  ],
+  "A speedboat tracing the narrow waterway between sand and palms.": [
+    "GalleryPage.tsx:90"
+  ],
+  "A surfer carrying her board across the bright sand beneath an open blue sky.": [
+    "GalleryPage.tsx:148"
+  ],
+  "A surfer carrying her board along the golden shoreline at day's end.": [
+    "GalleryPage.tsx:52"
+  ],
+  "A surfer carving through the white water on Weligama's beginner-friendly waves.": [
+    "GalleryPage.tsx:50"
+  ],
+  "A surfer launching from the bright blue water on Sri Lanka's east coast.": [
+    "GalleryPage.tsx:142"
+  ],
+  "A taste of the fort": [
+    "GalleryPage.tsx:156"
+  ],
+  "A tiny rocky island linked to the mainland by pale sand, clear water and two curving shores.": [
+    "GalleryPage.tsx:324"
+  ],
+  "A traditional sailboat resting against the colour of the evening sky.": [
+    "GalleryPage.tsx:80"
+  ],
+  "A tranquil man-made lake surrounded by tea country, flower gardens and tall pine forest in the cool Matale hills.": [
+    "GalleryPage.tsx:272"
+  ],
+  "A tropical grove and quiet stays beside the pale eastern sand.": [
+    "GalleryPage.tsx:92"
+  ],
+  "A tropical pool reflecting palms and coastal sunset.": [
+    "GalleryPage.tsx:42"
+  ],
+  "A tuk-tuk moving through the old town as shopfronts begin to glow.": [
+    "GalleryPage.tsx:155"
+  ],
+  "A vast highland reservoir, tea-covered slopes and historic landmarks surrounded by deep green ridges.": [
+    "GalleryPage.tsx:297"
+  ],
+  "A white landmark standing over the colourful streets of Batticaloa.": [
+    "GalleryPage.tsx:95"
+  ],
+  "A white lighthouse stands among palms above the Indian Ocean at Sri Lanka’s southern tip.": [
+    "DestinationsPage.tsx:199"
+  ],
+  "A whole island": [
+    "ReachUsPage.tsx:76"
+  ],
+  "A wide mountain landscape of forest, fields and brilliant blue sky.": [
+    "GalleryPage.tsx:236"
+  ],
+  "A wide turquoise bay shaped by surf culture, colourful fishing boats, relaxed oceanfront spaces and memorable sunsets.": [
+    "GalleryPage.tsx:262"
+  ],
+  "A winding road above Matale opens onto windy grasslands, waterfalls and views across the Knuckles range.": [
+    "DestinationsPage.tsx:185"
+  ],
+  "A wooded headland near Unawatuna shelters a small cove and a white pagoda overlooking Galle Bay.": [
+    "DestinationsPage.tsx:255"
+  ],
+  "A wooden footbridge opening onto the calm blue-green lake.": [
+    "GalleryPage.tsx:134"
+  ],
+  "Aberdeen Waterfall": [
+    "GalleryPage.tsx:186",
+    "GalleryPage.tsx:291"
+  ],
+  "Aberdeen Waterfall, Sri Lanka": [
+    "GalleryPage.tsx:291"
+  ],
+  "About Sri Lanka": [
+    "ToursPage.tsx:100"
+  ],
+  "About Sri Lanka topics": [
+    "ToursPage.tsx:120"
+  ],
+  "AC": [
+    "DestinationsPage.tsx:1682",
+    "App.tsx:954"
+  ],
+  "Accommodation:": [
+    "ToursPage.tsx:323"
+  ],
+  "Active": [
+    "App.tsx:411",
+    "App.tsx:413"
+  ],
+  "Adam's Peak": [
+    "App.tsx:304"
+  ],
+  "Adam’s Peak": [
+    "ExperiencesPage.tsx:42"
+  ],
+  "Add lagoon wildlife and sacred sites beyond the surf breaks.": [
+    "DestinationsPage.tsx:307"
+  ],
+  "Add to my journey": [
+    "ExperiencesPage.tsx:195"
+  ],
+  "Adisham Bungalow": [
+    "DestinationsPage.tsx:314",
+    "GalleryPage.tsx:182"
+  ],
+  "Adventure": [
+    "ReachUsPage.tsx:9",
+    "TourPicker.tsx:26",
+    "ToursPage.tsx:22",
+    "App.tsx:292"
+  ],
+  "Adventure & Hiking": [
+    "ExperiencesPage.tsx:30"
+  ],
+  "Aerial view of Sigiriya Rock Fortress rising above the forest": [
+    "GalleryPage.tsx:389"
+  ],
+  "Aerial view of the south coast": [
+    "App.tsx:265"
+  ],
+  "Air above the wave": [
+    "GalleryPage.tsx:142"
+  ],
+  "Air-conditioned · Local driver · Flexible stops": [
+    "DestinationsPage.tsx:1307"
+  ],
+  "Airport Arrival": [
+    "ToursPage.tsx:37"
+  ],
+  "Alankuda Coast": [
+    "DestinationsPage.tsx:310"
+  ],
+  "All": [
+    "DestinationsPage.tsx:17",
+    "DestinationsPage.tsx:962",
+    "DestinationsPage.tsx:991",
+    "DestinationsPage.tsx:1019",
+    "DestinationsPage.tsx:1075",
+    "DestinationsPage.tsx:1144",
+    "DestinationsPage.tsx:1211",
+    "DestinationsPage.tsx:1789",
+    "ExperiencesPage.tsx:47",
+    "ExperiencesPage.tsx:50",
+    "ExperiencesPage.tsx:53",
+    "ExperiencesPage.tsx:154",
+    "GalleryPage.tsx:9",
+    "GalleryPage.tsx:328",
+    "GalleryPage.tsx:339",
+    "TourPicker.tsx:180"
+  ],
+  "All places": [
+    "PlacesToExperience.tsx:4",
+    "PlacesToExperience.tsx:84",
+    "PlacesToExperience.tsx:85"
+  ],
+  "ALL YEAR": [
+    "ExperiencesPage.tsx:176"
+  ],
+  "Allow": [
+    "DestinationsPage.tsx:1053"
+  ],
+  "Allow ·": [
+    "DestinationsPage.tsx:1913"
+  ],
+  "Allow an evening for the lake and sacred-city rituals.": [
+    "DestinationsPage.tsx:298"
+  ],
+  "Allow enough time to experience {0} at a relaxed pace.": [
+    "DestinationsPage.tsx:1468"
+  ],
+  "Allow extra time for the slow approach road and ask a local guide about village trails.": [
+    "DestinationsPage.tsx:239"
+  ],
+  "Allow time to look closely at the carvings before heading up to the ruins above.": [
+    "DestinationsPage.tsx:155"
+  ],
+  "Ambalangoda": [
+    "ExperiencesPage.tsx:43"
+  ],
+  "Ambuluwawa": [
+    "GalleryPage.tsx:209",
+    "GalleryPage.tsx:306"
+  ],
+  "Ambuluwawa Tower, Sri Lanka": [
+    "GalleryPage.tsx:306"
+  ],
+  "Ampara": [
+    "DestinationsPage.tsx:307"
+  ],
+  "Ampara District · Eastern Province": [
+    "GalleryPage.tsx:273"
+  ],
+  "An aerial panorama of the walled town reaching into turquoise water.": [
+    "GalleryPage.tsx:153"
+  ],
+  "An aerial view of green wetland, winding water and a quiet coastal retreat.": [
+    "GalleryPage.tsx:62"
+  ],
+  "An aerial view of turquoise waves peeling along Arugam Bay's sandy curve.": [
+    "GalleryPage.tsx:141"
+  ],
+  "An aerial view of waves, golden sand and dense tropical palms.": [
+    "GalleryPage.tsx:81"
+  ],
+  "An easy airport-side introduction to coastal life.": [
+    "DestinationsPage.tsx:318"
+  ],
+  "Anchor a two-day Cultural Triangle loop here.": [
+    "DestinationsPage.tsx:295"
+  ],
+  "Ancient architecture": [
+    "DestinationsPage.tsx:313"
+  ],
+  "Ancient art and architecture": [
+    "DestinationsPage.tsx:55"
+  ],
+  "Ancient capitals, cave temples, and Sigiriya's rock gardens across Sri Lanka's UNESCO-rich heartland.": [
+    "App.tsx:236"
+  ],
+  "Ancient cities": [
+    "ExperiencesPage.tsx:29"
+  ],
+  "Ancient cities journey": [
+    "App.tsx:522"
+  ],
+  "Ancient City": [
+    "App.tsx:102"
+  ],
+  "Ancient Fortress": [
+    "App.tsx:39"
+  ],
+  "Ancient painted caves, golden shrines, peaceful reservoirs and broad agricultural landscapes beneath the central hills.": [
+    "GalleryPage.tsx:278"
+  ],
+  "Ancient palace in the sky": [
+    "GalleryPage.tsx:317"
+  ],
+  "Ancient rainforest": [
+    "GalleryPage.tsx:206"
+  ],
+  "Ancient rock fortress": [
+    "GalleryPage.tsx:220"
+  ],
+  "Ancient stone meeting clear water beneath the temple cliffs.": [
+    "GalleryPage.tsx:31"
+  ],
+  "Ancient trees, misty valleys, waterfalls and extraordinary biodiversity within Sri Lanka's last major lowland rainforest.": [
+    "GalleryPage.tsx:303"
+  ],
+  "Ancient wonder": [
+    "DestinationsPage.tsx:893",
+    "DestinationsPage.tsx:1314"
+  ],
+  "Animated white Suzuki Every van": [
+    "DestinationsPage.tsx:1665",
+    "App.tsx:938"
+  ],
+  "Anonymous traveller": [
+    "TravellerFeedback.tsx:50",
+    "TravellerFeedback.tsx:127"
+  ],
+  "Anuradhapura": [
+    "DestinationsPage.tsx:24",
+    "DestinationsPage.tsx:303",
+    "DestinationsPage.tsx:886",
+    "ExperiencesPage.tsx:29",
+    "ExperiencesPage.tsx:42",
+    "App.tsx:101",
+    "App.tsx:234",
+    "App.tsx:369"
+  ],
+  "Anuradhapura guesthouses & nature lodges": [
+    "DestinationsPage.tsx:708"
+  ],
+  "Anuradhapura market & café trail": [
+    "DestinationsPage.tsx:694"
+  ],
+  "Anywhere": [
+    "DestinationsPage.tsx:1303"
+  ],
+  "Approach from Perawella and choose a dry day for the walk along the forest trail.": [
+    "DestinationsPage.tsx:211"
+  ],
+  "April 2026": [
+    "App.tsx:502"
+  ],
+  "Architecture and everyday culture": [
+    "DestinationsPage.tsx:79"
+  ],
+  "Area directory": [
+    "DestinationsPage.tsx:1016"
+  ],
+  "Around": [
+    "DestinationsPage.tsx:1034",
+    "DestinationsPage.tsx:1847"
+  ],
+  "Arrival Colombo & Transfer to Kandy": [
+    "ToursPage.tsx:37"
+  ],
+  "Arrive and settle near Sigiriya.": [
+    "App.tsx:238"
+  ],
+  "Arrive early for outdoor sites and dress respectfully at temples—shoulders and knees covered.": [
+    "ExperiencesPage.tsx:29"
+  ],
+  "Arrive in Bentota and settle in near the river or coast.": [
+    "App.tsx:450"
+  ],
+  "ArrowDown": [
+    "ToursPage.tsx:80"
+  ],
+  "ArrowLeft": [
+    "GalleryPage.tsx:360",
+    "ToursPage.tsx:75",
+    "App.tsx:1778"
+  ],
+  "ArrowRight": [
+    "GalleryPage.tsx:361",
+    "ToursPage.tsx:79",
+    "App.tsx:1774"
+  ],
+  "ArrowUp": [
+    "ToursPage.tsx:76"
+  ],
+  "Arts, Crafts & Markets": [
+    "ExperiencesPage.tsx:43"
+  ],
+  "Arugam Bay": [
+    "DestinationsPage.tsx:31",
+    "DestinationsPage.tsx:109",
+    "DestinationsPage.tsx:307",
+    "DestinationsPage.tsx:888",
+    "DestinationsPage.tsx:901",
+    "ExperiencesPage.tsx:32",
+    "GalleryPage.tsx:273",
+    "App.tsx:125",
+    "App.tsx:395",
+    "App.tsx:421"
+  ],
+  "Arugam Bay surf, calm Trincomalee water, Pasikudah beaches and Cultural Triangle journeys.": [
+    "ExperiencesPage.tsx:175"
+  ],
+  "Arugam Bay, Sri Lanka": [
+    "GalleryPage.tsx:273"
+  ],
+  "Asia/Colombo": [
+    "TravellerFeedback.tsx:7"
+  ],
+  "Ask about a vehicle →": [
+    "ToursPage.tsx:285"
+  ],
+  "Ask about spice levels and dietary needs; the best meals are often shared slowly.": [
+    "ExperiencesPage.tsx:33"
+  ],
+  "Ask before photographing people and support locally owned guides, cafés and craft makers.": [
+    "DestinationsPage.tsx:290"
+  ],
+  "Ask for an itemized quote that shows which entry fees and activities are included.": [
+    "SriLankaTravelGuide.tsx:49"
+  ],
+  "Ask for the day's vegetable curries and confirm spice levels when ordering.": [
+    "DestinationsPage.tsx:978"
+  ],
+  "Ask people before photographing them.": [
+    "SriLankaTravelGuide.tsx:68"
+  ],
+  "At the cliff edge": [
+    "GalleryPage.tsx:175"
+  ],
+  "at the starting rate.": [
+    "TourPicker.tsx:498"
+  ],
+  "At the waterfall": [
+    "GalleryPage.tsx:170"
+  ],
+  "Attractions": [
+    "App.tsx:561"
+  ],
+  "Auto · swipe to explore": [
+    "App.tsx:2082"
+  ],
+  "Auto loop": [
+    "ToursPage.tsx:292"
+  ],
+  "Avissawella · Western Province": [
+    "GalleryPage.tsx:286"
+  ],
+  "Ayurveda": [
+    "ExperiencesPage.tsx:35"
+  ],
+  "Ayurveda & Coastal Calm": [
+    "App.tsx:434"
+  ],
+  "Ayurveda & Wellness": [
+    "ExperiencesPage.tsx:35"
+  ],
+  "Ayurveda oils and herbs": [
+    "App.tsx:443"
+  ],
+  "Ayurvedic rituals, spa time, lagoon calm, and an unhurried southern-coast reset rooted in island wellness.": [
+    "App.tsx:448"
+  ],
+  "Back to {0} destination guide": [
+    "DestinationsPage.tsx:1015"
+  ],
+  "Back to home": [
+    "DestinationsPage.tsx:1284"
+  ],
+  "Back to the top": [
+    "App.tsx:2328"
+  ],
+  "Back to top": [
+    "App.tsx:2330"
+  ],
+  "Badulla": [
+    "DestinationsPage.tsx:208",
+    "DestinationsPage.tsx:296",
+    "DestinationsPage.tsx:314",
+    "GalleryPage.tsx:212",
+    "GalleryPage.tsx:309"
+  ],
+  "Badulla · Uva Province": [
+    "GalleryPage.tsx:319"
+  ],
+  "Badulla District": [
+    "ToursPage.tsx:22"
+  ],
+  "Badulla District · Uva Province": [
+    "GalleryPage.tsx:269",
+    "GalleryPage.tsx:270",
+    "GalleryPage.tsx:287",
+    "GalleryPage.tsx:315"
+  ],
+  "Badulla, Sri Lanka": [
+    "GalleryPage.tsx:309"
+  ],
+  "Baker's Bend": [
+    "GalleryPage.tsx:213",
+    "GalleryPage.tsx:310"
+  ],
+  "Baker's Bend, Sri Lanka": [
+    "GalleryPage.tsx:310"
+  ],
+  "Baker’s Falls": [
+    "DestinationsPage.tsx:131"
+  ],
+  "Balance hidden beaches with wetlands and rock-temple heritage.": [
+    "DestinationsPage.tsx:317"
+  ],
+  "Balloon above the fields": [
+    "GalleryPage.tsx:173"
+  ],
+  "Ballooning": [
+    "ExperiencesPage.tsx:44"
+  ],
+  "Bambaragala Pathana": [
+    "GalleryPage.tsx:180",
+    "GalleryPage.tsx:285"
+  ],
+  "Bambaragala Pathana, Sri Lanka": [
+    "GalleryPage.tsx:285"
+  ],
+  "Bambarakanda Falls": [
+    "DestinationsPage.tsx:314"
+  ],
+  "Bambarakiri Ella": [
+    "DestinationsPage.tsx:181"
+  ],
+  "Bar Reef": [
+    "DestinationsPage.tsx:310"
+  ],
+  "Base yourself in Jaffna for the fort, local markets, Tamil cooking and an optional island temple visit.": [
+    "App.tsx:373"
+  ],
+  "Baththalangunduwa": [
+    "GalleryPage.tsx:214",
+    "GalleryPage.tsx:311"
+  ],
+  "Baththalangunduwa Island, Sri Lanka": [
+    "GalleryPage.tsx:311"
+  ],
+  "Batik": [
+    "ExperiencesPage.tsx:43"
+  ],
+  "Batticaloa": [
+    "DestinationsPage.tsx:138",
+    "GalleryPage.tsx:266"
+  ],
+  "Batticaloa Dutch Fort": [
+    "DestinationsPage.tsx:145"
+  ],
+  "Batticaloa Lighthouse": [
+    "DestinationsPage.tsx:139"
+  ],
+  "Batticaloa, Sri Lanka": [
+    "GalleryPage.tsx:266"
+  ],
+  "Batticaloa's weathered lighthouse rising above its garden walls.": [
+    "GalleryPage.tsx:94"
+  ],
+  "Bay at sunset": [
+    "GalleryPage.tsx:49"
+  ],
+  "Beach": [
+    "ToursPage.tsx:24",
+    "ToursPage.tsx:26",
+    "App.tsx:257"
+  ],
+  "Beach & Coastal": [
+    "ExperiencesPage.tsx:28"
+  ],
+  "Beach & Whale Watching": [
+    "ToursPage.tsx:41"
+  ],
+  "Beach & Whales": [
+    "App.tsx:57"
+  ],
+  "Beach at sundown": [
+    "GalleryPage.tsx:85"
+  ],
+  "Beach days in Mirissa and Galle, hill-country trains, whale watching and dry-season trails.": [
+    "ExperiencesPage.tsx:174"
+  ],
+  "Beach Paradise": [
+    "App.tsx:60"
+  ],
+  "Beach time": [
+    "ExperiencesPage.tsx:28"
+  ],
+  "Beachside yoga": [
+    "App.tsx:442"
+  ],
+  "Beautiful places nearby": [
+    "DestinationsPage.tsx:1873"
+  ],
+  "Begin Journey": [
+    "App.tsx:577"
+  ],
+  "Beginner surf": [
+    "DestinationsPage.tsx:316"
+  ],
+  "Belihuloya · Sabaragamuwa Province": [
+    "GalleryPage.tsx:283",
+    "GalleryPage.tsx:294",
+    "GalleryPage.tsx:310"
+  ],
+  "Belilena Cave": [
+    "DestinationsPage.tsx:315"
+  ],
+  "Bell over Hantana": [
+    "GalleryPage.tsx:252"
+  ],
+  "Bentota": [
+    "DestinationsPage.tsx:41",
+    "ExperiencesPage.tsx:35",
+    "ExperiencesPage.tsx:40",
+    "App.tsx:113",
+    "App.tsx:447"
+  ],
+  "Bentota guesthouses & nature lodges": [
+    "DestinationsPage.tsx:372"
+  ],
+  "Bentota market & café trail": [
+    "DestinationsPage.tsx:358"
+  ],
+  "Berlin, Germany": [
+    "App.tsx:514"
+  ],
+  "Best ·": [
+    "DestinationsPage.tsx:1776",
+    "DestinationsPage.tsx:1912"
+  ],
+  "Best explored as a compact coastal stop north of Galle.": [
+    "DestinationsPage.tsx:306"
+  ],
+  "Best for": [
+    "DestinationsPage.tsx:1481",
+    "TourPicker.tsx:485"
+  ],
+  "Best for ·": [
+    "App.tsx:828"
+  ],
+  "Best moment": [
+    "DestinationsPage.tsx:1053"
+  ],
+  "Best places": [
+    "ExperiencesPage.tsx:195"
+  ],
+  "Best season": [
+    "ExperiencesPage.tsx:195"
+  ],
+  "Best time": [
+    "DestinationsPage.tsx:1839"
+  ],
+  "Best Time": [
+    "DestinationsPage.tsx:1458"
+  ],
+  "Beyond the horizon,": [
+    "App.tsx:568"
+  ],
+  "Big wonder for smaller travellers.": [
+    "ExperiencesPage.tsx:40"
+  ],
+  "Birding": [
+    "ExperiencesPage.tsx:41"
+  ],
+  "Birdlife": [
+    "PlacesToExperience.tsx:63"
+  ],
+  "Birdlife and seasonal wildlife": [
+    "DestinationsPage.tsx:282"
+  ],
+  "Birds": [
+    "ToursPage.tsx:25"
+  ],
+  "Birdwatching": [
+    "ExperiencesPage.tsx:27"
+  ],
+  "Blue Beach Island": [
+    "GalleryPage.tsx:228",
+    "GalleryPage.tsx:324"
+  ],
+  "Blue Beach Island, Nilwella, Sri Lanka": [
+    "GalleryPage.tsx:324"
+  ],
+  "Blue surf breaking over the dark rocks below Galle's sea-facing ramparts.": [
+    "GalleryPage.tsx:161"
+  ],
+  "Boards ready": [
+    "GalleryPage.tsx:146"
+  ],
+  "Boat among the mangroves": [
+    "App.tsx:419"
+  ],
+  "Boats gathered where a sculpted sandbar meets calm blue water.": [
+    "GalleryPage.tsx:56"
+  ],
+  "Boats gathering where narrow channels wind through vivid green mangroves.": [
+    "GalleryPage.tsx:78"
+  ],
+  "Bomburu Ella": [
+    "DestinationsPage.tsx:204",
+    "GalleryPage.tsx:176",
+    "GalleryPage.tsx:281"
+  ],
+  "Bomburu Ella Waterfall, Sri Lanka": [
+    "GalleryPage.tsx:281"
+  ],
+  "Book weather-sensitive activities early in your trip so there is room to reschedule.": [
+    "ExperiencesPage.tsx:44"
+  ],
+  "Botanical garden light": [
+    "GalleryPage.tsx:201"
+  ],
+  "Boutique stays": [
+    "ExperiencesPage.tsx:38"
+  ],
+  "Boutique stays near Anuradhapura": [
+    "DestinationsPage.tsx:701"
+  ],
+  "Boutique stays near Bentota": [
+    "DestinationsPage.tsx:365"
+  ],
+  "Boutique stays near Ella": [
+    "DestinationsPage.tsx:813"
+  ],
+  "Boutique stays near Galle": [
+    "DestinationsPage.tsx:589"
+  ],
+  "Boutique stays near Hikkaduwa": [
+    "DestinationsPage.tsx:421"
+  ],
+  "Boutique stays near Kandy": [
+    "DestinationsPage.tsx:477"
+  ],
+  "Boutique stays near Mirissa": [
+    "DestinationsPage.tsx:757"
+  ],
+  "Boutique stays near Nuwara Eliya": [
+    "DestinationsPage.tsx:645"
+  ],
+  "Boutique stays near Sigiriya": [
+    "DestinationsPage.tsx:869"
+  ],
+  "Boutique stays near Yala": [
+    "DestinationsPage.tsx:533"
+  ],
+  "Break the Colombo-to-highlands drive with active adventure.": [
+    "DestinationsPage.tsx:315"
+  ],
+  "Breakfast with a view": [
+    "GalleryPage.tsx:186"
+  ],
+  "Bridge to the water": [
+    "GalleryPage.tsx:134"
+  ],
+  "Brief Garden": [
+    "DestinationsPage.tsx:305",
+    "DestinationsPage.tsx:330"
+  ],
+  "Bright lakeside blooms beneath a veil of drifting mountain cloud.": [
+    "GalleryPage.tsx:136"
+  ],
+  "Bring reusable water, stay on marked trails and never remove plants, stones or wildlife.": [
+    "ExperiencesPage.tsx:41"
+  ],
+  "Broad waterfall curtain": [
+    "DestinationsPage.tsx:215"
+  ],
+  "Browse the gallery and open any destination for its best season, signature experiences and nearby places worth adding to your route.": [
+    "DestinationsPage.tsx:1698"
+  ],
+  "Browse while you wait →": [
+    "ReachUsPage.tsx:133"
+  ],
+  "Buddhist Culture & Gem Exploration": [
+    "ToursPage.tsx:38"
+  ],
+  "Budget planning": [
+    "SriLankaTravelGuide.tsx:45"
+  ],
+  "Build a highland loop through tea country and cloud forest.": [
+    "DestinationsPage.tsx:301"
+  ],
+  "Build a trip around": [
+    "DestinationsPage.tsx:1887"
+  ],
+  "Bundala National Park": [
+    "DestinationsPage.tsx:299",
+    "DestinationsPage.tsx:505"
+  ],
+  "button, aside, article, [data-map-ui]": [
+    "DestinationsPage.tsx:1235"
+  ],
+  "Buy directly from makers when possible and request certification for valuable gems.": [
+    "ExperiencesPage.tsx:43"
+  ],
+  "Cafe lights and heritage facades creating a warm night-time atmosphere.": [
+    "GalleryPage.tsx:159"
+  ],
+  "Call Lanka Ravana Tours": [
+    "FooterClock.tsx:27"
+  ],
+  "Call us": [
+    "ReachUsPage.tsx:84"
+  ],
+  "Camp below the cascade": [
+    "GalleryPage.tsx:176"
+  ],
+  "Camp beneath the sky": [
+    "GalleryPage.tsx:178"
+  ],
+  "Campfire in the forest": [
+    "GalleryPage.tsx:180"
+  ],
+  "Campsite breakfast": [
+    "GalleryPage.tsx:185"
+  ],
+  "Capital Energy": [
+    "App.tsx:198"
+  ],
+  "Carousel position": [
+    "GalleryPage.tsx:462"
+  ],
+  "Carry sealed or properly filtered drinking water.": [
+    "SriLankaTravelGuide.tsx:57"
+  ],
+  "Carry small cash and choose busy food stalls with freshly prepared dishes.": [
+    "DestinationsPage.tsx:979"
+  ],
+  "Carved devotion": [
+    "GalleryPage.tsx:72"
+  ],
+  "Carved pillars, guardian lions and ancient steps in warm afternoon light.": [
+    "GalleryPage.tsx:68"
+  ],
+  "Carved stone lions": [
+    "DestinationsPage.tsx:159"
+  ],
+  "Cascade from above": [
+    "GalleryPage.tsx:186"
+  ],
+  "Cascade through the leaves": [
+    "GalleryPage.tsx:176"
+  ],
+  "Cascades in the mist": [
+    "GalleryPage.tsx:184"
+  ],
+  "Catamaran sunset": [
+    "GalleryPage.tsx:80"
+  ],
+  "Cave Temples": [
+    "App.tsx:108"
+  ],
+  "Cave temples & open plains": [
+    "GalleryPage.tsx:278"
+  ],
+  "Cave-temple murals": [
+    "GalleryPage.tsx:173"
+  ],
+  "Caves & archaeology": [
+    "DestinationsPage.tsx:304"
+  ],
+  "Central Highlands": [
+    "GalleryPage.tsx:276",
+    "GalleryPage.tsx:285",
+    "GalleryPage.tsx:290",
+    "GalleryPage.tsx:320",
+    "PlacesToExperience.tsx:27",
+    "PlacesToExperience.tsx:43"
+  ],
+  "Central Province": [
+    "GalleryPage.tsx:302",
+    "GalleryPage.tsx:322"
+  ],
+  "Central Province, Sri Lanka": [
+    "GalleryPage.tsx:404"
+  ],
+  "Ceremonial stairway": [
+    "DestinationsPage.tsx:159"
+  ],
+  "Ceylon Tea Tasting": [
+    "ToursPage.tsx:39"
+  ],
+  "Change a filter or reset to see every tour.": [
+    "TourPicker.tsx:397"
+  ],
+  "Characterful boutique hotels and locally designed villas provide a comfortable base close to the main sights while keeping the experience connected to the landscape and community.": [
+    "DestinationsPage.tsx:980"
+  ],
+  "Check local forecasts before heading out.": [
+    "SriLankaTravelGuide.tsx:30"
+  ],
+  "Check local sea conditions and follow lifeguard or community advice before entering the water.": [
+    "DestinationsPage.tsx:285"
+  ],
+  "Check room access, meal options and sustainability practices before booking.": [
+    "DestinationsPage.tsx:981"
+  ],
+  "Check that your travel insurance covers the activities you plan to do.": [
+    "SriLankaTravelGuide.tsx:59"
+  ],
+  "Check the latest entry requirements and fees for your passport.": [
+    "SriLankaTravelGuide.tsx:18"
+  ],
+  "Check-in from afternoon": [
+    "DestinationsPage.tsx:980"
+  ],
+  "checked": [
+    "SriLankaTravelGuide.tsx:98"
+  ],
+  "Choose 1–5 stars": [
+    "TravellerFeedback.tsx:121"
+  ],
+  "Choose a destination": [
+    "App.tsx:1964"
+  ],
+  "Choose a destination from the list or select a marker on the island to see its travel details.": [
+    "DestinationsPage.tsx:1405"
+  ],
+  "Choose a destination from the list or tap a coloured map pin to open its details.": [
+    "ToursPage.tsx:258"
+  ],
+  "Choose a destination to zoom into the island and reveal its travel details.": [
+    "DestinationsPage.tsx:1384"
+  ],
+  "Choose a destination, move through every view, and open any image full screen.": [
+    "GalleryPage.tsx:400"
+  ],
+  "Choose a licensed stay with recent reviews and confirm transport before arrival.": [
+    "DestinationsPage.tsx:980"
+  ],
+  "Choose a place.": [
+    "GalleryPage.tsx:410"
+  ],
+  "Choose a rating and write at least 10 characters of feedback.": [
+    "TravellerFeedback.tsx:149"
+  ],
+  "Choose a smart route": [
+    "DestinationsPage.tsx:1650"
+  ],
+  "Choose a vehicle to preview": [
+    "ToursPage.tsx:312"
+  ],
+  "Choose community-led experiences that pay hosts fairly and avoid staged wildlife encounters.": [
+    "ExperiencesPage.tsx:36"
+  ],
+  "Choose language": [
+    "App.tsx:1386",
+    "App.tsx:2417"
+  ],
+  "Choose licensed operators, match conditions to your ability and avoid touching reef or wildlife.": [
+    "ExperiencesPage.tsx:32"
+  ],
+  "Choose sunrise or late afternoon, keep a respectful distance and remember that sightings are never guaranteed.": [
+    "ExperiencesPage.tsx:27"
+  ],
+  "Choose the park with current wildlife movement in mind.": [
+    "DestinationsPage.tsx:312"
+  ],
+  "Choose what": [
+    "ExperiencesPage.tsx:150"
+  ],
+  "Choose your pace": [
+    "App.tsx:1917",
+    "App.tsx:2000"
+  ],
+  "Choose Your Tour": [
+    "TourPicker.tsx:357"
+  ],
+  "Church Street": [
+    "GalleryPage.tsx:157"
+  ],
+  "Cities": [
+    "DestinationsPage.tsx:17",
+    "DestinationsPage.tsx:911"
+  ],
+  "City": [
+    "PlacesToExperience.tsx:4",
+    "PlacesToExperience.tsx:36"
+  ],
+  "City & Coast": [
+    "App.tsx:200"
+  ],
+  "City & Nightlife": [
+    "ExperiencesPage.tsx:39"
+  ],
+  "City by the coast": [
+    "GalleryPage.tsx:82"
+  ],
+  "City energy": [
+    "DestinationsPage.tsx:902"
+  ],
+  "City walks": [
+    "ExperiencesPage.tsx:39"
+  ],
+  "Clear mornings": [
+    "DestinationsPage.tsx:186",
+    "DestinationsPage.tsx:242"
+  ],
+  "Clear turquoise water meeting the long, quiet shore of Batticaloa.": [
+    "GalleryPage.tsx:89"
+  ],
+  "Clear water moving through the boulders and forest of the Knuckles region.": [
+    "GalleryPage.tsx:232"
+  ],
+  "Clear water rushing over rock beneath the green slopes around Kalupahana.": [
+    "GalleryPage.tsx:119"
+  ],
+  "Click a destination to reveal its travel details.": [
+    "ToursPage.tsx:238"
+  ],
+  "Cliff plateau": [
+    "GalleryPage.tsx:180"
+  ],
+  "Cliffside guardian": [
+    "GalleryPage.tsx:174"
+  ],
+  "Cliffside shrine": [
+    "GalleryPage.tsx:29"
+  ],
+  "Clifftop Hindu Temple": [
+    "DestinationsPage.tsx:219"
+  ],
+  "Climate": [
+    "ToursPage.tsx:13",
+    "App.tsx:954"
+  ],
+  "Climb before sunrise": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "Climb rock fortresses, enter painted cave temples and trace ancient kingdoms through sacred cities and colonial streets.": [
+    "ExperiencesPage.tsx:29"
+  ],
+  "Climb the legendary rock citadel and explore royal gardens shaped more than 1,500 years ago.": [
+    "ToursPage.tsx:19"
+  ],
+  "Clipboard unavailable. You can select the email address to copy it.": [
+    "FooterContact.tsx:45"
+  ],
+  "Close destination details": [
+    "DestinationsPage.tsx:1397",
+    "ToursPage.tsx:248"
+  ],
+  "Close destination guide": [
+    "DestinationsPage.tsx:1810"
+  ],
+  "Close encounters with Sri Lankan elephants as herds gather, bathe and move through the riverside landscape.": [
+    "GalleryPage.tsx:301"
+  ],
+  "Close experience details": [
+    "ExperiencesPage.tsx:193"
+  ],
+  "Close full-screen viewer": [
+    "GalleryPage.tsx:497"
+  ],
+  "Close nearby place details": [
+    "DestinationsPage.tsx:1897"
+  ],
+  "Close quote request": [
+    "TourPicker.tsx:458"
+  ],
+  "Close tour details": [
+    "TourPicker.tsx:477"
+  ],
+  "Clothing that covers shoulders and knees for temples": [
+    "SriLankaTravelGuide.tsx:41"
+  ],
+  "Cloud Forest": [
+    "DestinationsPage.tsx:123",
+    "App.tsx:168"
+  ],
+  "Cloud forest summit": [
+    "GalleryPage.tsx:280"
+  ],
+  "Cloud valley": [
+    "GalleryPage.tsx:177"
+  ],
+  "Cloud-forest camping": [
+    "GalleryPage.tsx:226"
+  ],
+  "Cloud-wrapped mountain ridge": [
+    "GalleryPage.tsx:308"
+  ],
+  "Cloud-wrapped ridge": [
+    "GalleryPage.tsx:211"
+  ],
+  "Cloud-wrapped summit": [
+    "GalleryPage.tsx:175"
+  ],
+  "Coast": [
+    "DestinationsPage.tsx:17",
+    "DestinationsPage.tsx:908",
+    "DestinationsPage.tsx:1315",
+    "ExperiencesPage.tsx:28",
+    "ExperiencesPage.tsx:32",
+    "ExperiencesPage.tsx:47",
+    "GalleryPage.tsx:9",
+    "GalleryPage.tsx:261",
+    "GalleryPage.tsx:262",
+    "GalleryPage.tsx:263",
+    "GalleryPage.tsx:265",
+    "GalleryPage.tsx:266",
+    "GalleryPage.tsx:273",
+    "GalleryPage.tsx:279",
+    "GalleryPage.tsx:296",
+    "GalleryPage.tsx:311",
+    "GalleryPage.tsx:314",
+    "GalleryPage.tsx:324",
+    "ReachUsPage.tsx:9",
+    "PlacesToExperience.tsx:4",
+    "PlacesToExperience.tsx:68",
+    "PlacesToExperience.tsx:76",
+    "TourPicker.tsx:24",
+    "TourPicker.tsx:25",
+    "ToursPage.tsx:23",
+    "ToursPage.tsx:24",
+    "ToursPage.tsx:26"
+  ],
+  "Coast & culture journey": [
+    "App.tsx:544"
+  ],
+  "Coast & water": [
+    "DestinationsPage.tsx:285"
+  ],
+  "Coast average": [
+    "ExperiencesPage.tsx:174",
+    "ExperiencesPage.tsx:175"
+  ],
+  "Coast dependent": [
+    "ExperiencesPage.tsx:32",
+    "ExperiencesPage.tsx:37"
+  ],
+  "Coastal": [
+    "App.tsx:385"
+  ],
+  "Coastal cathedral": [
+    "GalleryPage.tsx:76"
+  ],
+  "Coastal Escape": [
+    "App.tsx:114"
+  ],
+  "Coastal Lighthouse": [
+    "DestinationsPage.tsx:191"
+  ],
+  "Coastal pool": [
+    "GalleryPage.tsx:172"
+  ],
+  "Coastal road": [
+    "GalleryPage.tsx:43"
+  ],
+  "Coastal stays": [
+    "ExperiencesPage.tsx:28"
+  ],
+  "Coastal sunset": [
+    "App.tsx:470"
+  ],
+  "Coastal wilderness": [
+    "PlacesToExperience.tsx:63"
+  ],
+  "Coconut Plantation Visit": [
+    "ToursPage.tsx:37"
+  ],
+  "Coconut Tree Hill": [
+    "DestinationsPage.tsx:297",
+    "DestinationsPage.tsx:715",
+    "GalleryPage.tsx:191",
+    "PlacesToExperience.tsx:71"
+  ],
+  "Coconut Tree Hill, Mirissa": [
+    "App.tsx:264"
+  ],
+  "Coconut-fringed headlands, warm surf, sunset beaches and small rocky islands along the southern coast.": [
+    "GalleryPage.tsx:296"
+  ],
+  "collections": [
+    "GalleryPage.tsx:402"
+  ],
+  "Collections": [
+    "SectionNavigator.tsx:41"
+  ],
+  "Colombo": [
+    "DestinationsPage.tsx:43",
+    "DestinationsPage.tsx:319",
+    "DestinationsPage.tsx:889",
+    "DestinationsPage.tsx:1303",
+    "DestinationsPage.tsx:1658",
+    "ExperiencesPage.tsx:33",
+    "ExperiencesPage.tsx:34",
+    "ExperiencesPage.tsx:39",
+    "ExperiencesPage.tsx:40",
+    "ExperiencesPage.tsx:43",
+    "PlacesToExperience.tsx:34",
+    "App.tsx:197",
+    "App.tsx:473",
+    "App.tsx:931"
+  ],
+  "Colombo · GMT +5:30": [
+    "ReachUsPage.tsx:131"
+  ],
+  "Colonial architecture lining a quiet road beneath a clear southern sky.": [
+    "GalleryPage.tsx:157"
+  ],
+  "Colonial architecture, cool lakes, vivid tea estates and garden landscapes in Sri Lanka's best-known hill station.": [
+    "GalleryPage.tsx:322"
+  ],
+  "Colonial Fort": [
+    "App.tsx:83"
+  ],
+  "Colonial streets": [
+    "PlacesToExperience.tsx:79"
+  ],
+  "Colour, sculpture and sacred detail inside the kovil.": [
+    "GalleryPage.tsx:25"
+  ],
+  "Colourful boats and a surfboard waiting beneath the shade by the sea.": [
+    "GalleryPage.tsx:51"
+  ],
+  "Colourful lagoon boats packed with nets before the next journey.": [
+    "GalleryPage.tsx:77"
+  ],
+  "Colourful sails moving over the wide, shallow waters of the peninsula.": [
+    "GalleryPage.tsx:63"
+  ],
+  "Colourful temple artistry, living Hindu traditions and wide Indian Ocean views.": [
+    "GalleryPage.tsx:268"
+  ],
+  "Colourful temple sculptures": [
+    "DestinationsPage.tsx:229"
+  ],
+  "Combine a dawn safari with the quieter Bundala wetlands.": [
+    "DestinationsPage.tsx:299"
+  ],
+  "Combine a local market visit with small cafés, fresh fruit, tea and street-side snacks for an easy introduction to the everyday tastes and social rhythm of the area.": [
+    "DestinationsPage.tsx:979"
+  ],
+  "Combine gentle safaris, interactive museums, easy beaches and short nature adventures with time to rest.": [
+    "ExperiencesPage.tsx:40"
+  ],
+  "Combine the headland with a temple visit in Devinuwara or a stop in Matara.": [
+    "DestinationsPage.tsx:197"
+  ],
+  "Come for a place.": [
+    "DestinationsPage.tsx:1293"
+  ],
+  "Come for the view.": [
+    "ExperiencesPage.tsx:134"
+  ],
+  "Comfort sedan": [
+    "ToursPage.tsx:31"
+  ],
+  "Compact van": [
+    "ToursPage.tsx:33"
+  ],
+  "Compare accommodation, transport and activity costs.": [
+    "SriLankaTravelGuide.tsx:48"
+  ],
+  "Compare the range": [
+    "ToursPage.tsx:34"
+  ],
+  "Complete area guide ·": [
+    "DestinationsPage.tsx:1005"
+  ],
+  "Complete visual index": [
+    "GalleryPage.tsx:483"
+  ],
+  "Confirm where to meet your airport pickup.": [
+    "SriLankaTravelGuide.tsx:20"
+  ],
+  "Connect the peninsula with Wilpattu for coast-to-wild travel.": [
+    "DestinationsPage.tsx:310"
+  ],
+  "Contact": [
+    "SectionNavigator.tsx:12",
+    "App.tsx:988"
+  ],
+  "Contact us": [
+    "FooterContact.tsx:22"
+  ],
+  "Continue exploring": [
+    "DestinationsPage.tsx:1873"
+  ],
+  "Continue to Arugam Bay for surf sessions suited to your experience and the swell.": [
+    "App.tsx:425"
+  ],
+  "Continue to Udawalawe for a safari and time around the reservoir.": [
+    "App.tsx:344"
+  ],
+  "Cook with a local host": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "Cookies": [
+    "App.tsx:2415"
+  ],
+  "Cooking class": [
+    "ExperiencesPage.tsx:33"
+  ],
+  "Cool Air": [
+    "ToursPage.tsx:21"
+  ],
+  "Cool air, quiet paths and gold arriving over the plains.": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "Cool forest gardens, sculpted lawns, flowering beds and reflective water within Sri Lanka's lush wet zone.": [
+    "GalleryPage.tsx:286"
+  ],
+  "Copied": [
+    "FooterContact.tsx:24"
+  ],
+  "Copy email": [
+    "FooterContact.tsx:24"
+  ],
+  "Copy request": [
+    "TourPicker.tsx:145"
+  ],
+  "Coral Coast": [
+    "App.tsx:120"
+  ],
+  "Coral Sanctuary": [
+    "DestinationsPage.tsx:306",
+    "DestinationsPage.tsx:379"
+  ],
+  "Corbett’s Gap": [
+    "DestinationsPage.tsx:237"
+  ],
+  "Cottage in the hills": [
+    "GalleryPage.tsx:120"
+  ],
+  "Courtyard cafe": [
+    "GalleryPage.tsx:160"
+  ],
+  "Coves, reefs & sacred cliffs": [
+    "GalleryPage.tsx:279"
+  ],
+  "Create my journey": [
+    "ExperiencesPage.tsx:188"
+  ],
+  "Crystal Waters": [
+    "App.tsx:134"
+  ],
+  "Cultural": [
+    "App.tsx:223"
+  ],
+  "Cultural Capital": [
+    "App.tsx:66"
+  ],
+  "Cultural dance": [
+    "PlacesToExperience.tsx:47"
+  ],
+  "Cultural Experience Begins": [
+    "ToursPage.tsx:37"
+  ],
+  "Cultural North": [
+    "App.tsx:140"
+  ],
+  "Cultural Performance": [
+    "ToursPage.tsx:38"
+  ],
+  "Cultural Triangle": [
+    "PlacesToExperience.tsx:19",
+    "App.tsx:520"
+  ],
+  "Cultural Triangle Trail": [
+    "App.tsx:217"
+  ],
+  "Culture": [
+    "ExperiencesPage.tsx:29",
+    "ExperiencesPage.tsx:34",
+    "ExperiencesPage.tsx:36",
+    "ExperiencesPage.tsx:42",
+    "ExperiencesPage.tsx:43",
+    "ExperiencesPage.tsx:47",
+    "ReachUsPage.tsx:9",
+    "ReachUsPage.tsx:33",
+    "TourPicker.tsx:23",
+    "ToursPage.tsx:20",
+    "App.tsx:359"
+  ],
+  "Culture & Festivals": [
+    "ExperiencesPage.tsx:34"
+  ],
+  "Culture & flavour": [
+    "ExperiencesPage.tsx:176"
+  ],
+  "Culture & heritage": [
+    "DestinationsPage.tsx:279",
+    "DestinationsPage.tsx:973"
+  ],
+  "Culture & history": [
+    "DestinationsPage.tsx:973",
+    "DestinationsPage.tsx:1019"
+  ],
+  "Culture + nature": [
+    "DestinationsPage.tsx:1705"
+  ],
+  "Culture and etiquette": [
+    "SriLankaTravelGuide.tsx:63"
+  ],
+  "curated": [
+    "ExperiencesPage.tsx:128"
+  ],
+  "Curated island gallery": [
+    "DestinationsPage.tsx:1692"
+  ],
+  "Curated journey packages": [
+    "App.tsx:2104"
+  ],
+  "Curated journeys": [
+    "App.tsx:2363"
+  ],
+  "Curated Journeys": [
+    "App.tsx:583"
+  ],
+  "Curated locally": [
+    "DestinationsPage.tsx:1824"
+  ],
+  "curated places": [
+    "App.tsx:1937"
+  ],
+  "Current map zoom": [
+    "DestinationsPage.tsx:1414"
+  ],
+  "Curtain of water": [
+    "GalleryPage.tsx:176"
+  ],
+  "Curving green terraces stretching toward the mountain.": [
+    "GalleryPage.tsx:238"
+  ],
+  "Cycle quiet lanes, cross a lake, learn traditional farming and share a meal made with ingredients grown nearby.": [
+    "ExperiencesPage.tsx:36"
+  ],
+  "Cycle the royal city and continue into elephant country.": [
+    "DestinationsPage.tsx:313"
+  ],
+  "Dalawella Beach": [
+    "DestinationsPage.tsx:302"
+  ],
+  "Dambatenne Tea Factory": [
+    "DestinationsPage.tsx:314"
+  ],
+  "Dambulla": [
+    "DestinationsPage.tsx:19",
+    "DestinationsPage.tsx:27",
+    "ExperiencesPage.tsx:44",
+    "GalleryPage.tsx:173",
+    "GalleryPage.tsx:278",
+    "App.tsx:107"
+  ],
+  "Dambulla Cave Temple": [
+    "DestinationsPage.tsx:295",
+    "DestinationsPage.tsx:834",
+    "App.tsx:229"
+  ],
+  "Dambulla, Sri Lanka": [
+    "GalleryPage.tsx:278"
+  ],
+  "Dance": [
+    "ExperiencesPage.tsx:34",
+    "ToursPage.tsx:20"
+  ],
+  "Dawn or late afternoon": [
+    "DestinationsPage.tsx:282"
+  ],
+  "Dawn safaris through leopard and elephant country, paired with quiet wilderness lodges and open landscapes.": [
+    "App.tsx:341"
+  ],
+  "Dawn wildlife safari": [
+    "DestinationsPage.tsx:73"
+  ],
+  "Day 1": [
+    "App.tsx:238",
+    "App.tsx:273",
+    "App.tsx:308",
+    "App.tsx:450"
+  ],
+  "Day by Day": [
+    "ToursPage.tsx:322"
+  ],
+  "Days 1–2": [
+    "App.tsx:343",
+    "App.tsx:372",
+    "App.tsx:398"
+  ],
+  "Days 1–3": [
+    "App.tsx:424",
+    "App.tsx:476"
+  ],
+  "Days 2–3": [
+    "App.tsx:274",
+    "App.tsx:309",
+    "App.tsx:451"
+  ],
+  "Days 2–4": [
+    "App.tsx:239"
+  ],
+  "Days 3–4": [
+    "App.tsx:344",
+    "App.tsx:399"
+  ],
+  "Days 3–5": [
+    "App.tsx:373"
+  ],
+  "Days 4–5": [
+    "App.tsx:275",
+    "App.tsx:310",
+    "App.tsx:425",
+    "App.tsx:452"
+  ],
+  "Days 4–7": [
+    "App.tsx:477"
+  ],
+  "Days 5–6": [
+    "App.tsx:345",
+    "App.tsx:400"
+  ],
+  "Days 5–7": [
+    "App.tsx:240"
+  ],
+  "Days 6–7": [
+    "App.tsx:374"
+  ],
+  "Days 6–8": [
+    "App.tsx:426"
+  ],
+  "Days 8–10": [
+    "App.tsx:478"
+  ],
+  "Days to explore": [
+    "ExperiencesPage.tsx:176"
+  ],
+  "DEC — APR": [
+    "ExperiencesPage.tsx:174"
+  ],
+  "Dec — May": [
+    "DestinationsPage.tsx:65"
+  ],
+  "Dec–Apr": [
+    "ExperiencesPage.tsx:30"
+  ],
+  "Dec–Apr · South": [
+    "ExperiencesPage.tsx:28"
+  ],
+  "Dec–May for pilgrimage": [
+    "ExperiencesPage.tsx:42"
+  ],
+  "December to April is a common travel window for the west and south coasts.": [
+    "SriLankaTravelGuide.tsx:28"
+  ],
+  "Delft Island": [
+    "DestinationsPage.tsx:309"
+  ],
+  "Demodara Loop": [
+    "DestinationsPage.tsx:296",
+    "DestinationsPage.tsx:792"
+  ],
+  "Deniyaya · Southern Province": [
+    "GalleryPage.tsx:280"
+  ],
+  "Departure or optional Colombo stay": [
+    "ToursPage.tsx:41"
+  ],
+  "Destination collections": [
+    "GalleryPage.tsx:419"
+  ],
+  "Destination gallery": [
+    "App.tsx:2365"
+  ],
+  "Destination guide": [
+    "GalleryPage.tsx:477"
+  ],
+  "Destination selector": [
+    "GalleryPage.tsx:410"
+  ],
+  "Destinations": [
+    "App.tsx:18",
+    "App.tsx:2362"
+  ],
+  "Detailed illustrated Sri Lanka adventure map with destinations across the island": [
+    "DestinationsPage.tsx:1365"
+  ],
+  "detailed places and services": [
+    "DestinationsPage.tsx:1016"
+  ],
+  "Devinuwara temple precinct": [
+    "DestinationsPage.tsx:201"
+  ],
+  "Devinuwara Vishnu Devalaya": [
+    "DestinationsPage.tsx:195"
+  ],
+  "Devotees gathering beneath the gopuram and a vivid northern sunset.": [
+    "GalleryPage.tsx:101"
+  ],
+  "Dining": [
+    "ExperiencesPage.tsx:39"
+  ],
+  "Dinner under the stars": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "Discover": [
+    "SectionNavigator.tsx:20",
+    "App.tsx:2360"
+  ],
+  "Discover clear eastern water, cliff-top temples and calm beaches around a vast natural harbour.": [
+    "ToursPage.tsx:26"
+  ],
+  "Discover Rumassala, Sri Lanka, above the forested coast and Peace Pagoda": [
+    "DestinationsPage.tsx:94"
+  ],
+  "Discover the": [
+    "ExperiencesPage.tsx:122"
+  ],
+  "Discover the history, climate, food and location that make this compact island an extraordinary place to tour.": [
+    "ToursPage.tsx:101"
+  ],
+  "Discover the island's contemporary rhythm through colourful markets, regional cuisine, local craft and layered neighbourhoods.": [
+    "DestinationsPage.tsx:76"
+  ],
+  "Discovery": [
+    "App.tsx:226",
+    "App.tsx:330",
+    "App.tsx:361",
+    "App.tsx:465"
+  ],
+  "Display name": [
+    "TravellerFeedback.tsx:126"
+  ],
+  "Distance": [
+    "DestinationsPage.tsx:1601",
+    "DestinationsPage.tsx:1680"
+  ],
+  "district": [
+    "DestinationsPage.tsx:1757"
+  ],
+  "District": [
+    "DestinationsPage.tsx:1005",
+    "DestinationsPage.tsx:1400",
+    "DestinationsPage.tsx:1908"
+  ],
+  "Districts": [
+    "App.tsx:557"
+  ],
+  "Diving": [
+    "ExperiencesPage.tsx:32",
+    "ToursPage.tsx:26"
+  ],
+  "Diyatalawa, Sri Lanka": [
+    "GalleryPage.tsx:315"
+  ],
+  "Diyathalawa": [
+    "GalleryPage.tsx:218",
+    "GalleryPage.tsx:315"
+  ],
+  "Dodanduwa Lagoon": [
+    "DestinationsPage.tsx:306",
+    "DestinationsPage.tsx:400"
+  ],
+  "Dolosbage": [
+    "GalleryPage.tsx:205",
+    "GalleryPage.tsx:302"
+  ],
+  "Dolosbage, Sri Lanka": [
+    "GalleryPage.tsx:302"
+  ],
+  "Dolphins": [
+    "ExperiencesPage.tsx:37"
+  ],
+  "Dondra Head": [
+    "DestinationsPage.tsx:190",
+    "DestinationsPage.tsx:297",
+    "DestinationsPage.tsx:729"
+  ],
+  "Dondra Head Lighthouse": [
+    "DestinationsPage.tsx:201"
+  ],
+  "Drag map to move": [
+    "DestinationsPage.tsx:1408"
+  ],
+  "Dress modestly, remove shoes where required and never pose with your back to a Buddha image.": [
+    "ExperiencesPage.tsx:42"
+  ],
+  "Dress respectfully at religious sites and carry easy-to-remove footwear.": [
+    "DestinationsPage.tsx:279"
+  ],
+  "Drive": [
+    "DestinationsPage.tsx:1533",
+    "DestinationsPage.tsx:1602",
+    "DestinationsPage.tsx:1681"
+  ],
+  "Dry mornings": [
+    "DestinationsPage.tsx:214"
+  ],
+  "Dunhinda Falls, Sri Lanka": [
+    "GalleryPage.tsx:319"
+  ],
+  "Dunhinda Waterfall": [
+    "GalleryPage.tsx:222",
+    "GalleryPage.tsx:319"
+  ],
+  "Duration": [
+    "DestinationsPage.tsx:1459",
+    "TourPicker.tsx:381",
+    "TourPicker.tsx:482"
+  ],
+  "Dutch Bay": [
+    "DestinationsPage.tsx:223"
+  ],
+  "Dutch Canal": [
+    "DestinationsPage.tsx:318"
+  ],
+  "Dutch Fort": [
+    "DestinationsPage.tsx:310"
+  ],
+  "Dutch Heritage": [
+    "App.tsx:86"
+  ],
+  "e.g. 2 adults": [
+    "TourPicker.tsx:132"
+  ],
+  "e.g. August 10–16": [
+    "TourPicker.tsx:128"
+  ],
+  "e.g. Mid-range hotels and an extra beach day": [
+    "TourPicker.tsx:136"
+  ],
+  "Earlier feedback couldn’t be loaded. Refresh to try again.": [
+    "TravellerFeedback.tsx:165"
+  ],
+  "Early morning": [
+    "DestinationsPage.tsx:130",
+    "DestinationsPage.tsx:158",
+    "DestinationsPage.tsx:172",
+    "DestinationsPage.tsx:228",
+    "DestinationsPage.tsx:279"
+  ],
+  "East & north": [
+    "ExperiencesPage.tsx:175"
+  ],
+  "East Coast": [
+    "App.tsx:126"
+  ],
+  "East coast blue": [
+    "DestinationsPage.tsx:900"
+  ],
+  "East Coast Sunrise Trail": [
+    "App.tsx:382"
+  ],
+  "East-coast blue": [
+    "GalleryPage.tsx:89"
+  ],
+  "East-coast evening": [
+    "GalleryPage.tsx:145"
+  ],
+  "East-coast reef": [
+    "App.tsx:389"
+  ],
+  "Eastern Lagoons": [
+    "DestinationsPage.tsx:137"
+  ],
+  "Eastern Province": [
+    "GalleryPage.tsx:266",
+    "GalleryPage.tsx:279"
+  ],
+  "Easy beach days": [
+    "DestinationsPage.tsx:302"
+  ],
+  "Easy beaches": [
+    "ExperiencesPage.tsx:40"
+  ],
+  "Easy Waves": [
+    "App.tsx:182"
+  ],
+  "Eco & Nature": [
+    "ExperiencesPage.tsx:41"
+  ],
+  "Eco stays": [
+    "ExperiencesPage.tsx:41"
+  ],
+  "Elephant Country": [
+    "App.tsx:150"
+  ],
+  "Elephant crossing golden grassland": [
+    "App.tsx:1824"
+  ],
+  "Elephant encounters": [
+    "DestinationsPage.tsx:311"
+  ],
+  "Elephant Gathering": [
+    "App.tsx:158"
+  ],
+  "Elephant herd": [
+    "App.tsx:333"
+  ],
+  "Elephant in a wide savanna": [
+    "App.tsx:1892"
+  ],
+  "Elephant Rock": [
+    "DestinationsPage.tsx:307"
+  ],
+  "Elephant Rock coast": [
+    "GalleryPage.tsx:144"
+  ],
+  "Elephant swimming": [
+    "App.tsx:335"
+  ],
+  "Elephant Transit Home": [
+    "DestinationsPage.tsx:311"
+  ],
+  "Elephants by the river": [
+    "GalleryPage.tsx:204",
+    "GalleryPage.tsx:301"
+  ],
+  "Elephants by the water": [
+    "App.tsx:334"
+  ],
+  "Elephants crossing open grassland beside the water": [
+    "App.tsx:1825"
+  ],
+  "Elephants crossing the grassland at Minneriya": [
+    "ExperiencesPage.tsx:136"
+  ],
+  "Elephants splashing in the shallows": [
+    "App.tsx:1893"
+  ],
+  "Elkaduwa · Matale District": [
+    "GalleryPage.tsx:272"
+  ],
+  "Ella": [
+    "DestinationsPage.tsx:30",
+    "DestinationsPage.tsx:881",
+    "ExperiencesPage.tsx:30",
+    "ExperiencesPage.tsx:31",
+    "PlacesToExperience.tsx:26",
+    "ToursPage.tsx:22",
+    "App.tsx:46",
+    "App.tsx:304",
+    "App.tsx:931"
+  ],
+  "Ella & Hill Country": [
+    "App.tsx:498"
+  ],
+  "Ella & Yala National Park": [
+    "ToursPage.tsx:40"
+  ],
+  "Ella guesthouses & nature lodges": [
+    "DestinationsPage.tsx:820"
+  ],
+  "Ella Lunch": [
+    "ToursPage.tsx:40"
+  ],
+  "Ella market & café trail": [
+    "DestinationsPage.tsx:806"
+  ],
+  "Ella Rock": [
+    "PlacesToExperience.tsx:31"
+  ],
+  "Email": [
+    "FooterContact.tsx:30"
+  ],
+  "Email address": [
+    "ReachUsPage.tsx:104"
+  ],
+  "Email address copied.": [
+    "FooterContact.tsx:44"
+  ],
+  "Embekke Devalaya": [
+    "DestinationsPage.tsx:298",
+    "DestinationsPage.tsx:456"
+  ],
+  "ENCOUNTERS": [
+    "App.tsx:1833"
+  ],
+  "End": [
+    "ToursPage.tsx:86"
+  ],
+  "Endemic Wildlife": [
+    "DestinationsPage.tsx:165"
+  ],
+  "Endless shoreline": [
+    "GalleryPage.tsx:91"
+  ],
+  "English": [
+    "App.tsx:26"
+  ],
+  "Enquiry": [
+    "SectionNavigator.tsx:45"
+  ],
+  "Enter Sri Lanka's wild landscapes for quiet encounters with elephants, leopards, birds and untamed tropical nature.": [
+    "DestinationsPage.tsx:70"
+  ],
+  "Enter the story": [
+    "App.tsx:1841"
+  ],
+  "Escape": [
+    "DestinationsPage.tsx:1129",
+    "GalleryPage.tsx:362"
+  ],
+  "Estate Lunch": [
+    "ToursPage.tsx:39"
+  ],
+  "Estate walks": [
+    "ExperiencesPage.tsx:31"
+  ],
+  "Evening in the old town": [
+    "GalleryPage.tsx:159"
+  ],
+  "Evening pilgrimage": [
+    "GalleryPage.tsx:248"
+  ],
+  "Every collection,": [
+    "GalleryPage.tsx:483"
+  ],
+  "Everyday street life moving through Negombo's busy centre.": [
+    "GalleryPage.tsx:82"
+  ],
+  "Everything to know": [
+    "DestinationsPage.tsx:1831"
+  ],
+  "Example route from Colombo to {0}": [
+    "DestinationsPage.tsx:1657"
+  ],
+  "Example route from Colombo to Ella": [
+    "App.tsx:930"
+  ],
+  "Excellent": [
+    "TravellerFeedback.tsx:5"
+  ],
+  "Expand": [
+    "GalleryPage.tsx:461"
+  ],
+  "Expand {0}": [
+    "GalleryPage.tsx:461"
+  ],
+  "Experience": [
+    "DestinationsPage.tsx:1839",
+    "TourPicker.tsx:379",
+    "TourPicker.tsx:484"
+  ],
+  "Experience Kandyan dance, village ceremonies, music and colourful festivals shaped by many faiths and communities.": [
+    "ExperiencesPage.tsx:34"
+  ],
+  "Experience slides": [
+    "App.tsx:1990"
+  ],
+  "Experience Sri Lanka's sacred hill capital, lakeside calm and living cultural traditions.": [
+    "ToursPage.tsx:20"
+  ],
+  "experiences": [
+    "ExperiencesPage.tsx:128"
+  ],
+  "Experiences": [
+    "SectionNavigator.tsx:10",
+    "SectionNavigator.tsx:33",
+    "App.tsx:20",
+    "App.tsx:2364"
+  ],
+  "Expert naturalist stories": [
+    "DestinationsPage.tsx:73"
+  ],
+  "Expertly crafted routes through paradise": [
+    "App.tsx:585"
+  ],
+  "Explore": [
+    "DestinationsPage.tsx:1404",
+    "DestinationsPage.tsx:1481",
+    "DestinationsPage.tsx:1513",
+    "DestinationsPage.tsx:1661",
+    "App.tsx:1682"
+  ],
+  "Explore {0}": [
+    "ExperiencesPage.tsx:159"
+  ],
+  "Explore ↗": [
+    "ExperiencesPage.tsx:164"
+  ],
+  "Explore an east-coast city shaped by its lagoon, with waterfront walks, a stone fort and beaches just across the water.": [
+    "DestinationsPage.tsx:143"
+  ],
+  "Explore Anuradhapura’s stupas, monasteries and temple grounds.": [
+    "App.tsx:372"
+  ],
+  "Explore by bicycle, then climb Mihintale near sunset.": [
+    "DestinationsPage.tsx:303"
+  ],
+  "Explore by neighbourhood rather than treating it as a transit stop.": [
+    "DestinationsPage.tsx:319"
+  ],
+  "Explore contemporary Colombo through rooftop restaurants, design shops, galleries, markets and late-night local flavour.": [
+    "ExperiencesPage.tsx:39"
+  ],
+  "Explore cultural and historical places, nature, local dining areas and recommended stay styles—all organised with practical details and compact location maps.": [
+    "DestinationsPage.tsx:1007"
+  ],
+  "Explore curated tours": [
+    "ExperiencesPage.tsx:188"
+  ],
+  "Explore destination guides": [
+    "GalleryPage.tsx:493"
+  ],
+  "Explore destinations": [
+    "DestinationsPage.tsx:1337"
+  ],
+  "Explore Ella’s viewpoints and railway landmarks, then leave time for the return to Colombo.": [
+    "App.tsx:478"
+  ],
+  "Explore experiences": [
+    "ExperiencesPage.tsx:125"
+  ],
+  "Explore journey →": [
+    "App.tsx:858"
+  ],
+  "Explore More Destinations →": [
+    "App.tsx:1749"
+  ],
+  "Explore nearby": [
+    "DestinationsPage.tsx:1768"
+  ],
+  "Explore Sigiriya Rock and its gardens, visit Dambulla’s cave temples, and tour the ruins of Polonnaruwa.": [
+    "App.tsx:239"
+  ],
+  "Explore Sri Lanka": [
+    "DestinationsPage.tsx:1382",
+    "ToursPage.tsx:236"
+  ],
+  "Explore the ancient rock fortress and the gardens below it.": [
+    "PlacesToExperience.tsx:22"
+  ],
+  "Explore tours →": [
+    "ToursPage.tsx:255"
+  ],
+  "Explore Trincomalee’s harbour, Fort Frederick and the Koneswaram temple area.": [
+    "App.tsx:398"
+  ],
+  "Extraordinary experiences": [
+    "App.tsx:1765"
+  ],
+  "Extraordinary Experiences": [
+    "App.tsx:587"
+  ],
+  "Fair": [
+    "TravellerFeedback.tsx:5"
+  ],
+  "Falls beside the road": [
+    "GalleryPage.tsx:170"
+  ],
+  "Falls from above": [
+    "GalleryPage.tsx:184"
+  ],
+  "Falls in the mist": [
+    "GalleryPage.tsx:176"
+  ],
+  "Falls in the valley": [
+    "GalleryPage.tsx:189"
+  ],
+  "Falls through the tea": [
+    "GalleryPage.tsx:184"
+  ],
+  "Falls trail": [
+    "GalleryPage.tsx:176"
+  ],
+  "Families and travellers gathering beside the Indian Ocean at sunset.": [
+    "GalleryPage.tsx:85"
+  ],
+  "Family Experiences": [
+    "ExperiencesPage.tsx:40"
+  ],
+  "Farm visit": [
+    "ExperiencesPage.tsx:36"
+  ],
+  "Featured destinations": [
+    "App.tsx:1714"
+  ],
+  "Feb — Sep": [
+    "DestinationsPage.tsx:71"
+  ],
+  "February 2026": [
+    "App.tsx:524"
+  ],
+  "feedback": [
+    "TravellerFeedback.tsx:89"
+  ],
+  "Feedback": [
+    "SectionNavigator.tsx:46"
+  ],
+  "Feedback section": [
+    "TravellerFeedback.tsx:91"
+  ],
+  "Feel the island in rhythm and ritual.": [
+    "ExperiencesPage.tsx:34"
+  ],
+  "Festival dates vary": [
+    "ExperiencesPage.tsx:34"
+  ],
+  "Festival evening": [
+    "GalleryPage.tsx:101"
+  ],
+  "Festivals": [
+    "ExperiencesPage.tsx:34"
+  ],
+  "Field note": [
+    "App.tsx:1898"
+  ],
+  "Fields at sunrise": [
+    "GalleryPage.tsx:173"
+  ],
+  "Fields beneath the peak": [
+    "GalleryPage.tsx:235"
+  ],
+  "Fiery evening colour sweeping across Weligama's curved shoreline.": [
+    "GalleryPage.tsx:49"
+  ],
+  "Filter by the kind of day you want. Open any card for the best places, ideal timing and a few thoughtful travel notes.": [
+    "ExperiencesPage.tsx:151"
+  ],
+  "Filter destinations": [
+    "DestinationsPage.tsx:1726"
+  ],
+  "Filter experiences by type": [
+    "ExperiencesPage.tsx:153"
+  ],
+  "Filter gallery collections": [
+    "GalleryPage.tsx:414"
+  ],
+  "Filter places by interest": [
+    "PlacesToExperience.tsx:100"
+  ],
+  "Filter tours": [
+    "TourPicker.tsx:367",
+    "TourPicker.tsx:375"
+  ],
+  "Find a destination": [
+    "GalleryPage.tsx:420"
+  ],
+  "Find a Sri Lanka route that fits what you love and how much time you have.": [
+    "TourPicker.tsx:360"
+  ],
+  "Find ancient landmarks, hill-country trails, safari parks, and places to slow down by the sea.": [
+    "PlacesToExperience.tsx:95"
+  ],
+  "FIND YOUR": [
+    "App.tsx:1919"
+  ],
+  "Find your next": [
+    "DestinationsPage.tsx:1428",
+    "DestinationsPage.tsx:1510"
+  ],
+  "Find your rhythm": [
+    "DestinationsPage.tsx:1708"
+  ],
+  "Find your wave, reef or lagoon.": [
+    "ExperiencesPage.tsx:32"
+  ],
+  "Fine stone sculpture preserved beside the historic palace steps.": [
+    "GalleryPage.tsx:72"
+  ],
+  "Finish in Weligama with time for a lesson, a free beach day and the return transfer.": [
+    "App.tsx:426"
+  ],
+  "First light": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "First or final night": [
+    "DestinationsPage.tsx:318"
+  ],
+  "First-time visitors": [
+    "App.tsx:480"
+  ],
+  "Fish Market": [
+    "DestinationsPage.tsx:318"
+  ],
+  "Fishers carrying baskets from the shore after a day on the water.": [
+    "GalleryPage.tsx:84"
+  ],
+  "Fishing beach": [
+    "GalleryPage.tsx:51"
+  ],
+  "Fishing boat at sunrise": [
+    "App.tsx:390"
+  ],
+  "Fishing boats": [
+    "GalleryPage.tsx:77"
+  ],
+  "Fishing boats resting in the clear turquoise shallows of the broad bay.": [
+    "GalleryPage.tsx:47"
+  ],
+  "Fit": [
+    "DestinationsPage.tsx:1379"
+  ],
+  "Fit map": [
+    "DestinationsPage.tsx:1412"
+  ],
+  "Fit the complete island map on screen": [
+    "DestinationsPage.tsx:1412"
+  ],
+  "Fit the complete map on screen": [
+    "DestinationsPage.tsx:1379"
+  ],
+  "Five out of five average rating": [
+    "App.tsx:2140"
+  ],
+  "Flag at the summit": [
+    "GalleryPage.tsx:178"
+  ],
+  "Fleet in motion": [
+    "ToursPage.tsx:295"
+  ],
+  "Flexible": [
+    "DestinationsPage.tsx:1185",
+    "TourPicker.tsx:89"
+  ],
+  "Float above the Cultural Triangle, photograph the night sky or follow a scenic route far beyond the familiar highlights.": [
+    "ExperiencesPage.tsx:44"
+  ],
+  "Flowering terraces and mist-softened trees beside the lake.": [
+    "GalleryPage.tsx:133"
+  ],
+  "Flowers by the shore": [
+    "GalleryPage.tsx:136"
+  ],
+  "Follow a high plateau trail through cloud forest and tussock grass to the drop at World’s End.": [
+    "DestinationsPage.tsx:129"
+  ],
+  "Follow expert naturalists through protected landscapes where elephants, leopards, crocodiles and extraordinary birdlife roam.": [
+    "ExperiencesPage.tsx:27"
+  ],
+  "Follow mountain trails and watch trains cross Nine Arch Bridge.": [
+    "PlacesToExperience.tsx:30"
+  ],
+  "Follow signs about photography at sacred sites.": [
+    "SriLankaTravelGuide.tsx:67"
+  ],
+  "Follow tea roads through cool mountain air, waterfalls and rolling emerald estates.": [
+    "ToursPage.tsx:21"
+  ],
+  "Follow the good weather": [
+    "ExperiencesPage.tsx:172"
+  ],
+  "Follow the south coast west to east over three days.": [
+    "DestinationsPage.tsx:297"
+  ],
+  "Follow the sun around the island.": [
+    "ExperiencesPage.tsx:28"
+  ],
+  "Follow the wild": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "Follow warm Indian Ocean water to palm-framed beaches, characterful fishing towns and unforgettable golden-hour horizons.": [
+    "DestinationsPage.tsx:58"
+  ],
+  "Follow your guide in wildlife areas and check local advice before swimming.": [
+    "SriLankaTravelGuide.tsx:58"
+  ],
+  "Food": [
+    "ToursPage.tsx:14",
+    "ToursPage.tsx:23"
+  ],
+  "Food & Culinary": [
+    "ExperiencesPage.tsx:33"
+  ],
+  "Food, design & city life": [
+    "DestinationsPage.tsx:319"
+  ],
+  "Footer navigation": [
+    "App.tsx:2357"
+  ],
+  "For therapeutic treatments, choose a reputable centre with a qualified Ayurveda doctor.": [
+    "ExperiencesPage.tsx:35"
+  ],
+  "Forest cascade": [
+    "GalleryPage.tsx:127",
+    "GalleryPage.tsx:170",
+    "GalleryPage.tsx:240"
+  ],
+  "Forest garden": [
+    "GalleryPage.tsx:181"
+  ],
+  "Forest in the fog": [
+    "GalleryPage.tsx:135"
+  ],
+  "Forest ledge": [
+    "GalleryPage.tsx:175"
+  ],
+  "Forest paths & mountain camps": [
+    "GalleryPage.tsx:285"
+  ],
+  "Forest plunge pool": [
+    "GalleryPage.tsx:291"
+  ],
+  "Forest railway": [
+    "GalleryPage.tsx:113"
+  ],
+  "Forest road": [
+    "GalleryPage.tsx:179"
+  ],
+  "Forest trail": [
+    "GalleryPage.tsx:178"
+  ],
+  "Forest trail and stream": [
+    "GalleryPage.tsx:207"
+  ],
+  "Forest viewpoint": [
+    "GalleryPage.tsx:186"
+  ],
+  "Forest walks & waterfalls": [
+    "DestinationsPage.tsx:210"
+  ],
+  "Forest waters": [
+    "GalleryPage.tsx:176"
+  ],
+  "Forested Headland": [
+    "DestinationsPage.tsx:247"
+  ],
+  "Forested hills": [
+    "App.tsx:336"
+  ],
+  "Fort": [
+    "ToursPage.tsx:23"
+  ],
+  "Fort & coast": [
+    "DestinationsPage.tsx:897"
+  ],
+  "Fort beside the sea": [
+    "GalleryPage.tsx:153"
+  ],
+  "Fort Frederick": [
+    "DestinationsPage.tsx:223",
+    "DestinationsPage.tsx:308"
+  ],
+  "Fort gateway": [
+    "GalleryPage.tsx:172"
+  ],
+  "Fort ramparts": [
+    "PlacesToExperience.tsx:79"
+  ],
+  "Fort street at dusk": [
+    "GalleryPage.tsx:155"
+  ],
+  "Fort streets & coast": [
+    "DestinationsPage.tsx:300"
+  ],
+  "Fortress beneath the rock": [
+    "GalleryPage.tsx:70"
+  ],
+  "found": [
+    "TourPicker.tsx:385"
+  ],
+  "Found your next place?": [
+    "GalleryPage.tsx:493"
+  ],
+  "Fresh coastal flavours": [
+    "DestinationsPage.tsx:61"
+  ],
+  "From": [
+    "TourPicker.tsx:71",
+    "TourPicker.tsx:416",
+    "App.tsx:835"
+  ],
+  "From Colombo": [
+    "DestinationsPage.tsx:1460",
+    "DestinationsPage.tsx:1532"
+  ],
+  "From first-light safaris to last-light swims, discover 18 ways to experience one unforgettable island.": [
+    "ExperiencesPage.tsx:124"
+  ],
+  "From sacred summits to turquoise shores": [
+    "App.tsx:581"
+  ],
+  "from-amber-300 to-orange-300": [
+    "ToursPage.tsx:32"
+  ],
+  "from-emerald-300 to-teal-300": [
+    "ToursPage.tsx:33"
+  ],
+  "from-rose-500 to-orange-400": [
+    "ToursPage.tsx:30"
+  ],
+  "from-sky-400 to-cyan-300": [
+    "ToursPage.tsx:29"
+  ],
+  "from-slate-300 to-white": [
+    "ToursPage.tsx:31"
+  ],
+  "from-violet-400 to-fuchsia-400": [
+    "ToursPage.tsx:34"
+  ],
+  "Full Fleet": [
+    "ToursPage.tsx:34"
+  ],
+  "Gal Vihara": [
+    "DestinationsPage.tsx:313"
+  ],
+  "Galle": [
+    "DestinationsPage.tsx:38",
+    "DestinationsPage.tsx:250",
+    "DestinationsPage.tsx:300",
+    "DestinationsPage.tsx:302",
+    "DestinationsPage.tsx:305",
+    "DestinationsPage.tsx:306",
+    "DestinationsPage.tsx:884",
+    "ExperiencesPage.tsx:33",
+    "ExperiencesPage.tsx:39",
+    "PlacesToExperience.tsx:74",
+    "App.tsx:82",
+    "App.tsx:269",
+    "App.tsx:447"
+  ],
+  "Galle · Southern Province": [
+    "GalleryPage.tsx:274",
+    "GalleryPage.tsx:314"
+  ],
+  "Galle Bay viewpoints": [
+    "DestinationsPage.tsx:257"
+  ],
+  "Galle District": [
+    "ToursPage.tsx:23"
+  ],
+  "Galle District · Southern Province": [
+    "GalleryPage.tsx:261",
+    "GalleryPage.tsx:304"
+  ],
+  "Galle Face Green": [
+    "PlacesToExperience.tsx:39"
+  ],
+  "Galle Fort": [
+    "DestinationsPage.tsx:38",
+    "DestinationsPage.tsx:300",
+    "DestinationsPage.tsx:302",
+    "DestinationsPage.tsx:547",
+    "ExperiencesPage.tsx:29",
+    "GalleryPage.tsx:274",
+    "ToursPage.tsx:23"
+  ],
+  "Galle Fort and lighthouse": [
+    "App.tsx:262",
+    "App.tsx:469"
+  ],
+  "Galle Fort Visit": [
+    "ToursPage.tsx:41"
+  ],
+  "Galle Fort, Sri Lanka": [
+    "GalleryPage.tsx:274"
+  ],
+  "Galle guesthouses & nature lodges": [
+    "DestinationsPage.tsx:596"
+  ],
+  "Galle market & café trail": [
+    "DestinationsPage.tsx:582"
+  ],
+  "Galle's white lighthouse glowing above the palms and old ramparts.": [
+    "GalleryPage.tsx:152"
+  ],
+  "Gallery": [
+    "SectionNavigator.tsx:19",
+    "App.tsx:21",
+    "App.tsx:987"
+  ],
+  "Gampaha": [
+    "DestinationsPage.tsx:318"
+  ],
+  "Gampaha District · Western Province": [
+    "GalleryPage.tsx:265"
+  ],
+  "Gampola · Central Province": [
+    "GalleryPage.tsx:306"
+  ],
+  "Gandhi Park promenade": [
+    "DestinationsPage.tsx:145"
+  ],
+  "Gangaramaya Temple": [
+    "DestinationsPage.tsx:319",
+    "PlacesToExperience.tsx:39"
+  ],
+  "Gardens": [
+    "ToursPage.tsx:20"
+  ],
+  "Gateway to the Knuckles": [
+    "GalleryPage.tsx:271"
+  ],
+  "Gem country & rainforest rivers": [
+    "GalleryPage.tsx:295"
+  ],
+  "Gem Museum & Workshop": [
+    "ToursPage.tsx:38"
+  ],
+  "Gentle safari": [
+    "ExperiencesPage.tsx:40"
+  ],
+  "Getting around": [
+    "App.tsx:2372"
+  ],
+  "Ginigathhena · Central Province": [
+    "GalleryPage.tsx:291"
+  ],
+  "Give feedback": [
+    "ReachUsPage.tsx:61"
+  ],
+  "Give the peninsula time for food, islands and layered history.": [
+    "DestinationsPage.tsx:309"
+  ],
+  "Give yourself time to explore beyond the main viewpoint.": [
+    "DestinationsPage.tsx:1836"
+  ],
+  "Go to {0}": [
+    "SectionNavigator.tsx:123"
+  ],
+  "Go where the island": [
+    "DestinationsPage.tsx:1694"
+  ],
+  "Go where the road narrows.": [
+    "ExperiencesPage.tsx:30"
+  ],
+  "Golden beach": [
+    "PlacesToExperience.tsx:71"
+  ],
+  "Golden beach and sculpted headlands seen from high above the Indian Ocean.": [
+    "GalleryPage.tsx:144"
+  ],
+  "Golden gopuram": [
+    "GalleryPage.tsx:102"
+  ],
+  "Golden sand beneath Hikkaduwa's leaning palms.": [
+    "GalleryPage.tsx:39"
+  ],
+  "Golden Sands": [
+    "App.tsx:98"
+  ],
+  "Golden Temple": [
+    "GalleryPage.tsx:173",
+    "App.tsx:110"
+  ],
+  "Golden towers, intricate sacred sculpture, festival gatherings and the enduring devotional culture of northern Sri Lanka.": [
+    "GalleryPage.tsx:267"
+  ],
+  "Golden valley": [
+    "GalleryPage.tsx:185"
+  ],
+  "Golden-hour calm": [
+    "GalleryPage.tsx:249"
+  ],
+  "Golden-hour encounters": [
+    "App.tsx:1887"
+  ],
+  "Golden-hour nature photography": [
+    "DestinationsPage.tsx:73"
+  ],
+  "Gongala Mountain": [
+    "GalleryPage.tsx:175",
+    "GalleryPage.tsx:280"
+  ],
+  "Gongala Mountain, Sri Lanka": [
+    "GalleryPage.tsx:280"
+  ],
+  "Good": [
+    "TravellerFeedback.tsx:5"
+  ],
+  "Google satellite map of {0}": [
+    "DestinationsPage.tsx:1576"
+  ],
+  "Grand avenues, tropical collections, flowering trees and riverside lawns within Sri Lanka's renowned botanical garden.": [
+    "GalleryPage.tsx:298"
+  ],
+  "Grand Island Discovery": [
+    "App.tsx:460"
+  ],
+  "Grassy walking trails, pine-covered slopes and broad views across Kandy's surrounding mountain country.": [
+    "GalleryPage.tsx:323"
+  ],
+  "Great Western": [
+    "GalleryPage.tsx:177",
+    "GalleryPage.tsx:282"
+  ],
+  "Great Western station": [
+    "GalleryPage.tsx:177"
+  ],
+  "Great Western, Sri Lanka": [
+    "GalleryPage.tsx:282"
+  ],
+  "Green lawns": [
+    "GalleryPage.tsx:181"
+  ],
+  "Green mountain camping": [
+    "GalleryPage.tsx:290"
+  ],
+  "Green plateau": [
+    "GalleryPage.tsx:171"
+  ],
+  "Green ridge": [
+    "GalleryPage.tsx:185"
+  ],
+  "Gregory Lake": [
+    "DestinationsPage.tsx:301",
+    "DestinationsPage.tsx:610",
+    "PlacesToExperience.tsx:55",
+    "ToursPage.tsx:39"
+  ],
+  "Guardian of the sea": [
+    "GalleryPage.tsx:32"
+  ],
+  "Guide": [
+    "SectionNavigator.tsx:17",
+    "SectionNavigator.tsx:26"
+  ],
+  "Guided forest walks & birdwatching": [
+    "DestinationsPage.tsx:168"
+  ],
+  "Guided nature interpretation": [
+    "DestinationsPage.tsx:282"
+  ],
+  "Habarana": [
+    "DestinationsPage.tsx:312",
+    "ExperiencesPage.tsx:36"
+  ],
+  "Hakgala Botanical Garden": [
+    "DestinationsPage.tsx:209"
+  ],
+  "Hakgala Gardens": [
+    "DestinationsPage.tsx:301",
+    "DestinationsPage.tsx:617"
+  ],
+  "Half day": [
+    "DestinationsPage.tsx:130",
+    "DestinationsPage.tsx:158",
+    "DestinationsPage.tsx:200",
+    "DestinationsPage.tsx:214",
+    "DestinationsPage.tsx:256",
+    "ExperiencesPage.tsx:36"
+  ],
+  "Half day–3 days": [
+    "ExperiencesPage.tsx:41",
+    "ExperiencesPage.tsx:42"
+  ],
+  "Half day–7 nights": [
+    "ExperiencesPage.tsx:35"
+  ],
+  "Half or full day": [
+    "ExperiencesPage.tsx:27"
+  ],
+  "Hambantota": [
+    "DestinationsPage.tsx:299",
+    "DestinationsPage.tsx:317"
+  ],
+  "Hambantota District": [
+    "ToursPage.tsx:25"
+  ],
+  "Hammock over the water": [
+    "GalleryPage.tsx:58"
+  ],
+  "Hantana · Kandy": [
+    "GalleryPage.tsx:260"
+  ],
+  "Hanthana": [
+    "GalleryPage.tsx:227",
+    "GalleryPage.tsx:323"
+  ],
+  "Hanthana Mountain Range, Sri Lanka": [
+    "GalleryPage.tsx:323"
+  ],
+  "Haputale": [
+    "DestinationsPage.tsx:34",
+    "ExperiencesPage.tsx:31",
+    "GalleryPage.tsx:182",
+    "GalleryPage.tsx:287",
+    "App.tsx:167"
+  ],
+  "Haputale station": [
+    "GalleryPage.tsx:182"
+  ],
+  "Haputale, Sri Lanka": [
+    "GalleryPage.tsx:287"
+  ],
+  "Harbour": [
+    "ToursPage.tsx:26"
+  ],
+  "Harbour City": [
+    "App.tsx:132"
+  ],
+  "Harbour history, calm beaches, colourful places of worship, and sunrise coastlines along Sri Lanka's east.": [
+    "App.tsx:396"
+  ],
+  "Haritha Kanda": [
+    "GalleryPage.tsx:185",
+    "GalleryPage.tsx:290"
+  ],
+  "Haritha Kanda, Sri Lanka": [
+    "GalleryPage.tsx:290"
+  ],
+  "Hatton": [
+    "GalleryPage.tsx:224",
+    "GalleryPage.tsx:321"
+  ],
+  "Hatton, Sri Lanka": [
+    "GalleryPage.tsx:321"
+  ],
+  "Hawagala": [
+    "GalleryPage.tsx:178",
+    "GalleryPage.tsx:283"
+  ],
+  "Hawagala, Sri Lanka": [
+    "GalleryPage.tsx:283"
+  ],
+  "Hello Lanka Ravana Tours,": [
+    "TourPicker.tsx:86"
+  ],
+  "Heritage": [
+    "DestinationsPage.tsx:17",
+    "DestinationsPage.tsx:910",
+    "DestinationsPage.tsx:1314",
+    "GalleryPage.tsx:9",
+    "GalleryPage.tsx:260",
+    "GalleryPage.tsx:264",
+    "GalleryPage.tsx:267",
+    "GalleryPage.tsx:268",
+    "GalleryPage.tsx:274",
+    "GalleryPage.tsx:277",
+    "GalleryPage.tsx:278",
+    "GalleryPage.tsx:301",
+    "GalleryPage.tsx:306",
+    "GalleryPage.tsx:317",
+    "PlacesToExperience.tsx:4",
+    "PlacesToExperience.tsx:20",
+    "PlacesToExperience.tsx:44",
+    "PlacesToExperience.tsx:76",
+    "ToursPage.tsx:19",
+    "ToursPage.tsx:23"
+  ],
+  "Heritage & History": [
+    "ExperiencesPage.tsx:29"
+  ],
+  "Hidden beach": [
+    "GalleryPage.tsx:174"
+  ],
+  "Hidden cascade": [
+    "GalleryPage.tsx:189"
+  ],
+  "Hidden Coast": [
+    "DestinationsPage.tsx:249",
+    "App.tsx:186"
+  ],
+  "Hidden heart-shaped waterfall": [
+    "GalleryPage.tsx:294"
+  ],
+  "hidden lg:block": [
+    "TourPicker.tsx:378"
+  ],
+  "Hidden waterfall": [
+    "GalleryPage.tsx:121"
+  ],
+  "Highland Cascades": [
+    "DestinationsPage.tsx:207"
+  ],
+  "Highland flora": [
+    "GalleryPage.tsx:178"
+  ],
+  "Highland garden": [
+    "GalleryPage.tsx:133"
+  ],
+  "Highland lane": [
+    "GalleryPage.tsx:183"
+  ],
+  "Highland lookout": [
+    "GalleryPage.tsx:177"
+  ],
+  "Highland meadow": [
+    "GalleryPage.tsx:171"
+  ],
+  "Highlands": [
+    "DestinationsPage.tsx:17",
+    "DestinationsPage.tsx:909",
+    "DestinationsPage.tsx:1316",
+    "GalleryPage.tsx:9",
+    "GalleryPage.tsx:259",
+    "GalleryPage.tsx:269",
+    "GalleryPage.tsx:270",
+    "GalleryPage.tsx:271",
+    "GalleryPage.tsx:272",
+    "GalleryPage.tsx:275",
+    "GalleryPage.tsx:276",
+    "GalleryPage.tsx:280",
+    "GalleryPage.tsx:281",
+    "GalleryPage.tsx:282",
+    "GalleryPage.tsx:283",
+    "GalleryPage.tsx:284",
+    "GalleryPage.tsx:285",
+    "GalleryPage.tsx:286",
+    "GalleryPage.tsx:287",
+    "GalleryPage.tsx:288",
+    "GalleryPage.tsx:289",
+    "GalleryPage.tsx:290",
+    "GalleryPage.tsx:291",
+    "GalleryPage.tsx:292",
+    "GalleryPage.tsx:293",
+    "GalleryPage.tsx:294",
+    "GalleryPage.tsx:295",
+    "GalleryPage.tsx:297",
+    "GalleryPage.tsx:298",
+    "GalleryPage.tsx:299",
+    "GalleryPage.tsx:300",
+    "GalleryPage.tsx:302",
+    "GalleryPage.tsx:303",
+    "GalleryPage.tsx:304",
+    "GalleryPage.tsx:305",
+    "GalleryPage.tsx:307",
+    "GalleryPage.tsx:308",
+    "GalleryPage.tsx:309",
+    "GalleryPage.tsx:310",
+    "GalleryPage.tsx:312",
+    "GalleryPage.tsx:313",
+    "GalleryPage.tsx:315",
+    "GalleryPage.tsx:316",
+    "GalleryPage.tsx:318",
+    "GalleryPage.tsx:319",
+    "GalleryPage.tsx:320",
+    "GalleryPage.tsx:321",
+    "GalleryPage.tsx:322",
+    "GalleryPage.tsx:323",
+    "ToursPage.tsx:21"
+  ],
+  "Highlands & Tea Culture": [
+    "ToursPage.tsx:39"
+  ],
+  "Highlights": [
+    "DestinationsPage.tsx:1464"
+  ],
+  "Highlights in {0}": [
+    "PlacesToExperience.tsx:139"
+  ],
+  "Hikes & rail journeys": [
+    "DestinationsPage.tsx:296"
+  ],
+  "Hiking": [
+    "ToursPage.tsx:19",
+    "ToursPage.tsx:22"
+  ],
+  "Hikkaduwa": [
+    "DestinationsPage.tsx:40",
+    "GalleryPage.tsx:261",
+    "App.tsx:119",
+    "App.tsx:447"
+  ],
+  "Hikkaduwa guesthouses & nature lodges": [
+    "DestinationsPage.tsx:428"
+  ],
+  "Hikkaduwa market & café trail": [
+    "DestinationsPage.tsx:414"
+  ],
+  "Hikkaduwa, Sri Lanka": [
+    "GalleryPage.tsx:261"
+  ],
+  "Hill country": [
+    "PlacesToExperience.tsx:4",
+    "PlacesToExperience.tsx:28",
+    "PlacesToExperience.tsx:44",
+    "PlacesToExperience.tsx:52"
+  ],
+  "Hill Country": [
+    "ExperiencesPage.tsx:44",
+    "App.tsx:48",
+    "App.tsx:170"
+  ],
+  "Hill Country Immersion": [
+    "App.tsx:286"
+  ],
+  "Hill-country tea estates": [
+    "App.tsx:298"
+  ],
+  "Hill-country waterfall": [
+    "App.tsx:300"
+  ],
+  "Hilltop Buddhist sanctuary": [
+    "GalleryPage.tsx:260"
+  ],
+  "Hilltop landmark": [
+    "GalleryPage.tsx:253"
+  ],
+  "Hilltop sunset": [
+    "GalleryPage.tsx:182"
+  ],
+  "Hindu temple entrance": [
+    "App.tsx:363"
+  ],
+  "Hiriketiya": [
+    "DestinationsPage.tsx:317"
+  ],
+  "Historic architecture and details": [
+    "DestinationsPage.tsx:279"
+  ],
+  "Historic railway scenes, tea estates, colonial landmarks and dramatic viewpoints along the southern edge of the highlands.": [
+    "GalleryPage.tsx:287"
+  ],
+  "Historic trains, forest roads and golden light across the deep valleys of Sri Lanka's eastern highlands.": [
+    "GalleryPage.tsx:309"
+  ],
+  "History": [
+    "ToursPage.tsx:19",
+    "ToursPage.tsx:23"
+  ],
+  "History & architecture": [
+    "App.tsx:243"
+  ],
+  "History & Culture": [
+    "ToursPage.tsx:12"
+  ],
+  "History & sunrise": [
+    "DestinationsPage.tsx:295"
+  ],
+  "Home": [
+    "ToursPage.tsx:83",
+    "App.tsx:17",
+    "App.tsx:984"
+  ],
+  "Home cooking": [
+    "ExperiencesPage.tsx:36"
+  ],
+  "Honda Civic": [
+    "ToursPage.tsx:30"
+  ],
+  "Horses on the northern islands": [
+    "App.tsx:366"
+  ],
+  "Horton Plains": [
+    "DestinationsPage.tsx:120",
+    "DestinationsPage.tsx:301",
+    "DestinationsPage.tsx:603",
+    "ExperiencesPage.tsx:41"
+  ],
+  "Horton Plains National Park": [
+    "GalleryPage.tsx:219",
+    "GalleryPage.tsx:316"
+  ],
+  "Horton Plains National Park, Sri Lanka": [
+    "GalleryPage.tsx:316"
+  ],
+  "Hotel or activity preferences": [
+    "TourPicker.tsx:135"
+  ],
+  "Hotels": [
+    "DestinationsPage.tsx:980",
+    "DestinationsPage.tsx:981",
+    "DestinationsPage.tsx:1019"
+  ],
+  "How should we greet you?": [
+    "ReachUsPage.tsx:103"
+  ],
+  "Hurulu Eco Park": [
+    "DestinationsPage.tsx:312"
+  ],
+  "Hybrid sedan": [
+    "ToursPage.tsx:29"
+  ],
+  "Ibbankatuwa Tombs": [
+    "DestinationsPage.tsx:304"
+  ],
+  "Idalgashinna": [
+    "GalleryPage.tsx:269"
+  ],
+  "Idalgashinna Railway Station, Sri Lanka": [
+    "GalleryPage.tsx:269"
+  ],
+  "Idalgashinna station": [
+    "GalleryPage.tsx:108"
+  ],
+  "Ideal stay": [
+    "DestinationsPage.tsx:1839"
+  ],
+  "Ihalakotte · Sabaragamuwa Province": [
+    "GalleryPage.tsx:292"
+  ],
+  "Ⅱ Pause": [
+    "GalleryPage.tsx:460"
+  ],
+  "Illustrated Sri Lanka tourist map with major destinations": [
+    "ToursPage.tsx:226"
+  ],
+  "images": [
+    "DestinationsPage.tsx:1036"
+  ],
+  "Indian Ocean.": [
+    "App.tsx:572"
+  ],
+  "inset 0 0 0 1px rgba(255,255,255,0.52)": [
+    "App.tsx:1311"
+  ],
+  "Inter, sans-serif": [
+    "App.tsx:1272",
+    "App.tsx:1360",
+    "App.tsx:1380",
+    "App.tsx:1412",
+    "App.tsx:1439",
+    "App.tsx:1494",
+    "App.tsx:1587",
+    "App.tsx:1625",
+    "App.tsx:1656",
+    "App.tsx:1676",
+    "App.tsx:1702",
+    "App.tsx:1745",
+    "App.tsx:2042",
+    "App.tsx:2236",
+    "App.tsx:2266",
+    "App.tsx:2275"
+  ],
+  "Interactive map": [
+    "DestinationsPage.tsx:1405",
+    "ToursPage.tsx:257"
+  ],
+  "into part of the story.": [
+    "DestinationsPage.tsx:1648"
+  ],
+  "INTO THE": [
+    "App.tsx:1921"
+  ],
+  "Into the open": [
+    "App.tsx:1895"
+  ],
+  "IS NOT": [
+    "App.tsx:1867"
+  ],
+  "ISLAND": [
+    "App.tsx:1922"
+  ],
+  "Island desk": [
+    "SectionNavigator.tsx:47"
+  ],
+  "Island destination guide": [
+    "DestinationsPage.tsx:1824"
+  ],
+  "Island districts": [
+    "DestinationsPage.tsx:1706"
+  ],
+  "Island highlights": [
+    "TourPicker.tsx:27"
+  ],
+  "Island intelligence": [
+    "DestinationsPage.tsx:1505"
+  ],
+  "Island motion by": [
+    "ScrollVanStory.tsx:57"
+  ],
+  "Island temple": [
+    "App.tsx:365"
+  ],
+  "island views": [
+    "GalleryPage.tsx:401"
+  ],
+  "Isurumuniya": [
+    "DestinationsPage.tsx:303",
+    "DestinationsPage.tsx:680"
+  ],
+  "IT IS FELT": [
+    "App.tsx:1875"
+  ],
+  "Jaffna": [
+    "DestinationsPage.tsx:22",
+    "DestinationsPage.tsx:309",
+    "ExperiencesPage.tsx:33",
+    "ExperiencesPage.tsx:34",
+    "ExperiencesPage.tsx:36",
+    "GalleryPage.tsx:172",
+    "GalleryPage.tsx:277",
+    "App.tsx:137",
+    "App.tsx:369"
+  ],
+  "Jaffna Fort": [
+    "DestinationsPage.tsx:309",
+    "App.tsx:364"
+  ],
+  "Jaffna Fort from above": [
+    "GalleryPage.tsx:172"
+  ],
+  "Jaffna Public Library": [
+    "GalleryPage.tsx:172",
+    "App.tsx:367"
+  ],
+  "Jaffna station": [
+    "GalleryPage.tsx:172"
+  ],
+  "Jaffna, Sri Lanka": [
+    "GalleryPage.tsx:277"
+  ],
+  "Jan — Apr": [
+    "DestinationsPage.tsx:53"
+  ],
+  "Jan–Apr": [
+    "ExperiencesPage.tsx:31",
+    "ExperiencesPage.tsx:41"
+  ],
+  "Jan–Sep": [
+    "ExperiencesPage.tsx:29"
+  ],
+  "January 2026": [
+    "App.tsx:546"
+  ],
+  "Japanese Peace Pagoda": [
+    "DestinationsPage.tsx:251",
+    "DestinationsPage.tsx:257",
+    "DestinationsPage.tsx:302"
+  ],
+  "Jeep safari": [
+    "ExperiencesPage.tsx:27",
+    "PlacesToExperience.tsx:63"
+  ],
+  "Jeep Safari": [
+    "ToursPage.tsx:40"
+  ],
+  "Journey": [
+    "SectionNavigator.tsx:28"
+  ],
+  "Journey highlights": [
+    "App.tsx:848"
+  ],
+  "Journey slider controls": [
+    "App.tsx:2068"
+  ],
+  "Jungle Beach": [
+    "DestinationsPage.tsx:251",
+    "DestinationsPage.tsx:302"
+  ],
+  "Jungle Beach cove": [
+    "DestinationsPage.tsx:257"
+  ],
+  "Jungle headland & hidden beach": [
+    "GalleryPage.tsx:314"
+  ],
+  "Jungle headland and hidden beach": [
+    "GalleryPage.tsx:217"
+  ],
+  "Kadiyanlena": [
+    "GalleryPage.tsx:170",
+    "GalleryPage.tsx:275"
+  ],
+  "Kadiyanlena Falls, Sri Lanka": [
+    "GalleryPage.tsx:275"
+  ],
+  "Kalametiya Sanctuary": [
+    "DestinationsPage.tsx:317"
+  ],
+  "Kalawana": [
+    "DestinationsPage.tsx:167"
+  ],
+  "Kallady Beach": [
+    "DestinationsPage.tsx:139"
+  ],
+  "Kallady Bridge": [
+    "DestinationsPage.tsx:139"
+  ],
+  "Kalpitiya": [
+    "DestinationsPage.tsx:44",
+    "ExperiencesPage.tsx:32",
+    "ExperiencesPage.tsx:37",
+    "ExperiencesPage.tsx:44",
+    "GalleryPage.tsx:263",
+    "App.tsx:143"
+  ],
+  "Kalpitiya · North Western Province": [
+    "GalleryPage.tsx:311"
+  ],
+  "Kalpitiya, Sri Lanka": [
+    "GalleryPage.tsx:263"
+  ],
+  "Kalupahana": [
+    "GalleryPage.tsx:270"
+  ],
+  "Kalupahana · Uva Province": [
+    "GalleryPage.tsx:308"
+  ],
+  "Kalupahana, Sri Lanka": [
+    "GalleryPage.tsx:270"
+  ],
+  "Kandalama": [
+    "GalleryPage.tsx:215",
+    "GalleryPage.tsx:312"
+  ],
+  "Kandalama, Sri Lanka": [
+    "GalleryPage.tsx:312"
+  ],
+  "Kandy": [
+    "DestinationsPage.tsx:28",
+    "DestinationsPage.tsx:236",
+    "DestinationsPage.tsx:298",
+    "DestinationsPage.tsx:880",
+    "ExperiencesPage.tsx:34",
+    "ExperiencesPage.tsx:35",
+    "ExperiencesPage.tsx:42",
+    "ExperiencesPage.tsx:43",
+    "PlacesToExperience.tsx:42",
+    "ToursPage.tsx:20",
+    "App.tsx:64"
+  ],
+  "Kandy · 4-star hotel": [
+    "ToursPage.tsx:37",
+    "ToursPage.tsx:38"
+  ],
+  "Kandy · Central Province": [
+    "GalleryPage.tsx:298",
+    "GalleryPage.tsx:323"
+  ],
+  "Kandy & Ella": [
+    "App.tsx:473"
+  ],
+  "Kandy Cultural Tour": [
+    "ToursPage.tsx:38"
+  ],
+  "Kandy District": [
+    "ToursPage.tsx:20"
+  ],
+  "Kandy District · Central Province": [
+    "GalleryPage.tsx:271"
+  ],
+  "Kandy guesthouses & nature lodges": [
+    "DestinationsPage.tsx:484"
+  ],
+  "Kandy Lake": [
+    "PlacesToExperience.tsx:47"
+  ],
+  "Kandy Lake Walk": [
+    "ToursPage.tsx:37"
+  ],
+  "Kandy Lunch": [
+    "ToursPage.tsx:38"
+  ],
+  "Kandy market & café trail": [
+    "DestinationsPage.tsx:470"
+  ],
+  "Kanneliya": [
+    "GalleryPage.tsx:207",
+    "GalleryPage.tsx:304"
+  ],
+  "Kanneliya Forest Reserve, Sri Lanka": [
+    "GalleryPage.tsx:304"
+  ],
+  "Kataragama": [
+    "DestinationsPage.tsx:299"
+  ],
+  "Kaudulla National Park": [
+    "DestinationsPage.tsx:312"
+  ],
+  "Kayaking through mangroves": [
+    "App.tsx:418"
+  ],
+  "Keep a day free for Unawatuna Beach and a coastal lunch before the return transfer.": [
+    "App.tsx:275"
+  ],
+  "Keep some local currency for small purchases.": [
+    "SriLankaTravelGuide.tsx:50"
+  ],
+  "Keep the freedom.": [
+    "App.tsx:926"
+  ],
+  "Keep travel legs short, carry sun and mosquito protection, and build in a quiet afternoon.": [
+    "ExperiencesPage.tsx:40"
+  ],
+  "Keep your passport and onward-travel details handy.": [
+    "SriLankaTravelGuide.tsx:19"
+  ],
+  "Kegalle": [
+    "DestinationsPage.tsx:315"
+  ],
+  "Kegalle District · Sabaragamuwa Province": [
+    "GalleryPage.tsx:300",
+    "GalleryPage.tsx:301"
+  ],
+  "Kelani River": [
+    "DestinationsPage.tsx:315"
+  ],
+  "Key Destinations Guide · Explore the beautiful places of Sri Lanka": [
+    "DestinationsPage.tsx:1430"
+  ],
+  "Kirinda": [
+    "DestinationsPage.tsx:299"
+  ],
+  "Kite &Dolphins": [
+    "App.tsx:144"
+  ],
+  "Kites across the lagoon": [
+    "GalleryPage.tsx:63"
+  ],
+  "Kitesurfing": [
+    "ExperiencesPage.tsx:32"
+  ],
+  "Kitesurfing & dolphins": [
+    "DestinationsPage.tsx:310"
+  ],
+  "Kitesurfing at sunset": [
+    "GalleryPage.tsx:60"
+  ],
+  "Kithulgala": [
+    "DestinationsPage.tsx:45",
+    "App.tsx:173",
+    "App.tsx:421"
+  ],
+  "Kitulgala": [
+    "ExperiencesPage.tsx:30",
+    "GalleryPage.tsx:203",
+    "GalleryPage.tsx:300"
+  ],
+  "Kitulgala river rapids": [
+    "App.tsx:415"
+  ],
+  "Kitulgala, Sri Lanka": [
+    "GalleryPage.tsx:300"
+  ],
+  "Known for {0}, {1} brings together beautiful scenery, local character and memorable island experiences.": [
+    "DestinationsPage.tsx:1836"
+  ],
+  "Knuckles": [
+    "ExperiencesPage.tsx:30",
+    "ExperiencesPage.tsx:41"
+  ],
+  "Knuckles Mountain Range · Central Province": [
+    "GalleryPage.tsx:259"
+  ],
+  "Knuckles Ridges": [
+    "DestinationsPage.tsx:179"
+  ],
+  "Koggala Lake": [
+    "DestinationsPage.tsx:300",
+    "DestinationsPage.tsx:568"
+  ],
+  "Koneswaram Kovil": [
+    "GalleryPage.tsx:268"
+  ],
+  "Koneswaram Temple": [
+    "DestinationsPage.tsx:218",
+    "DestinationsPage.tsx:308"
+  ],
+  "Koneswaram Temple, Trincomalee": [
+    "App.tsx:391"
+  ],
+  "Koneswaram Temple, Trincomalee, Sri Lanka": [
+    "GalleryPage.tsx:268"
+  ],
+  "Kosgoda Turtle Coast": [
+    "DestinationsPage.tsx:305",
+    "DestinationsPage.tsx:344"
+  ],
+  "Kotmale": [
+    "GalleryPage.tsx:200",
+    "GalleryPage.tsx:297"
+  ],
+  "Kotmale, Sri Lanka": [
+    "GalleryPage.tsx:297"
+  ],
+  "Kovil street": [
+    "GalleryPage.tsx:172"
+  ],
+  "Kudawa": [
+    "DestinationsPage.tsx:167"
+  ],
+  "Kudawa forest trails": [
+    "DestinationsPage.tsx:173"
+  ],
+  "Kumana National Park": [
+    "DestinationsPage.tsx:307"
+  ],
+  "Kurunegala": [
+    "DestinationsPage.tsx:152",
+    "DestinationsPage.tsx:153"
+  ],
+  "Kurunegala District · North Western Province": [
+    "GalleryPage.tsx:264"
+  ],
+  "Kushtarajagala": [
+    "DestinationsPage.tsx:316"
+  ],
+  "Lagoon at sunset": [
+    "GalleryPage.tsx:147"
+  ],
+  "Lagoon City": [
+    "DestinationsPage.tsx:135"
+  ],
+  "Lagoon city & eastern shore": [
+    "GalleryPage.tsx:266"
+  ],
+  "Lagoon meets the sea": [
+    "GalleryPage.tsx:143"
+  ],
+  "Lagoon passage": [
+    "GalleryPage.tsx:90"
+  ],
+  "Lagoon sunset": [
+    "GalleryPage.tsx:57"
+  ],
+  "Lagoon Town": [
+    "App.tsx:192"
+  ],
+  "Lagoon walks & fort history": [
+    "DestinationsPage.tsx:140"
+  ],
+  "Lagoon, faith & fishing life": [
+    "GalleryPage.tsx:265"
+  ],
+  "Lagoon, sandbars & kites": [
+    "GalleryPage.tsx:263"
+  ],
+  "Lake beneath the pines": [
+    "GalleryPage.tsx:131"
+  ],
+  "Lake through the trees": [
+    "GalleryPage.tsx:181"
+  ],
+  "Lake, forest & ancient skyline": [
+    "GalleryPage.tsx:312"
+  ],
+  "Lake, forest and distant rock": [
+    "GalleryPage.tsx:215"
+  ],
+  "Lakegala": [
+    "DestinationsPage.tsx:237"
+  ],
+  "Lakegala rising": [
+    "GalleryPage.tsx:231"
+  ],
+  "Lakegala Views": [
+    "DestinationsPage.tsx:235"
+  ],
+  "Lakegala views from the village": [
+    "DestinationsPage.tsx:243"
+  ],
+  "Lakegala, clear forest streams, terraced paddy fields and traditional village landscapes near the Kandy–Matale district border.": [
+    "GalleryPage.tsx:259"
+  ],
+  "Lakeside retreat": [
+    "GalleryPage.tsx:137"
+  ],
+  "Landscape around {0}": [
+    "DestinationsPage.tsx:996",
+    "DestinationsPage.tsx:1814"
+  ],
+  "Landscape beds": [
+    "GalleryPage.tsx:181"
+  ],
+  "Landscape photography": [
+    "DestinationsPage.tsx:288"
+  ],
+  "Lanka Ravana": [
+    "App.tsx:2347"
+  ],
+  "Lanka Ravana Tours": [
+    "ScrollVanStory.tsx:57",
+    "App.tsx:1335",
+    "App.tsx:2377"
+  ],
+  "Lanka Ravana Tours home": [
+    "App.tsx:1304",
+    "App.tsx:2344"
+  ],
+  "Lanka Ravana Tours image library": [
+    "GalleryPage.tsx:397"
+  ],
+  "Late afternoon": [
+    "DestinationsPage.tsx:144",
+    "DestinationsPage.tsx:200",
+    "DestinationsPage.tsx:256"
+  ],
+  "Laxapana Falls": [
+    "DestinationsPage.tsx:315"
+  ],
+  "Layered forest waterfall": [
+    "GalleryPage.tsx:275"
+  ],
+  "Learn on warm-water breaks, snorkel coral gardens, dive shipwrecks or cross a lagoon under kite and sail.": [
+    "ExperiencesPage.tsx:32"
+  ],
+  "Leave mornings free for optional spa sessions and take an unhurried trip to Hikkaduwa.": [
+    "App.tsx:451"
+  ],
+  "Leave with a story.": [
+    "DestinationsPage.tsx:1293",
+    "ExperiencesPage.tsx:134"
+  ],
+  "Legal information": [
+    "App.tsx:2412"
+  ],
+  "Legendary Destinations": [
+    "App.tsx:579"
+  ],
+  "Legendary table-top rock": [
+    "GalleryPage.tsx:307"
+  ],
+  "Leopard in a tree": [
+    "App.tsx:332"
+  ],
+  "Leopard tracking": [
+    "ExperiencesPage.tsx:27"
+  ],
+  "Leopards": [
+    "ToursPage.tsx:25"
+  ],
+  "Let the island reset your pace.": [
+    "ExperiencesPage.tsx:35"
+  ],
+  "Let the island surprise you.": [
+    "DestinationsPage.tsx:1800"
+  ],
+  "Let’s shape your journey.": [
+    "ReachUsPage.tsx:90"
+  ],
+  "lies the pearl of the": [
+    "App.tsx:570"
+  ],
+  "Lifestyle": [
+    "ExperiencesPage.tsx:31",
+    "ExperiencesPage.tsx:33",
+    "ExperiencesPage.tsx:35",
+    "ExperiencesPage.tsx:38",
+    "ExperiencesPage.tsx:39",
+    "ExperiencesPage.tsx:40",
+    "ExperiencesPage.tsx:47"
+  ],
+  "Light rain jacket and a warm layer for the hills": [
+    "SriLankaTravelGuide.tsx:40"
+  ],
+  "Lighthouse": [
+    "PlacesToExperience.tsx:79"
+  ],
+  "Lighthouse at golden hour": [
+    "GalleryPage.tsx:152"
+  ],
+  "Lighthouse views & coastal walks": [
+    "DestinationsPage.tsx:196"
+  ],
+  "linear-gradient(135deg, #e8faed 0%, #c9f1d6 100%)": [
+    "App.tsx:2213"
+  ],
+  "linear-gradient(180deg, rgba(4,78,59,0.62) 0%, rgba(21,151,191,0.24) 52%, rgba(4,78,59,0.7) 100%)": [
+    "App.tsx:1568"
+  ],
+  "Lion guardian": [
+    "GalleryPage.tsx:69"
+  ],
+  "Lion’s Gate": [
+    "PlacesToExperience.tsx:23"
+  ],
+  "Lipton's Seat": [
+    "DestinationsPage.tsx:314"
+  ],
+  "Little Adam's Peak": [
+    "DestinationsPage.tsx:296",
+    "DestinationsPage.tsx:778"
+  ],
+  "Little Adam’s Peak": [
+    "PlacesToExperience.tsx:31",
+    "ToursPage.tsx:40"
+  ],
+  "Little England in the hills": [
+    "GalleryPage.tsx:225",
+    "GalleryPage.tsx:322"
+  ],
+  "Live explorer": [
+    "DestinationsPage.tsx:1507"
+  ],
+  "Live location": [
+    "DestinationsPage.tsx:1947"
+  ],
+  "Live route ·": [
+    "DestinationsPage.tsx:1684"
+  ],
+  "Living culture": [
+    "DestinationsPage.tsx:298",
+    "App.tsx:376"
+  ],
+  "Living Hindu heritage": [
+    "GalleryPage.tsx:267"
+  ],
+  "Living history": [
+    "DestinationsPage.tsx:899"
+  ],
+  "Living traditions": [
+    "ExperiencesPage.tsx:34"
+  ],
+  "Living traditions and local stories": [
+    "DestinationsPage.tsx:279"
+  ],
+  "Loading feedback…": [
+    "TravellerFeedback.tsx:164"
+  ],
+  "Local atmosphere": [
+    "DestinationsPage.tsx:290"
+  ],
+  "Local coastal life": [
+    "DestinationsPage.tsx:285"
+  ],
+  "Local discovery": [
+    "DestinationsPage.tsx:290"
+  ],
+  "Local flavours of Anuradhapura": [
+    "DestinationsPage.tsx:687"
+  ],
+  "Local flavours of Bentota": [
+    "DestinationsPage.tsx:351"
+  ],
+  "Local flavours of Ella": [
+    "DestinationsPage.tsx:799"
+  ],
+  "Local flavours of Galle": [
+    "DestinationsPage.tsx:575"
+  ],
+  "Local flavours of Hikkaduwa": [
+    "DestinationsPage.tsx:407"
+  ],
+  "Local flavours of Kandy": [
+    "DestinationsPage.tsx:463"
+  ],
+  "Local flavours of Mirissa": [
+    "DestinationsPage.tsx:743"
+  ],
+  "Local flavours of Nuwara Eliya": [
+    "DestinationsPage.tsx:631"
+  ],
+  "Local flavours of Sigiriya": [
+    "DestinationsPage.tsx:855"
+  ],
+  "Local flavours of Yala": [
+    "DestinationsPage.tsx:519"
+  ],
+  "Local guides": [
+    "ExperiencesPage.tsx:29"
+  ],
+  "Local market discoveries": [
+    "DestinationsPage.tsx:79"
+  ],
+  "Local temple rituals": [
+    "DestinationsPage.tsx:55"
+  ],
+  "Local time": [
+    "ReachUsPage.tsx:24"
+  ],
+  "Location": [
+    "DestinationsPage.tsx:1055",
+    "DestinationsPage.tsx:1925",
+    "ToursPage.tsx:15",
+    "FooterContact.tsx:38"
+  ],
+  "Long palm-lined beaches, turquoise lagoons, fishing traditions and distinctive landmarks along Sri Lanka's east coast.": [
+    "GalleryPage.tsx:266"
+  ],
+  "Look beyond the horizon.": [
+    "ExperiencesPage.tsx:37"
+  ],
+  "Loolwatte": [
+    "DestinationsPage.tsx:237"
+  ],
+  "Lover's Leap": [
+    "GalleryPage.tsx:30"
+  ],
+  "Low cloud drifting through the pines beside one of Sri Lanka's most scenic stations.": [
+    "GalleryPage.tsx:109"
+  ],
+  "Low cloud gathering around the green ridges above Meemure.": [
+    "GalleryPage.tsx:233"
+  ],
+  "Lunch or early dinner": [
+    "DestinationsPage.tsx:978"
+  ],
+  "Lunuganga Estate": [
+    "DestinationsPage.tsx:305",
+    "DestinationsPage.tsx:323"
+  ],
+  "Luxury & Romance": [
+    "ExperiencesPage.tsx:38"
+  ],
+  "Madu River": [
+    "DestinationsPage.tsx:305",
+    "DestinationsPage.tsx:337"
+  ],
+  "Magic of Sri Lanka": [
+    "ExperiencesPage.tsx:122"
+  ],
+  "Mahiyanganaya · Uva Province": [
+    "GalleryPage.tsx:307"
+  ],
+  "Maho": [
+    "DestinationsPage.tsx:153"
+  ],
+  "Main + nearby": [
+    "DestinationsPage.tsx:1707"
+  ],
+  "Main base": [
+    "DestinationsPage.tsx:1925"
+  ],
+  "Main navigation": [
+    "App.tsx:1278"
+  ],
+  "Makandawa Forest": [
+    "DestinationsPage.tsx:315"
+  ],
+  "Make room for the unexpected.": [
+    "ExperiencesPage.tsx:44"
+  ],
+  "Make time for": [
+    "ExperiencesPage.tsx:195"
+  ],
+  "Mandaram Nuwara": [
+    "GalleryPage.tsx:216",
+    "GalleryPage.tsx:313"
+  ],
+  "Mandaram Nuwara, Sri Lanka": [
+    "GalleryPage.tsx:313"
+  ],
+  "Mangrove country": [
+    "GalleryPage.tsx:62"
+  ],
+  "Mangrove waterways": [
+    "GalleryPage.tsx:78"
+  ],
+  "Map": [
+    "SectionNavigator.tsx:16",
+    "SectionNavigator.tsx:25"
+  ],
+  "Map of {0}": [
+    "DestinationsPage.tsx:1055"
+  ],
+  "Map zoom controls": [
+    "DestinationsPage.tsx:1375"
+  ],
+  "Marcus Weber": [
+    "App.tsx:510"
+  ],
+  "Marine Wildlife": [
+    "ExperiencesPage.tsx:37"
+  ],
+  "Market vegetables, fresh hoppers and recipes told by memory.": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "Market walk": [
+    "ExperiencesPage.tsx:33"
+  ],
+  "Markets": [
+    "ExperiencesPage.tsx:43"
+  ],
+  "Maskeliya · Central Province": [
+    "GalleryPage.tsx:293"
+  ],
+  "Matale": [
+    "DestinationsPage.tsx:180",
+    "DestinationsPage.tsx:295",
+    "DestinationsPage.tsx:304"
+  ],
+  "Matale District": [
+    "ToursPage.tsx:19"
+  ],
+  "Matale District · Central Province": [
+    "GalleryPage.tsx:278",
+    "GalleryPage.tsx:299",
+    "GalleryPage.tsx:312",
+    "GalleryPage.tsx:317"
+  ],
+  "Matara": [
+    "DestinationsPage.tsx:194",
+    "DestinationsPage.tsx:297",
+    "DestinationsPage.tsx:316"
+  ],
+  "Matara District": [
+    "ToursPage.tsx:24"
+  ],
+  "Matara District · Southern Province": [
+    "GalleryPage.tsx:262",
+    "GalleryPage.tsx:296"
+  ],
+  "Matara Fort": [
+    "DestinationsPage.tsx:195"
+  ],
+  "MAY — SEP": [
+    "ExperiencesPage.tsx:175"
+  ],
+  "May to September is a common travel window for the east coast.": [
+    "SriLankaTravelGuide.tsx:29"
+  ],
+  "Medieval Capital": [
+    "DestinationsPage.tsx:151"
+  ],
+  "Medirigiriya": [
+    "DestinationsPage.tsx:313"
+  ],
+  "Meditation": [
+    "ExperiencesPage.tsx:35",
+    "ExperiencesPage.tsx:42"
+  ],
+  "Meditation above the hills": [
+    "GalleryPage.tsx:246"
+  ],
+  "Meemure": [
+    "GalleryPage.tsx:259"
+  ],
+  "Meemure Oya stream": [
+    "DestinationsPage.tsx:243"
+  ],
+  "Meemure, Sri Lanka": [
+    "GalleryPage.tsx:259"
+  ],
+  "Meemure's unmistakable mountain landmark above the village landscape.": [
+    "GalleryPage.tsx:231"
+  ],
+  "Meet batik artists, mask carvers, weavers and gem specialists, then browse markets with a better eye for provenance.": [
+    "ExperiencesPage.tsx:43"
+  ],
+  "Meet the fleet for your Sri Lanka journey": [
+    "ToursPage.tsx:282"
+  ],
+  "Meet the island on its own terms.": [
+    "ExperiencesPage.tsx:27"
+  ],
+  "Meet the people behind the landscape.": [
+    "ExperiencesPage.tsx:36"
+  ],
+  "Meet your private Suzuki Every—air-conditioned, locally driven, and ready to turn the road to": [
+    "DestinationsPage.tsx:1648"
+  ],
+  "Meeyan Ella": [
+    "GalleryPage.tsx:187",
+    "GalleryPage.tsx:292"
+  ],
+  "Meeyan Ella Waterfall, Sri Lanka": [
+    "GalleryPage.tsx:292"
+  ],
+  "Midigama": [
+    "DestinationsPage.tsx:316"
+  ],
+  "Mihintale": [
+    "DestinationsPage.tsx:303",
+    "DestinationsPage.tsx:673"
+  ],
+  "Minneriya": [
+    "DestinationsPage.tsx:313",
+    "ExperiencesPage.tsx:27",
+    "App.tsx:155",
+    "App.tsx:339"
+  ],
+  "Minneriya National Park": [
+    "DestinationsPage.tsx:295",
+    "DestinationsPage.tsx:848"
+  ],
+  "Mirissa": [
+    "DestinationsPage.tsx:35",
+    "DestinationsPage.tsx:316",
+    "DestinationsPage.tsx:885",
+    "ExperiencesPage.tsx:28",
+    "ExperiencesPage.tsx:37",
+    "GalleryPage.tsx:191",
+    "GalleryPage.tsx:296",
+    "PlacesToExperience.tsx:66",
+    "ToursPage.tsx:24",
+    "App.tsx:55",
+    "App.tsx:269"
+  ],
+  "Mirissa & Return to Colombo": [
+    "ToursPage.tsx:41"
+  ],
+  "Mirissa Beach": [
+    "ToursPage.tsx:41"
+  ],
+  "Mirissa coastline and Coconut Tree Hill glowing at sunset": [
+    "ExperiencesPage.tsx:186"
+  ],
+  "Mirissa guesthouses & nature lodges": [
+    "DestinationsPage.tsx:764"
+  ],
+  "Mirissa market & café trail": [
+    "DestinationsPage.tsx:750"
+  ],
+  "Mirissa, Sri Lanka": [
+    "GalleryPage.tsx:296"
+  ],
+  "Mist, ridges & quiet roads": [
+    "GalleryPage.tsx:288"
+  ],
+  "Misty highland ridges": [
+    "App.tsx:299"
+  ],
+  "Misty Highlands": [
+    "App.tsx:92"
+  ],
+  "Misty lake & pine forest": [
+    "GalleryPage.tsx:272"
+  ],
+  "Misty lake and forest": [
+    "GalleryPage.tsx:199"
+  ],
+  "Misty railway country": [
+    "GalleryPage.tsx:218"
+  ],
+  "Misty railway plateau": [
+    "GalleryPage.tsx:315"
+  ],
+  "Misty woodland": [
+    "GalleryPage.tsx:180"
+  ],
+  "Misty woodland, grassy escarpments and secluded camps opening onto layered mountain valleys.": [
+    "GalleryPage.tsx:285"
+  ],
+  "Mix celebrated stays with one quieter inland stop for a richer view of the island.": [
+    "ExperiencesPage.tsx:38"
+  ],
+  "Mix river landscapes, design heritage and beach time.": [
+    "DestinationsPage.tsx:305"
+  ],
+  "Mixed-species bird flocks": [
+    "DestinationsPage.tsx:173"
+  ],
+  "Mobile app navigation": [
+    "App.tsx:2435"
+  ],
+  "Monday–Saturday, 9:00–18:00 Sri Lanka time.": [
+    "ReachUsPage.tsx:132"
+  ],
+  "Monks at the cave temple": [
+    "GalleryPage.tsx:173"
+  ],
+  "Montane grassland, cloud forest, wildlife and sheer viewpoints across Sri Lanka's highest protected plateau.": [
+    "GalleryPage.tsx:316"
+  ],
+  "Month or dates": [
+    "ReachUsPage.tsx:105"
+  ],
+  "Monumental Shiva": [
+    "GalleryPage.tsx:174"
+  ],
+  "More around": [
+    "DestinationsPage.tsx:1006"
+  ],
+  "More around places details": [
+    "DestinationsPage.tsx:1858"
+  ],
+  "More original views": [
+    "DestinationsPage.tsx:1036"
+  ],
+  "More than a destination": [
+    "ExperiencesPage.tsx:134"
+  ],
+  "Morning": [
+    "DestinationsPage.tsx:979"
+  ],
+  "Morning camp": [
+    "GalleryPage.tsx:185"
+  ],
+  "Morning light": [
+    "DestinationsPage.tsx:288"
+  ],
+  "Morning or golden hour": [
+    "DestinationsPage.tsx:285"
+  ],
+  "Morning to afternoon": [
+    "DestinationsPage.tsx:290"
+  ],
+  "Mossy boulders and pine trees creating a quiet, otherworldly landscape.": [
+    "GalleryPage.tsx:135"
+  ],
+  "Mossy rock terraces": [
+    "DestinationsPage.tsx:215"
+  ],
+  "Most Loved": [
+    "App.tsx:51"
+  ],
+  "Mother elephant and calf at sunset": [
+    "App.tsx:1884"
+  ],
+  "Mount Lavinia": [
+    "DestinationsPage.tsx:319"
+  ],
+  "Mountain air": [
+    "DestinationsPage.tsx:895"
+  ],
+  "Mountain bend and valley": [
+    "GalleryPage.tsx:213"
+  ],
+  "Mountain calm": [
+    "DestinationsPage.tsx:1316"
+  ],
+  "Mountain camp": [
+    "GalleryPage.tsx:177"
+  ],
+  "Mountain hiking": [
+    "ExperiencesPage.tsx:30"
+  ],
+  "Mountain in the mist": [
+    "GalleryPage.tsx:233"
+  ],
+  "Mountain Pass": [
+    "DestinationsPage.tsx:177"
+  ],
+  "Mountain pool": [
+    "GalleryPage.tsx:176"
+  ],
+  "Mountain portal": [
+    "GalleryPage.tsx:187"
+  ],
+  "Mountain refuge": [
+    "GalleryPage.tsx:125"
+  ],
+  "Mountain ridge": [
+    "GalleryPage.tsx:180"
+  ],
+  "Mountain road and ridge": [
+    "GalleryPage.tsx:202"
+  ],
+  "Mountain stream": [
+    "GalleryPage.tsx:232"
+  ],
+  "Mountain Village": [
+    "DestinationsPage.tsx:233"
+  ],
+  "Mountain waters": [
+    "GalleryPage.tsx:119"
+  ],
+  "Mountain wildflowers": [
+    "GalleryPage.tsx:178"
+  ],
+  "Mountains in the clouds": [
+    "GalleryPage.tsx:188"
+  ],
+  "Move slowly.": [
+    "App.tsx:1899"
+  ],
+  "Move to look · scroll to enter ↓": [
+    "ExperiencesPage.tsx:119"
+  ],
+  "moves you.": [
+    "DestinationsPage.tsx:1694",
+    "ExperiencesPage.tsx:150"
+  ],
+  "Muhudu Maha Viharaya": [
+    "DestinationsPage.tsx:307"
+  ],
+  "Mulkirigala Temple": [
+    "DestinationsPage.tsx:317"
+  ],
+  "Mumbai, India": [
+    "App.tsx:536"
+  ],
+  "Museums": [
+    "ExperiencesPage.tsx:40"
+  ],
+  "Muthurajawela Wetland": [
+    "DestinationsPage.tsx:318"
+  ],
+  "Nagadeepa": [
+    "DestinationsPage.tsx:309"
+  ],
+  "Nallur · Jaffna": [
+    "GalleryPage.tsx:267"
+  ],
+  "Nallur courtyard": [
+    "GalleryPage.tsx:104"
+  ],
+  "Nallur Kandaswamy": [
+    "DestinationsPage.tsx:309"
+  ],
+  "Nallur Kandaswamy Kovil": [
+    "GalleryPage.tsx:267"
+  ],
+  "Nallur Kandaswamy Kovil, Jaffna, Sri Lanka": [
+    "GalleryPage.tsx:267"
+  ],
+  "Namal Uyana": [
+    "DestinationsPage.tsx:304"
+  ],
+  "Nanu Oya": [
+    "GalleryPage.tsx:221",
+    "GalleryPage.tsx:318"
+  ],
+  "Nanu Oya, Sri Lanka": [
+    "GalleryPage.tsx:318"
+  ],
+  "National Museum": [
+    "DestinationsPage.tsx:319"
+  ],
+  "National Park": [
+    "DestinationsPage.tsx:121",
+    "App.tsx:75"
+  ],
+  "Natural pool": [
+    "GalleryPage.tsx:189"
+  ],
+  "Nature": [
+    "DestinationsPage.tsx:973",
+    "DestinationsPage.tsx:1019",
+    "ExperiencesPage.tsx:27",
+    "ExperiencesPage.tsx:30",
+    "ExperiencesPage.tsx:37",
+    "ExperiencesPage.tsx:41",
+    "ExperiencesPage.tsx:44",
+    "ExperiencesPage.tsx:47",
+    "ToursPage.tsx:19",
+    "ToursPage.tsx:25"
+  ],
+  "Nature & wildlife": [
+    "DestinationsPage.tsx:282"
+  ],
+  "Nature & Wildlife": [
+    "ToursPage.tsx:40"
+  ],
+  "Nawalapitiya · Central Province": [
+    "GalleryPage.tsx:275"
+  ],
+  "Near": [
+    "DestinationsPage.tsx:1911"
+  ],
+  "Nearby discovery ·": [
+    "DestinationsPage.tsx:1908"
+  ],
+  "Nearby place": [
+    "DestinationsPage.tsx:1854"
+  ],
+  "Nearby Places": [
+    "DestinationsPage.tsx:1465"
+  ],
+  "Need a human compass?": [
+    "DestinationsPage.tsx:1799"
+  ],
+  "Negombo": [
+    "DestinationsPage.tsx:42",
+    "ExperiencesPage.tsx:39",
+    "GalleryPage.tsx:265",
+    "App.tsx:191"
+  ],
+  "Negombo Lagoon": [
+    "DestinationsPage.tsx:318"
+  ],
+  "Negombo, Sri Lanka": [
+    "GalleryPage.tsx:265"
+  ],
+  "Negombo's church heritage beneath festival flags and a bright blue sky.": [
+    "GalleryPage.tsx:76"
+  ],
+  "Next destination": [
+    "DestinationsPage.tsx:1605"
+  ],
+  "Next experience slide": [
+    "App.tsx:2018"
+  ],
+  "Next image": [
+    "GalleryPage.tsx:466",
+    "GalleryPage.tsx:500"
+  ],
+  "Next journeys": [
+    "App.tsx:2085"
+  ],
+  "Next photo": [
+    "TourPicker.tsx:295"
+  ],
+  "Night sounds, warm spice and nowhere else to be.": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "Nilaveli": [
+    "DestinationsPage.tsx:308"
+  ],
+  "Nilwella · Southern Province": [
+    "GalleryPage.tsx:324"
+  ],
+  "Nine Arch Bridge": [
+    "DestinationsPage.tsx:296",
+    "DestinationsPage.tsx:771",
+    "ToursPage.tsx:40"
+  ],
+  "No collections match that search.": [
+    "GalleryPage.tsx:429"
+  ],
+  "No controls · Seamless playback": [
+    "ToursPage.tsx:296"
+  ],
+  "No places found": [
+    "DestinationsPage.tsx:1787"
+  ],
+  "No reviews yet": [
+    "TravellerFeedback.tsx:168"
+  ],
+  "No tours match these filters": [
+    "TourPicker.tsx:396"
+  ],
+  "North to south": [
+    "DestinationsPage.tsx:1706"
+  ],
+  "Northern culture": [
+    "DestinationsPage.tsx:309"
+  ],
+  "Northern culture & coast": [
+    "GalleryPage.tsx:277"
+  ],
+  "Northern Heritage": [
+    "App.tsx:138"
+  ],
+  "Northern Heritage Passage": [
+    "App.tsx:356"
+  ],
+  "Northern Province": [
+    "GalleryPage.tsx:277"
+  ],
+  "Notice everything.": [
+    "App.tsx:1899"
+  ],
+  "Nov — Apr": [
+    "DestinationsPage.tsx:59"
+  ],
+  "Nuwara Eliya": [
+    "DestinationsPage.tsx:29",
+    "DestinationsPage.tsx:105",
+    "DestinationsPage.tsx:124",
+    "DestinationsPage.tsx:125",
+    "DestinationsPage.tsx:209",
+    "DestinationsPage.tsx:301",
+    "ExperiencesPage.tsx:31",
+    "GalleryPage.tsx:225",
+    "GalleryPage.tsx:322",
+    "PlacesToExperience.tsx:50",
+    "ToursPage.tsx:21",
+    "App.tsx:89",
+    "App.tsx:304"
+  ],
+  "Nuwara Eliya · 4-star hotel": [
+    "ToursPage.tsx:39"
+  ],
+  "Nuwara Eliya District": [
+    "ToursPage.tsx:21"
+  ],
+  "Nuwara Eliya District · Central Province": [
+    "GalleryPage.tsx:282",
+    "GalleryPage.tsx:284",
+    "GalleryPage.tsx:297",
+    "GalleryPage.tsx:305",
+    "GalleryPage.tsx:313",
+    "GalleryPage.tsx:316",
+    "GalleryPage.tsx:318",
+    "GalleryPage.tsx:321"
+  ],
+  "Nuwara Eliya guesthouses & nature lodges": [
+    "DestinationsPage.tsx:652"
+  ],
+  "Nuwara Eliya market & café trail": [
+    "DestinationsPage.tsx:638"
+  ],
+  "Nuwara Eliya Tea Plantations": [
+    "ToursPage.tsx:39"
+  ],
+  "Nuwara Eliya, Sri Lanka": [
+    "GalleryPage.tsx:322"
+  ],
+  "Observe respectfully, ask before photographing people and allow processions plenty of space.": [
+    "ExperiencesPage.tsx:34"
+  ],
+  "Ocean & heritage": [
+    "App.tsx:278"
+  ],
+  "Ocean & whale watching": [
+    "DestinationsPage.tsx:297"
+  ],
+  "Ocean beyond the walls": [
+    "GalleryPage.tsx:161"
+  ],
+  "Ocean calm": [
+    "DestinationsPage.tsx:898"
+  ],
+  "Ocean excursions": [
+    "PlacesToExperience.tsx:71"
+  ],
+  "Ocean freedom": [
+    "DestinationsPage.tsx:1315"
+  ],
+  "Ocean lookout": [
+    "GalleryPage.tsx:191"
+  ],
+  "Ocean Retreat": [
+    "App.tsx:116"
+  ],
+  "Ocean shrine": [
+    "GalleryPage.tsx:34"
+  ],
+  "Oceanfront pause": [
+    "GalleryPage.tsx:48"
+  ],
+  "of": [
+    "SriLankaTravelGuide.tsx:98",
+    "TourPicker.tsx:256"
+  ],
+  "Official visa and ETA information": [
+    "SriLankaTravelGuide.tsx:22"
+  ],
+  "Ohiya": [
+    "DestinationsPage.tsx:125"
+  ],
+  "Okanda Devalaya": [
+    "DestinationsPage.tsx:307"
+  ],
+  "Okay": [
+    "TravellerFeedback.tsx:5"
+  ],
+  "Old lighthouse": [
+    "GalleryPage.tsx:94"
+  ],
+  "On Swami Rock above Trincomalee, this Hindu temple dedicated to Shiva overlooks the harbour and Indian Ocean.": [
+    "DestinationsPage.tsx:227"
+  ],
+  "One frame at a time.": [
+    "GalleryPage.tsx:398"
+  ],
+  "One island · a thousand stories": [
+    "ExperiencesPage.tsx:181"
+  ],
+  "One island, many moods. Select a place and let the landscape take over the story.": [
+    "App.tsx:1934"
+  ],
+  "One message.": [
+    "ReachUsPage.tsx:76"
+  ],
+  "One small island.": [
+    "DestinationsPage.tsx:1349"
+  ],
+  "Open {0} full screen": [
+    "GalleryPage.tsx:454"
+  ],
+  "Open full guide to {0}": [
+    "DestinationsPage.tsx:1748"
+  ],
+  "Open grassland": [
+    "GalleryPage.tsx:185"
+  ],
+  "Open grassland, mountain flowers and far-reaching sunrise views along a rewarding ridge above Belihuloya.": [
+    "GalleryPage.tsx:283"
+  ],
+  "Open hills & camping skies": [
+    "GalleryPage.tsx:276"
+  ],
+  "Open in Gmail": [
+    "TourPicker.tsx:142"
+  ],
+  "Open location ↗": [
+    "GalleryPage.tsx:477"
+  ],
+  "Open ridges & waterfall stops": [
+    "DestinationsPage.tsx:182"
+  ],
+  "Open separate page →": [
+    "DestinationsPage.tsx:1858"
+  ],
+  "Open the destination gallery": [
+    "FooterClock.tsx:32"
+  ],
+  "Open to suggestions": [
+    "TourPicker.tsx:91"
+  ],
+  "Open travel guide": [
+    "DestinationsPage.tsx:1606"
+  ],
+  "opens up.": [
+    "ReachUsPage.tsx:76"
+  ],
+  "Optional Whale Watching": [
+    "ToursPage.tsx:41"
+  ],
+  "Our island desk": [
+    "ReachUsPage.tsx:130"
+  ],
+  "Our story": [
+    "App.tsx:2379"
+  ],
+  "out of 5 stars": [
+    "TravellerFeedback.tsx:183"
+  ],
+  "out of 5,": [
+    "TourPicker.tsx:410"
+  ],
+  "Overall rating": [
+    "TravellerFeedback.tsx:109"
+  ],
+  "Overview": [
+    "SectionNavigator.tsx:15",
+    "SectionNavigator.tsx:23"
+  ],
+  "OWN WAY": [
+    "App.tsx:1920"
+  ],
+  "Packages": [
+    "App.tsx:2048"
+  ],
+  "Packing checklist": [
+    "SriLankaTravelGuide.tsx:84"
+  ],
+  "Paddle into dusk": [
+    "GalleryPage.tsx:59"
+  ],
+  "Pahanthudawa": [
+    "GalleryPage.tsx:189",
+    "GalleryPage.tsx:294"
+  ],
+  "Pahanthudawa Waterfall, Sri Lanka": [
+    "GalleryPage.tsx:294"
+  ],
+  "Painted sanctuary": [
+    "GalleryPage.tsx:25"
+  ],
+  "Pair private villas, wild glamping and small design hotels with beautifully paced days made for two.": [
+    "ExperiencesPage.tsx:38"
+  ],
+  "Pair the pass with Pitawala Pathana and leave enough daylight for the winding return drive.": [
+    "DestinationsPage.tsx:183"
+  ],
+  "Pair the train journey with two slow mountain mornings.": [
+    "DestinationsPage.tsx:296"
+  ],
+  "Palm silhouettes and warm sunset colour reflected along the shore.": [
+    "GalleryPage.tsx:145"
+  ],
+  "Palm-framed ocean views": [
+    "DestinationsPage.tsx:201"
+  ],
+  "Palm-lined coast": [
+    "GalleryPage.tsx:81"
+  ],
+  "Palm-lined southern beach": [
+    "App.tsx:263"
+  ],
+  "Palms at sunset": [
+    "GalleryPage.tsx:191"
+  ],
+  "Palms by the beach": [
+    "GalleryPage.tsx:92"
+  ],
+  "Palms by the shore": [
+    "GalleryPage.tsx:39"
+  ],
+  "Palms, surf & secret coves": [
+    "GalleryPage.tsx:296"
+  ],
+  "Palmyrah sunset": [
+    "GalleryPage.tsx:172"
+  ],
+  "Panoramic viewpoints": [
+    "DestinationsPage.tsx:288"
+  ],
+  "Parakrama Samudra": [
+    "DestinationsPage.tsx:313"
+  ],
+  "Pasikudah": [
+    "ExperiencesPage.tsx:28",
+    "App.tsx:395"
+  ],
+  "Pattipola": [
+    "DestinationsPage.tsx:125",
+    "GalleryPage.tsx:179",
+    "GalleryPage.tsx:284"
+  ],
+  "Pattipola Railway Station, Sri Lanka": [
+    "GalleryPage.tsx:284"
+  ],
+  "Pattipola station": [
+    "GalleryPage.tsx:179"
+  ],
+  "Pause": [
+    "TourPicker.tsx:263"
+  ],
+  "Pause image carousel": [
+    "GalleryPage.tsx:460"
+  ],
+  "Pause slideshow": [
+    "ToursPage.tsx:116"
+  ],
+  "Pause travel video": [
+    "ReachUsPage.tsx:72"
+  ],
+  "per person": [
+    "TourPicker.tsx:71",
+    "TourPicker.tsx:416",
+    "TourPicker.tsx:483"
+  ],
+  "Peradeniya": [
+    "GalleryPage.tsx:201",
+    "GalleryPage.tsx:298"
+  ],
+  "Peradeniya Gardens": [
+    "DestinationsPage.tsx:298",
+    "DestinationsPage.tsx:442"
+  ],
+  "Perawella": [
+    "DestinationsPage.tsx:209"
+  ],
+  "Perawella forest trail": [
+    "DestinationsPage.tsx:215"
+  ],
+  "Pettah Market": [
+    "DestinationsPage.tsx:319",
+    "PlacesToExperience.tsx:39"
+  ],
+  "Phone": [
+    "FooterContact.tsx:34"
+  ],
+  "Photo": [
+    "TourPicker.tsx:256"
+  ],
+  "Photo controls for {0}": [
+    "TourPicker.tsx:271"
+  ],
+  "Photos for {0}": [
+    "TourPicker.tsx:237"
+  ],
+  "Pick a forest entrance before booking your stay. Kudawa and Deniyaya approach the reserve from different sides.": [
+    "DestinationsPage.tsx:169"
+  ],
+  "Pickup": [
+    "App.tsx:955"
+  ],
+  "Pidurangala Rock": [
+    "DestinationsPage.tsx:295",
+    "DestinationsPage.tsx:827"
+  ],
+  "Pigeon Island": [
+    "DestinationsPage.tsx:308"
+  ],
+  "Pilgrimage": [
+    "ExperiencesPage.tsx:42"
+  ],
+  "Pine canopy": [
+    "GalleryPage.tsx:132"
+  ],
+  "Pine forests, old railway architecture and cool mountain air across a quiet Uva plateau.": [
+    "GalleryPage.tsx:315"
+  ],
+  "Pines in the cloud": [
+    "GalleryPage.tsx:118"
+  ],
+  "Pinnawala": [
+    "GalleryPage.tsx:204",
+    "GalleryPage.tsx:301"
+  ],
+  "Pinnawala Elephant Orphanage, Sri Lanka": [
+    "GalleryPage.tsx:301"
+  ],
+  "Pitawala Pathana": [
+    "DestinationsPage.tsx:181"
+  ],
+  "Pitawala Pathana grasslands": [
+    "DestinationsPage.tsx:187"
+  ],
+  "place": [
+    "PlacesToExperience.tsx:114"
+  ],
+  "places": [
+    "PlacesToExperience.tsx:114"
+  ],
+  "Places": [
+    "SectionNavigator.tsx:9",
+    "App.tsx:985"
+  ],
+  "Places connected": [
+    "DestinationsPage.tsx:1707"
+  ],
+  "places currently shown": [
+    "GalleryPage.tsx:483"
+  ],
+  "places in the gallery": [
+    "DestinationsPage.tsx:1737"
+  ],
+  "Places to Experience": [
+    "PlacesToExperience.tsx:92"
+  ],
+  "Places, pace, celebrations, interests—or simply the feeling you want...": [
+    "ReachUsPage.tsx:109"
+  ],
+  "places.": [
+    "DestinationsPage.tsx:1349"
+  ],
+  "Plan": [
+    "SectionNavigator.tsx:36",
+    "SectionNavigator.tsx:42"
+  ],
+  "Plan a responsible safari and visit the transit home.": [
+    "DestinationsPage.tsx:311"
+  ],
+  "Plan an experience": [
+    "App.tsx:1924"
+  ],
+  "Plan less. Feel more.": [
+    "App.tsx:2319"
+  ],
+  "Plan my journey ↗": [
+    "DestinationsPage.tsx:1802",
+    "GalleryPage.tsx:493"
+  ],
+  "Plan your journey": [
+    "App.tsx:1928"
+  ],
+  "Plan your ride": [
+    "App.tsx:934"
+  ],
+  "Plan your Sri Lanka story": [
+    "ReachUsPage.tsx:75"
+  ],
+  "Plan your tour.": [
+    "DestinationsPage.tsx:1646"
+  ],
+  "Planning your budget": [
+    "TourPicker.tsx:497"
+  ],
+  "Plateau hikes & wildlife": [
+    "DestinationsPage.tsx:126"
+  ],
+  "Platform in the mist": [
+    "GalleryPage.tsx:109"
+  ],
+  "Play": [
+    "TourPicker.tsx:263"
+  ],
+  "Play image carousel": [
+    "GalleryPage.tsx:460"
+  ],
+  "Play slideshow": [
+    "ToursPage.tsx:116"
+  ],
+  "Play travel video": [
+    "ReachUsPage.tsx:72"
+  ],
+  "Please confirm the total and what it covers, including transport, stays, meals and entry fees.": [
+    "TourPicker.tsx:93"
+  ],
+  "Polhena Beach": [
+    "DestinationsPage.tsx:195",
+    "DestinationsPage.tsx:297",
+    "DestinationsPage.tsx:736"
+  ],
+  "Polonnaruwa": [
+    "DestinationsPage.tsx:26",
+    "DestinationsPage.tsx:312",
+    "DestinationsPage.tsx:313",
+    "App.tsx:161",
+    "App.tsx:230",
+    "App.tsx:234"
+  ],
+  "Pool beneath the falls": [
+    "GalleryPage.tsx:186"
+  ],
+  "Pool beneath the peaks": [
+    "GalleryPage.tsx:188"
+  ],
+  "Pool overlooking the coast": [
+    "App.tsx:444"
+  ],
+  "Poor": [
+    "TravellerFeedback.tsx:5"
+  ],
+  "Post feedback": [
+    "TravellerFeedback.tsx:140"
+  ],
+  "Powerful forest waterfall": [
+    "GalleryPage.tsx:222"
+  ],
+  "Practical notes for planning your trip, from entry requirements to local customs.": [
+    "SriLankaTravelGuide.tsx:112"
+  ],
+  "Preview {0}": [
+    "ToursPage.tsx:313"
+  ],
+  "Preview each vehicle style and choose the one that feels right for your route.": [
+    "ToursPage.tsx:283"
+  ],
+  "Previous destination": [
+    "DestinationsPage.tsx:1604"
+  ],
+  "Previous experience slide": [
+    "App.tsx:1995"
+  ],
+  "Previous image": [
+    "GalleryPage.tsx:465",
+    "GalleryPage.tsx:498"
+  ],
+  "Previous journeys": [
+    "App.tsx:2071"
+  ],
+  "Previous photo": [
+    "TourPicker.tsx:275"
+  ],
+  "Privacy": [
+    "App.tsx:2413"
+  ],
+  "Private": [
+    "DestinationsPage.tsx:1534"
+  ],
+  "Private dining": [
+    "ExperiencesPage.tsx:38"
+  ],
+  "Private island transfer": [
+    "App.tsx:925"
+  ],
+  "Private Suzuki Every island travel vehicle": [
+    "DestinationsPage.tsx:1299"
+  ],
+  "Private Suzuki Every travel van": [
+    "DestinationsPage.tsx:998"
+  ],
+  "Priya Mehta": [
+    "App.tsx:532"
+  ],
+  "Provinces": [
+    "App.tsx:555"
+  ],
+  "Puttalam": [
+    "DestinationsPage.tsx:310"
+  ],
+  "Puttalam District · North Western Province": [
+    "GalleryPage.tsx:263"
+  ],
+  "Quiet Beaches": [
+    "App.tsx:188"
+  ],
+  "Quiet coast & lagoons": [
+    "DestinationsPage.tsx:317"
+  ],
+  "Quiet photography opportunities": [
+    "DestinationsPage.tsx:279"
+  ],
+  "Quiet roads, pine-framed viewpoints and brilliant tea-covered hills across a lesser-known highland landscape.": [
+    "GalleryPage.tsx:302"
+  ],
+  "Quiet water, sandbars and distant forest glowing in the final light.": [
+    "GalleryPage.tsx:147"
+  ],
+  "Quote request draft": [
+    "TourPicker.tsx:153"
+  ],
+  "Rafting": [
+    "ExperiencesPage.tsx:30"
+  ],
+  "Rafting & rainforest": [
+    "DestinationsPage.tsx:315"
+  ],
+  "Rail": [
+    "ToursPage.tsx:22"
+  ],
+  "Rails through the forest": [
+    "GalleryPage.tsx:177"
+  ],
+  "Rails through the hills": [
+    "GalleryPage.tsx:110"
+  ],
+  "Railway above the clouds": [
+    "GalleryPage.tsx:269"
+  ],
+  "Railway and Uva highlands": [
+    "GalleryPage.tsx:212"
+  ],
+  "Railway beneath the peak": [
+    "GalleryPage.tsx:282"
+  ],
+  "Railway city of the Uva hills": [
+    "GalleryPage.tsx:309"
+  ],
+  "Railway in the mist": [
+    "GalleryPage.tsx:177"
+  ],
+  "Railway journeys, causeways, palmyrah silhouettes, historic forts and colourful Hindu heritage at Sri Lanka's northern tip.": [
+    "GalleryPage.tsx:277"
+  ],
+  "Railway through tea": [
+    "GalleryPage.tsx:182"
+  ],
+  "Railway through tea & waterfalls": [
+    "GalleryPage.tsx:318"
+  ],
+  "Railway through tea country": [
+    "GalleryPage.tsx:208",
+    "GalleryPage.tsx:305"
+  ],
+  "Railway tunnel": [
+    "GalleryPage.tsx:179"
+  ],
+  "Railway, tea and waterfalls": [
+    "GalleryPage.tsx:221"
+  ],
+  "Rainforest": [
+    "ExperiencesPage.tsx:41"
+  ],
+  "Rainforest Adventure": [
+    "App.tsx:174"
+  ],
+  "Rainforest canopy and streams": [
+    "DestinationsPage.tsx:173"
+  ],
+  "Rainforest Reserve": [
+    "DestinationsPage.tsx:163"
+  ],
+  "Rainforest river adventure": [
+    "GalleryPage.tsx:203",
+    "GalleryPage.tsx:300"
+  ],
+  "Rampart landmark": [
+    "GalleryPage.tsx:154"
+  ],
+  "Ramparts, streets & sea": [
+    "GalleryPage.tsx:274"
+  ],
+  "Rangiri Cave Temple": [
+    "DestinationsPage.tsx:304"
+  ],
+  "Rathnapura": [
+    "GalleryPage.tsx:190",
+    "GalleryPage.tsx:295"
+  ],
+  "Ratnapura": [
+    "DestinationsPage.tsx:166",
+    "DestinationsPage.tsx:311"
+  ],
+  "Ratnapura District · Sabaragamuwa Province": [
+    "GalleryPage.tsx:288"
+  ],
+  "Ratnapura, Sri Lanka": [
+    "GalleryPage.tsx:295"
+  ],
+  "Ravana Falls": [
+    "DestinationsPage.tsx:296",
+    "DestinationsPage.tsx:785"
+  ],
+  "Reach us": [
+    "App.tsx:2381"
+  ],
+  "Reach Us": [
+    "App.tsx:22"
+  ],
+  "Read reviews": [
+    "TravellerFeedback.tsx:93"
+  ],
+  "Ready in Colombo": [
+    "DestinationsPage.tsx:1300"
+  ],
+  "Ready now": [
+    "DestinationsPage.tsx:902"
+  ],
+  "ready to explore.": [
+    "GalleryPage.tsx:483"
+  ],
+  "Real journeys, remembered in their own words.": [
+    "App.tsx:593"
+  ],
+  "Recent reviews": [
+    "TravellerFeedback.tsx:156"
+  ],
+  "Recommended places": [
+    "DestinationsPage.tsx:1541"
+  ],
+  "Red trains, flower-lined platforms, winding estate roads and cascades across the cool central hills.": [
+    "GalleryPage.tsx:318"
+  ],
+  "Reef & surf": [
+    "DestinationsPage.tsx:306"
+  ],
+  "Reef dive": [
+    "GalleryPage.tsx:174"
+  ],
+  "Reef-blue water meeting a palm-fringed beach.": [
+    "GalleryPage.tsx:40"
+  ],
+  "Reef, surf & sunsets": [
+    "GalleryPage.tsx:261"
+  ],
+  "Regional food experiences": [
+    "DestinationsPage.tsx:79"
+  ],
+  "Regional gallery": [
+    "DestinationsPage.tsx:1954"
+  ],
+  "Regional inspiration": [
+    "DestinationsPage.tsx:1960"
+  ],
+  "Regional inspiration from {0}": [
+    "DestinationsPage.tsx:1958"
+  ],
+  "Regional stories and culture": [
+    "DestinationsPage.tsx:290"
+  ],
+  "Regional view for {0}": [
+    "DestinationsPage.tsx:1031"
+  ],
+  "Regional view near {0}": [
+    "DestinationsPage.tsx:1900"
+  ],
+  "Rekawa Lagoon": [
+    "DestinationsPage.tsx:317"
+  ],
+  "Relaxed": [
+    "App.tsx:260",
+    "App.tsx:295",
+    "App.tsx:387",
+    "App.tsx:439"
+  ],
+  "remember?": [
+    "ExperiencesPage.tsx:188"
+  ],
+  "Remote island coast": [
+    "GalleryPage.tsx:214"
+  ],
+  "Remote island sandbar": [
+    "GalleryPage.tsx:311"
+  ],
+  "Remote mountain lanes, windswept camps and seas of cloud on the high road toward the southern forests.": [
+    "GalleryPage.tsx:288"
+  ],
+  "Remote mountain village": [
+    "GalleryPage.tsx:259"
+  ],
+  "Remove shoes and hats where required at temples.": [
+    "SriLankaTravelGuide.tsx:66"
+  ],
+  "Request a quote": [
+    "TourPicker.tsx:436",
+    "TourPicker.tsx:466",
+    "TourPicker.tsx:502"
+  ],
+  "Request a quote for {0}": [
+    "TourPicker.tsx:436"
+  ],
+  "Request an itemized quote for your travel dates, group size and hotel choice. Ask which transport, stays, meals, entry fees and activities are included.": [
+    "TourPicker.tsx:500"
+  ],
+  "Request copied. Paste it into an email when you’re ready.": [
+    "TourPicker.tsx:149"
+  ],
+  "Reserve popular train seats early, but leave room for mist, station snacks and unplanned stops.": [
+    "ExperiencesPage.tsx:31"
+  ],
+  "Reservoir and mountain country": [
+    "GalleryPage.tsx:200"
+  ],
+  "Reservoir beneath the mountains": [
+    "GalleryPage.tsx:297"
+  ],
+  "Reservoir evening": [
+    "GalleryPage.tsx:173"
+  ],
+  "Reset": [
+    "TourPicker.tsx:388"
+  ],
+  "Reset filters": [
+    "TourPicker.tsx:387"
+  ],
+  "Rest & renewal": [
+    "App.tsx:454"
+  ],
+  "Rest on the ridge": [
+    "GalleryPage.tsx:177"
+  ],
+  "Restaurants": [
+    "DestinationsPage.tsx:978",
+    "DestinationsPage.tsx:979",
+    "DestinationsPage.tsx:1019"
+  ],
+  "Return to Colombo": [
+    "ToursPage.tsx:41"
+  ],
+  "review": [
+    "TravellerFeedback.tsx:160"
+  ],
+  "reviews": [
+    "TravellerFeedback.tsx:160",
+    "TourPicker.tsx:410",
+    "App.tsx:834"
+  ],
+  "Rice terraces, clear streams and the sharp profile of Lakegala frame this village deep in the Knuckles.": [
+    "DestinationsPage.tsx:241"
+  ],
+  "Ride one of Asia’s most scenic railways, walk emerald estates and taste tea at its source in the cool central highlands.": [
+    "ExperiencesPage.tsx:31"
+  ],
+  "Ride the highland railway, cross Nine Arch Bridge and hike above cloud-filled valleys.": [
+    "ToursPage.tsx:22"
+  ],
+  "Ride the island.": [
+    "App.tsx:926"
+  ],
+  "Ridge at sunrise": [
+    "GalleryPage.tsx:178"
+  ],
+  "Ridge road": [
+    "GalleryPage.tsx:183"
+  ],
+  "Ridge trail above Kandy": [
+    "GalleryPage.tsx:227"
+  ],
+  "Ridges above the city": [
+    "GalleryPage.tsx:323"
+  ],
+  "Ritigala Monastery": [
+    "DestinationsPage.tsx:295",
+    "DestinationsPage.tsx:841"
+  ],
+  "River meets the sea": [
+    "GalleryPage.tsx:174"
+  ],
+  "River Rapids": [
+    "App.tsx:176"
+  ],
+  "River through the hills": [
+    "GalleryPage.tsx:190"
+  ],
+  "Riverside cascade": [
+    "GalleryPage.tsx:190"
+  ],
+  "Riverston": [
+    "GalleryPage.tsx:202",
+    "GalleryPage.tsx:299"
+  ],
+  "Riverston ridge": [
+    "DestinationsPage.tsx:187"
+  ],
+  "Riverston, Sri Lanka": [
+    "GalleryPage.tsx:299"
+  ],
+  "Road into Kalupahana": [
+    "GalleryPage.tsx:117"
+  ],
+  "Road through the highlands": [
+    "GalleryPage.tsx:239"
+  ],
+  "Road through the mist": [
+    "GalleryPage.tsx:182"
+  ],
+  "Roads across the hills": [
+    "GalleryPage.tsx:171"
+  ],
+  "Rock and deep blue": [
+    "GalleryPage.tsx:31"
+  ],
+  "Rock Fortress": [
+    "DestinationsPage.tsx:149"
+  ],
+  "Rock fortress & royal stairway": [
+    "GalleryPage.tsx:264"
+  ],
+  "Rock shelf by the sea": [
+    "GalleryPage.tsx:191"
+  ],
+  "Rock summit and sunrise": [
+    "GalleryPage.tsx:210"
+  ],
+  "Rocky peak": [
+    "GalleryPage.tsx:175"
+  ],
+  "Rolling estates, winding roads and waterways beneath the cloud-filled mountains of the western highlands.": [
+    "GalleryPage.tsx:321"
+  ],
+  "Rolling grassland, distant ridges, cloud forest and wide skies made for quiet mountain camping.": [
+    "GalleryPage.tsx:276"
+  ],
+  "Rounded grass-covered summits, golden valleys and open campsites beneath fast-moving mountain skies.": [
+    "GalleryPage.tsx:290"
+  ],
+  "Route highlights": [
+    "TourPicker.tsx:422"
+  ],
+  "Royal Botanic Gardens Peradeniya, Sri Lanka": [
+    "GalleryPage.tsx:298"
+  ],
+  "Royal botanical garden": [
+    "GalleryPage.tsx:298"
+  ],
+  "Royal Botanical Gardens": [
+    "PlacesToExperience.tsx:47",
+    "ToursPage.tsx:38"
+  ],
+  "Royal frescoes": [
+    "PlacesToExperience.tsx:23"
+  ],
+  "Royal Kingdom": [
+    "App.tsx:162"
+  ],
+  "Rugged peaks, deep valleys, forest trails and secluded waterfalls on the eastern edge of the Knuckles mountain country.": [
+    "GalleryPage.tsx:271"
+  ],
+  "Rumassala": [
+    "DestinationsPage.tsx:19",
+    "DestinationsPage.tsx:300",
+    "GalleryPage.tsx:217",
+    "GalleryPage.tsx:314"
+  ],
+  "Rumassala, Sri Lanka": [
+    "GalleryPage.tsx:314"
+  ],
+  "Ruwanwelisaya": [
+    "DestinationsPage.tsx:303",
+    "DestinationsPage.tsx:666"
+  ],
+  "Ruwanwelisaya, Anuradhapura": [
+    "App.tsx:231"
+  ],
+  "Ruwanwelisaya, Anuradhapura, Sri Lanka, with lotus offerings in front of the stupa": [
+    "DestinationsPage.tsx:96"
+  ],
+  "Sabaragamuwa & Southern Provinces": [
+    "GalleryPage.tsx:303"
+  ],
+  "Sabaragamuwa Province": [
+    "GalleryPage.tsx:295"
+  ],
+  "Sacred city": [
+    "DestinationsPage.tsx:894"
+  ],
+  "Sacred City": [
+    "App.tsx:69"
+  ],
+  "Sacred cliffside": [
+    "GalleryPage.tsx:268"
+  ],
+  "Sacred forms within the temple grounds.": [
+    "GalleryPage.tsx:28"
+  ],
+  "Sacred Headland": [
+    "DestinationsPage.tsx:221"
+  ],
+  "Sacred history": [
+    "DestinationsPage.tsx:303"
+  ],
+  "Sacred Ruins": [
+    "App.tsx:104"
+  ],
+  "Sacred ruins, Jaffna's distinctive Tamil culture, island temples, and the clear-water northeastern coast.": [
+    "App.tsx:370"
+  ],
+  "Sacred sculpture": [
+    "GalleryPage.tsx:26",
+    "GalleryPage.tsx:103"
+  ],
+  "Sacred sites": [
+    "ExperiencesPage.tsx:29"
+  ],
+  "Sacred stonework": [
+    "GalleryPage.tsx:247"
+  ],
+  "Safari": [
+    "ToursPage.tsx:25"
+  ],
+  "Safari & wilderness": [
+    "DestinationsPage.tsx:299"
+  ],
+  "Safari Trails": [
+    "App.tsx:152"
+  ],
+  "Safaris & nature": [
+    "App.tsx:348"
+  ],
+  "Sails on the shore": [
+    "GalleryPage.tsx:79"
+  ],
+  "Sambar deer in the grasslands": [
+    "DestinationsPage.tsx:131"
+  ],
+  "Sample 5-Day Journey": [
+    "ToursPage.tsx:322"
+  ],
+  "Sand, rock and winding water shaping the wild coast around the bay.": [
+    "GalleryPage.tsx:143"
+  ],
+  "Sandagiri Maha Seya": [
+    "GalleryPage.tsx:260"
+  ],
+  "Sandagiri Maha Seya rising above its stone terrace in clear hill-country light.": [
+    "GalleryPage.tsx:245"
+  ],
+  "Sandagiri Maha Seya, Hantana, Sri Lanka": [
+    "GalleryPage.tsx:260"
+  ],
+  "Sandbar and lagoon": [
+    "GalleryPage.tsx:56"
+  ],
+  "Sankhapala Temple": [
+    "DestinationsPage.tsx:311"
+  ],
+  "Satellite intelligence": [
+    "DestinationsPage.tsx:1585"
+  ],
+  "Satellite location map": [
+    "DestinationsPage.tsx:1472"
+  ],
+  "Satellite map of {0}": [
+    "DestinationsPage.tsx:1949"
+  ],
+  "Satellite map of {0}, Sri Lanka": [
+    "DestinationsPage.tsx:1476"
+  ],
+  "Satellite view ·": [
+    "DestinationsPage.tsx:1477"
+  ],
+  "Saving…": [
+    "TravellerFeedback.tsx:140"
+  ],
+  "Scenery": [
+    "ToursPage.tsx:21"
+  ],
+  "Scenery & slow travel": [
+    "App.tsx:313"
+  ],
+  "Scenic flights": [
+    "ExperiencesPage.tsx:44"
+  ],
+  "Scenic highlands": [
+    "DestinationsPage.tsx:288"
+  ],
+  "Scenic journey through Sri Lanka": [
+    "ReachUsPage.tsx:68"
+  ],
+  "Scenic railway": [
+    "PlacesToExperience.tsx:31"
+  ],
+  "Scenic train": [
+    "ExperiencesPage.tsx:31"
+  ],
+  "Scenic train journeys": [
+    "DestinationsPage.tsx:67"
+  ],
+  "Scenic Transfer to Kandy": [
+    "ToursPage.tsx:37"
+  ],
+  "Scroll into the island": [
+    "ExperiencesPage.tsx:129"
+  ],
+  "Sea conditions change by beach and day. Follow local safety advice before swimming.": [
+    "ExperiencesPage.tsx:28"
+  ],
+  "Sea of clouds": [
+    "GalleryPage.tsx:183"
+  ],
+  "Seafood Lunch": [
+    "ToursPage.tsx:41"
+  ],
+  "Search a place, mood or landscape...": [
+    "DestinationsPage.tsx:1723"
+  ],
+  "Search destinations": [
+    "DestinationsPage.tsx:1722"
+  ],
+  "Search destinations, hotels, experiences...": [
+    "App.tsx:605"
+  ],
+  "Search for blue whales and dolphins, visit turtle conservation projects and explore Sri Lanka’s living coastline responsibly.": [
+    "ExperiencesPage.tsx:37"
+  ],
+  "Search for leopards, elephants and brilliant birdlife across wild coastal landscapes.": [
+    "ToursPage.tsx:25"
+  ],
+  "Search places…": [
+    "GalleryPage.tsx:420"
+  ],
+  "Seaside Welcome": [
+    "App.tsx:194"
+  ],
+  "Seasonal elephant gathering": [
+    "DestinationsPage.tsx:312"
+  ],
+  "Seasons": [
+    "SectionNavigator.tsx:34"
+  ],
+  "Secret island from above": [
+    "GalleryPage.tsx:191"
+  ],
+  "See Nine Arch Bridge and choose a short Ella walk or arrange extra time for the Adam’s Peak climb.": [
+    "App.tsx:310"
+  ],
+  "See the atmosphere": [
+    "DestinationsPage.tsx:1954"
+  ],
+  "See the island after dark.": [
+    "ExperiencesPage.tsx:39"
+  ],
+  "See the island.": [
+    "GalleryPage.tsx:398"
+  ],
+  "Seenigama Temple": [
+    "DestinationsPage.tsx:306",
+    "DestinationsPage.tsx:386"
+  ],
+  "Seethawaka Botanical Garden": [
+    "GalleryPage.tsx:181",
+    "GalleryPage.tsx:286"
+  ],
+  "Seethawaka Wet Zone Botanic Gardens, Sri Lanka": [
+    "GalleryPage.tsx:286"
+  ],
+  "Select a photograph to explore ↗": [
+    "DestinationsPage.tsx:1699"
+  ],
+  "Select and copy the draft below.": [
+    "TourPicker.tsx:150"
+  ],
+  "Select Destination": [
+    "DestinationsPage.tsx:1436"
+  ],
+  "Select to open": [
+    "DestinationsPage.tsx:1874"
+  ],
+  "Selected vehicle ·": [
+    "ToursPage.tsx:305"
+  ],
+  "Sembuwatta Lake": [
+    "GalleryPage.tsx:199",
+    "GalleryPage.tsx:272"
+  ],
+  "Sembuwatta Lake, Elkaduwa, Sri Lanka": [
+    "GalleryPage.tsx:272"
+  ],
+  "Send my journey note →": [
+    "ReachUsPage.tsx:113"
+  ],
+  "Sera Ella": [
+    "DestinationsPage.tsx:181"
+  ],
+  "Set aside an early safari in Yala, followed by the return transfer.": [
+    "App.tsx:345"
+  ],
+  "Seven peaks in the clouds": [
+    "GalleryPage.tsx:293"
+  ],
+  "Seven Virgin Hills": [
+    "GalleryPage.tsx:188",
+    "GalleryPage.tsx:293"
+  ],
+  "Seven Virgin Hills, Sri Lanka": [
+    "GalleryPage.tsx:293"
+  ],
+  "Several streams spill over a wide rock face at this forest waterfall on the Badulla–Nuwara Eliya border.": [
+    "DestinationsPage.tsx:213"
+  ],
+  "Shaded garden": [
+    "GalleryPage.tsx:181"
+  ],
+  "Shaded trails & views over Galle Bay": [
+    "DestinationsPage.tsx:252"
+  ],
+  "Shallow lagoons, sculpted sandbars, mangrove wetlands and steady coastal winds made for paddling and kitesurfing.": [
+    "GalleryPage.tsx:263"
+  ],
+  "Share any trip details you know. Your email opens as a draft for you to review and send.": [
+    "TourPicker.tsx:121"
+  ],
+  "Share the shape of your dream trip. Our local team will reply with thoughtful ideas, honest guidance, and a route made around you.": [
+    "ReachUsPage.tsx:77"
+  ],
+  "Shiva above the coast": [
+    "GalleryPage.tsx:27"
+  ],
+  "Shiva in detail": [
+    "GalleryPage.tsx:33"
+  ],
+  "Shiva in morning light": [
+    "GalleryPage.tsx:174"
+  ],
+  "Shop a morning market, cook from a family recipe and discover how coconut, lime and spice change across the island.": [
+    "ExperiencesPage.tsx:33"
+  ],
+  "Shopping": [
+    "ExperiencesPage.tsx:39"
+  ],
+  "Short trails and fresh air": [
+    "DestinationsPage.tsx:288"
+  ],
+  "Show {0}": [
+    "App.tsx:2006"
+  ],
+  "Show {0} details": [
+    "ToursPage.tsx:228"
+  ],
+  "Show all places": [
+    "DestinationsPage.tsx:1789"
+  ],
+  "Show more feedback": [
+    "TravellerFeedback.tsx:192"
+  ],
+  "Show photo of {0}": [
+    "TourPicker.tsx:283"
+  ],
+  "Show slide {0}": [
+    "GalleryPage.tsx:462"
+  ],
+  "Show the full island map": [
+    "ToursPage.tsx:262"
+  ],
+  "Sigiriya": [
+    "DestinationsPage.tsx:25",
+    "DestinationsPage.tsx:304",
+    "DestinationsPage.tsx:879",
+    "ExperiencesPage.tsx:29",
+    "ExperiencesPage.tsx:35",
+    "ExperiencesPage.tsx:36",
+    "GalleryPage.tsx:220",
+    "GalleryPage.tsx:317",
+    "PlacesToExperience.tsx:18",
+    "ToursPage.tsx:19",
+    "App.tsx:37",
+    "App.tsx:234",
+    "App.tsx:473"
+  ],
+  "Sigiriya at dawn is something that should be on every traveler's list. The sunrise over the ancient rock fortress, with the jungle stretching endlessly below — utterly transcendent.": [
+    "App.tsx:516"
+  ],
+  "Sigiriya market & café trail": [
+    "DestinationsPage.tsx:862"
+  ],
+  "Sigiriya Rock": [
+    "App.tsx:228"
+  ],
+  "Sigiriya Rock Fortress": [
+    "GalleryPage.tsx:404"
+  ],
+  "Sigiriya rock fortress rising above Sri Lanka's forest": [
+    "DestinationsPage.tsx:1278"
+  ],
+  "Sigiriya Rock Fortress, Sri Lanka": [
+    "GalleryPage.tsx:317"
+  ],
+  "Signature": [
+    "App.tsx:463"
+  ],
+  "Signature experiences": [
+    "DestinationsPage.tsx:1863"
+  ],
+  "Sinharaja": [
+    "ExperiencesPage.tsx:41"
+  ],
+  "Sinharaja Forest Reserve, Sri Lanka": [
+    "GalleryPage.tsx:303"
+  ],
+  "Sinharaja Rainforest": [
+    "DestinationsPage.tsx:162",
+    "GalleryPage.tsx:206",
+    "GalleryPage.tsx:303"
+  ],
+  "Sithulpawwa": [
+    "DestinationsPage.tsx:299"
+  ],
+  "Slow down among cloud forests, emerald tea gardens and cool mountain air, where every railway bend reveals another view.": [
+    "DestinationsPage.tsx:64"
+  ],
+  "Slow down on a palm-fringed beach and head offshore for responsible whale watching.": [
+    "ToursPage.tsx:24"
+  ],
+  "Slow down on the shore at Pasikudah and leave time for a seaside lunch.": [
+    "App.tsx:399"
+  ],
+  "Slow down with traditional Ayurveda, yoga, meditation and restorative stays surrounded by garden, forest or sea.": [
+    "ExperiencesPage.tsx:35"
+  ],
+  "Slow travel": [
+    "DestinationsPage.tsx:981",
+    "ExperiencesPage.tsx:38",
+    "ReachUsPage.tsx:9"
+  ],
+  "Small cultivated plots woven into the foothills of the range.": [
+    "GalleryPage.tsx:237"
+  ],
+  "Smaller guesthouses and nature lodges offer a more personal stay, often with home-cooked meals, local hosts and easy access to sunrise walks or quieter surrounding places.": [
+    "DestinationsPage.tsx:981"
+  ],
+  "Smart destination ·": [
+    "DestinationsPage.tsx:1595"
+  ],
+  "Smart destination ride": [
+    "DestinationsPage.tsx:1645"
+  ],
+  "Smart pick": [
+    "DestinationsPage.tsx:1524"
+  ],
+  "Smart place cluster": [
+    "DestinationsPage.tsx:1847"
+  ],
+  "Smart route information": [
+    "DestinationsPage.tsx:1679"
+  ],
+  "Smart trip enquiry": [
+    "ReachUsPage.tsx:90"
+  ],
+  "Soft evening colour settling over the Indian Ocean.": [
+    "GalleryPage.tsx:41"
+  ],
+  "Sooriyakanda": [
+    "GalleryPage.tsx:183",
+    "GalleryPage.tsx:288"
+  ],
+  "Sooriyakanda sign": [
+    "GalleryPage.tsx:183"
+  ],
+  "Sooriyakanda, Sri Lanka": [
+    "GalleryPage.tsx:288"
+  ],
+  "South & west": [
+    "ExperiencesPage.tsx:174"
+  ],
+  "South Coast": [
+    "PlacesToExperience.tsx:67",
+    "PlacesToExperience.tsx:75"
+  ],
+  "Southeast Sri Lanka": [
+    "PlacesToExperience.tsx:59"
+  ],
+  "Southern Coast": [
+    "App.tsx:542"
+  ],
+  "Southern Coast Escape": [
+    "App.tsx:251"
+  ],
+  "Southern Headland": [
+    "DestinationsPage.tsx:193"
+  ],
+  "Southern panorama": [
+    "GalleryPage.tsx:175"
+  ],
+  "Southern shoreline": [
+    "App.tsx:266"
+  ],
+  "Spend a day among markets, city temples, and the seafront.": [
+    "PlacesToExperience.tsx:38"
+  ],
+  "Spend a morning in Mirissa, with an optional whale-watching trip if conditions allow. Walk the ramparts and lanes of Galle Fort.": [
+    "App.tsx:274"
+  ],
+  "Spend time around Trincomalee’s harbour and coast before returning.": [
+    "App.tsx:374"
+  ],
+  "Spiral tower above the clouds": [
+    "GalleryPage.tsx:306"
+  ],
+  "Spiritual Journeys": [
+    "ExperiencesPage.tsx:42"
+  ],
+  "Split time between harbour history and the Nilaveli coast.": [
+    "DestinationsPage.tsx:308"
+  ],
+  "Sport sedan": [
+    "ToursPage.tsx:30"
+  ],
+  "Sri Lanka": [
+    "DestinationsPage.tsx:1080",
+    "DestinationsPage.tsx:1157",
+    "DestinationsPage.tsx:1400",
+    "DestinationsPage.tsx:1588",
+    "DestinationsPage.tsx:1757",
+    "DestinationsPage.tsx:1818",
+    "SriLankaTravelGuide.tsx:109"
+  ],
+  "Sri Lanka — an island where ancient kingdoms rise from jungle mist, cerulean waves meet golden sands, and every sunrise carries a thousand years of story.": [
+    "App.tsx:575"
+  ],
+  "Sri Lanka boasts over 2,500 years of history, with Buddhist cultural heritage and ancient kingdom ruins across the island. Sigiriya Fortress, Dambulla Cave Temple and Kandy’s Temple of the Tooth are essential landmarks.": [
+    "ToursPage.tsx:12"
+  ],
+  "Sri Lanka clock": [
+    "FooterClock.tsx:13"
+  ],
+  "Sri Lanka exceeded every expectation. The train ride from Kandy to Ella was the most beautiful journey of my life — misty mountains, tea terraces, and waterfalls cascading from every cliff.": [
+    "App.tsx:494"
+  ],
+  "Sri Lanka fits astonishing variety into one small island: cloud forests and coral bays, ancient capitals and living kitchens, quiet rituals and wild encounters.": [
+    "ExperiencesPage.tsx:135"
+  ],
+  "Sri Lanka has a warm tropical climate throughout the year. Coastal areas stay warm, while the central highlands offer cooler air. Two monsoons make route planning important.": [
+    "ToursPage.tsx:13"
+  ],
+  "Sri Lanka is an island nation in the Indian Ocean, south of India. Its area is approximately 65,610 km², making culture, wildlife, mountains and coast easy to combine.": [
+    "ToursPage.tsx:15"
+  ],
+  "Sri Lanka landscape with Sigiriya, a hill-country train, tea fields, an elephant and tropical coast": [
+    "ExperiencesPage.tsx:115"
+  ],
+  "Sri Lanka team online": [
+    "ReachUsPage.tsx:60"
+  ],
+  "Sri Lanka time": [
+    "FooterClock.tsx:18"
+  ],
+  "Sri Lanka Tour Packages": [
+    "ToursPage.tsx:207"
+  ],
+  "Sri Lanka weather forecasts": [
+    "SriLankaTravelGuide.tsx:32"
+  ],
+  "Sri Lanka, known as the Pearl of the Indian Ocean, is a beautiful island where rich history, diverse culture and stunning natural landscapes come together.": [
+    "ToursPage.tsx:208"
+  ],
+  "Sri Lanka's highest railway stop": [
+    "GalleryPage.tsx:284"
+  ],
+  "Sri Lanka’s two monsoon patterns mean the best beach, surf and wildlife conditions move around the island through the year.": [
+    "ExperiencesPage.tsx:172"
+  ],
+  "Sri Lanka's widest cascade": [
+    "GalleryPage.tsx:281"
+  ],
+  "Sri Lankan cuisine is famous for richly spiced curries. Coconut, rice and fresh seafood are key ingredients, while Ceylon tea is considered among the world’s finest.": [
+    "ToursPage.tsx:14"
+  ],
+  "Sri Lankan leopard": [
+    "App.tsx:468"
+  ],
+  "Sri Lankan rice and curry served at sunset overlooking the tea country": [
+    "ExperiencesPage.tsx:181"
+  ],
+  "Sri Maha Bodhi": [
+    "DestinationsPage.tsx:303",
+    "DestinationsPage.tsx:659"
+  ],
+  "Sri Maha Bodhi, Anuradhapura, with pilgrims approaching the sacred Bodhi tree": [
+    "DestinationsPage.tsx:95"
+  ],
+  "St Clair's Falls, Sri Lanka": [
+    "GalleryPage.tsx:289"
+  ],
+  "St. Clair's Falls": [
+    "DestinationsPage.tsx:301",
+    "DestinationsPage.tsx:624",
+    "GalleryPage.tsx:184",
+    "GalleryPage.tsx:289"
+  ],
+  "Stand-up paddling across still water as the sun drops toward the horizon.": [
+    "GalleryPage.tsx:59"
+  ],
+  "Stargazing": [
+    "ExperiencesPage.tsx:44"
+  ],
+  "Start at the Dutch Fort, then cross the lagoon to Kallady Beach.": [
+    "DestinationsPage.tsx:141"
+  ],
+  "Start early for the best chance of seeing the escarpment before the mist rolls in.": [
+    "DestinationsPage.tsx:127"
+  ],
+  "Start early, carry water and bring a light rain layer in the highlands.": [
+    "DestinationsPage.tsx:288"
+  ],
+  "Start in Colombo, then travel inland to explore Sigiriya and the Cultural Triangle.": [
+    "App.tsx:476"
+  ],
+  "Start in Kitulgala and arrange guided rafting when river conditions are suitable.": [
+    "App.tsx:424"
+  ],
+  "Start near Minneriya and plan a guided drive where wildlife is currently active.": [
+    "App.tsx:343"
+  ],
+  "Start with the feeling you want": [
+    "DestinationsPage.tsx:1311"
+  ],
+  "Starting price": [
+    "TourPicker.tsx:483"
+  ],
+  "Stay ·": [
+    "DestinationsPage.tsx:1776"
+  ],
+  "Stay by the sea": [
+    "GalleryPage.tsx:42"
+  ],
+  "Stay somewhere worth remembering.": [
+    "ExperiencesPage.tsx:38"
+  ],
+  "Steam, mountain trains and vivid tea estates woven through one of Sri Lanka's wettest highland landscapes.": [
+    "GalleryPage.tsx:305"
+  ],
+  "Step into a lowland rainforest where dense canopy shelters birds, amphibians and plants found only in Sri Lanka.": [
+    "DestinationsPage.tsx:171"
+  ],
+  "Step lightly into the green.": [
+    "ExperiencesPage.tsx:41"
+  ],
+  "Steps at dusk": [
+    "GalleryPage.tsx:244"
+  ],
+  "Still reservoir waters, wildlife-rich forest and distant views of Sri Lanka's Cultural Triangle.": [
+    "GalleryPage.tsx:312"
+  ],
+  "Still water and forested hills disappearing into cool Matale mist.": [
+    "GalleryPage.tsx:131"
+  ],
+  "Stone carvings & rock views": [
+    "DestinationsPage.tsx:154"
+  ],
+  "Stone escarpment": [
+    "GalleryPage.tsx:175"
+  ],
+  "Stone gateway": [
+    "GalleryPage.tsx:68"
+  ],
+  "Stone Kingdom": [
+    "App.tsx:164"
+  ],
+  "Stories, guides, and hidden places — straight to you.": [
+    "App.tsx:599"
+  ],
+  "Story": [
+    "SectionNavigator.tsx:32"
+  ],
+  "Street food": [
+    "ExperiencesPage.tsx:33"
+  ],
+  "Stupa and shrine": [
+    "GalleryPage.tsx:250"
+  ],
+  "Subscribe": [
+    "App.tsx:603"
+  ],
+  "Suggested itinerary": [
+    "TourPicker.tsx:488"
+  ],
+  "Summit in the mist": [
+    "GalleryPage.tsx:175"
+  ],
+  "Sunlit forest paths, giant roots, clear streams and rich plant life in a vital southern rainforest reserve.": [
+    "GalleryPage.tsx:304"
+  ],
+  "Sunlit woodland": [
+    "GalleryPage.tsx:180"
+  ],
+  "Sunrise & sea": [
+    "App.tsx:402"
+  ],
+  "Sunrise along the coast": [
+    "App.tsx:392"
+  ],
+  "Sunrise from camp": [
+    "GalleryPage.tsx:171"
+  ],
+  "Sunrise heritage walk": [
+    "DestinationsPage.tsx:55"
+  ],
+  "Sunrise on the shore": [
+    "DestinationsPage.tsx:61"
+  ],
+  "Sunset": [
+    "ToursPage.tsx:24"
+  ],
+  "Sunset camp": [
+    "GalleryPage.tsx:171"
+  ],
+  "Sunset devotion": [
+    "GalleryPage.tsx:251"
+  ],
+  "Sunset dining": [
+    "ExperiencesPage.tsx:28"
+  ],
+  "Sunset on the lagoon": [
+    "DestinationsPage.tsx:145"
+  ],
+  "Sunset on the southern shore": [
+    "App.tsx:445"
+  ],
+  "Sunset session": [
+    "GalleryPage.tsx:52"
+  ],
+  "Sunset through the cave": [
+    "GalleryPage.tsx:187"
+  ],
+  "Surf": [
+    "ToursPage.tsx:24"
+  ],
+  "Surf & east-coast nature": [
+    "DestinationsPage.tsx:307"
+  ],
+  "Surf & River Adventure": [
+    "App.tsx:408"
+  ],
+  "Surf & Sea": [
+    "App.tsx:122"
+  ],
+  "Surf & Water Sports": [
+    "ExperiencesPage.tsx:32"
+  ],
+  "Surf & white water": [
+    "App.tsx:428"
+  ],
+  "Surf bay & fishing coast": [
+    "GalleryPage.tsx:262"
+  ],
+  "Surf beneath the palms": [
+    "GalleryPage.tsx:191"
+  ],
+  "Surf breaks, rainforest rapids, and laid-back beach towns shaped for travellers who prefer to keep moving.": [
+    "App.tsx:422"
+  ],
+  "Surf in motion": [
+    "GalleryPage.tsx:50"
+  ],
+  "Surf lessons": [
+    "ExperiencesPage.tsx:32"
+  ],
+  "Surf Paradise": [
+    "App.tsx:128"
+  ],
+  "Surf sunrise": [
+    "DestinationsPage.tsx:901"
+  ],
+  "Surf Town": [
+    "App.tsx:180"
+  ],
+  "Surf-day ritual": [
+    "GalleryPage.tsx:148"
+  ],
+  "Surf, lagoons & open coast": [
+    "GalleryPage.tsx:273"
+  ],
+  "Surfer on a breaking wave": [
+    "App.tsx:417"
+  ],
+  "Surfing lesson": [
+    "App.tsx:416"
+  ],
+  "Suzuki Every": [
+    "ToursPage.tsx:33"
+  ],
+  "Suzuki Every · Ready now": [
+    "App.tsx:957"
+  ],
+  "Suzuki Every travel van": [
+    "DestinationsPage.tsx:1304"
+  ],
+  "Swami Rock · Trincomalee": [
+    "GalleryPage.tsx:268"
+  ],
+  "Swami Rock views": [
+    "DestinationsPage.tsx:229"
+  ],
+  "Swim, surf, linger over sunset dinners and find a coast for every mood—from lively southern bays to the calm east.": [
+    "ExperiencesPage.tsx:28"
+  ],
+  "Swimming and ocean adventures": [
+    "DestinationsPage.tsx:61"
+  ],
+  "Swimming, boating or relaxed walks": [
+    "DestinationsPage.tsx:285"
+  ],
+  "Swipe to explore the full map": [
+    "DestinationsPage.tsx:1371",
+    "ToursPage.tsx:231"
+  ],
+  "Take a jeep safari and look for leopards, elephants, and birds.": [
+    "PlacesToExperience.tsx:62"
+  ],
+  "Take home a piece of the making.": [
+    "ExperiencesPage.tsx:43"
+  ],
+  "Take in every view.": [
+    "GalleryPage.tsx:410"
+  ],
+  "Take the path to the Peace Pagoda for views across the bay before continuing to Jungle Beach.": [
+    "DestinationsPage.tsx:253"
+  ],
+  "Take the slow train into the clouds.": [
+    "ExperiencesPage.tsx:31"
+  ],
+  "Talawakele · Central Province": [
+    "GalleryPage.tsx:289"
+  ],
+  "Tall forest": [
+    "GalleryPage.tsx:180"
+  ],
+  "Tall trunks reaching into the cloud above the green lakeside forest.": [
+    "GalleryPage.tsx:132"
+  ],
+  "Tangalle": [
+    "DestinationsPage.tsx:37",
+    "ExperiencesPage.tsx:38",
+    "App.tsx:185"
+  ],
+  "Tap to explore": [
+    "DestinationsPage.tsx:1542"
+  ],
+  "Taprobane Island": [
+    "DestinationsPage.tsx:316"
+  ],
+  "Taste the story behind the spice.": [
+    "ExperiencesPage.tsx:33"
+  ],
+  "Tea": [
+    "ToursPage.tsx:21"
+  ],
+  "Tea & cool climate": [
+    "DestinationsPage.tsx:301"
+  ],
+  "Tea & Hill Country": [
+    "ExperiencesPage.tsx:31"
+  ],
+  "Tea Country": [
+    "ExperiencesPage.tsx:38",
+    "PlacesToExperience.tsx:51",
+    "App.tsx:90"
+  ],
+  "Tea country above the clouds": [
+    "GalleryPage.tsx:287"
+  ],
+  "Tea estate walks": [
+    "DestinationsPage.tsx:67"
+  ],
+  "Tea estates & mountain roads": [
+    "GalleryPage.tsx:302"
+  ],
+  "Tea estates and mountain water": [
+    "GalleryPage.tsx:224"
+  ],
+  "Tea estates, waterfalls, cool mountain towns, and the celebrated rail journey through the central highlands.": [
+    "App.tsx:306"
+  ],
+  "Tea factory": [
+    "PlacesToExperience.tsx:55"
+  ],
+  "Tea hills and falls": [
+    "GalleryPage.tsx:190"
+  ],
+  "Tea hills and mountain roads": [
+    "GalleryPage.tsx:205"
+  ],
+  "Tea pickers moving between the bright, carefully shaped rows of the highlands.": [
+    "GalleryPage.tsx:111"
+  ],
+  "Tea Plantation Tour": [
+    "ToursPage.tsx:39"
+  ],
+  "Tea tasting": [
+    "ExperiencesPage.tsx:31"
+  ],
+  "Tea views & quiet trails": [
+    "DestinationsPage.tsx:314"
+  ],
+  "Tea-country patterns": [
+    "GalleryPage.tsx:111"
+  ],
+  "Tea-country twin falls": [
+    "GalleryPage.tsx:289"
+  ],
+  "Tea-country view": [
+    "GalleryPage.tsx:182"
+  ],
+  "Tea-country walking trail": [
+    "GalleryPage.tsx:223"
+  ],
+  "Tea-covered hills around Ella": [
+    "App.tsx:2149"
+  ],
+  "Tea-covered hills, rainforest waterways and powerful cascades surrounding Sri Lanka's famous gem city.": [
+    "GalleryPage.tsx:295"
+  ],
+  "Tea, reservoirs & mountain mist": [
+    "GalleryPage.tsx:321"
+  ],
+  "Tell us about your journey or read what other travellers shared.": [
+    "TravellerFeedback.tsx:90"
+  ],
+  "Tell us what draws you in. We’ll connect the right places, pace and experiences into one effortless island journey.": [
+    "ExperiencesPage.tsx:188"
+  ],
+  "Tell us what would make it unforgettable": [
+    "ReachUsPage.tsx:109"
+  ],
+  "Temple": [
+    "ToursPage.tsx:20",
+    "ToursPage.tsx:26"
+  ],
+  "Temple artistry & harbour views": [
+    "DestinationsPage.tsx:224"
+  ],
+  "Temple artistry shaped by Hindu stories and devotion.": [
+    "GalleryPage.tsx:26"
+  ],
+  "Temple detail": [
+    "GalleryPage.tsx:96"
+  ],
+  "Temple lights": [
+    "GalleryPage.tsx:100",
+    "GalleryPage.tsx:172"
+  ],
+  "Temple of the Tooth": [
+    "DestinationsPage.tsx:298",
+    "DestinationsPage.tsx:435",
+    "ToursPage.tsx:38"
+  ],
+  "Temple of the Tooth, Kandy": [
+    "App.tsx:471"
+  ],
+  "Temple pond": [
+    "GalleryPage.tsx:173"
+  ],
+  "Temples": [
+    "ExperiencesPage.tsx:42"
+  ],
+  "Temples & clear water": [
+    "DestinationsPage.tsx:308"
+  ],
+  "Temples, markets, craft, cuisine and city discoveries remain rewarding in every season.": [
+    "ExperiencesPage.tsx:176"
+  ],
+  "Tent on the mountain": [
+    "GalleryPage.tsx:185"
+  ],
+  "Terms": [
+    "App.tsx:2414"
+  ],
+  "Terraced cascade": [
+    "GalleryPage.tsx:170"
+  ],
+  "Terraced paddy": [
+    "GalleryPage.tsx:238"
+  ],
+  "Terraced paddy fields": [
+    "DestinationsPage.tsx:243"
+  ],
+  "Thank you—your journey note is ready for our local team.": [
+    "ReachUsPage.tsx:115"
+  ],
+  "Thank you!": [
+    "TourPicker.tsx:94"
+  ],
+  "Thank you! Your travel updates are ready to go.": [
+    "App.tsx:2293"
+  ],
+  "Thanks for your feedback. It’s now in the list.": [
+    "TravellerFeedback.tsx:145"
+  ],
+  "The ceremonial stairway": [
+    "GalleryPage.tsx:67"
+  ],
+  "The colourful temple entrance framed by trees and open northern light.": [
+    "GalleryPage.tsx:104"
+  ],
+  "The dramatic cleft in Swami Rock opening to the Indian Ocean.": [
+    "GalleryPage.tsx:30"
+  ],
+  "The Galle Road tracing a bright, wave-washed shoreline.": [
+    "GalleryPage.tsx:43"
+  ],
+  "The green valley": [
+    "GalleryPage.tsx:236"
+  ],
+  "The hill-country station sign framed by roses, mist and railway greenery.": [
+    "GalleryPage.tsx:108"
+  ],
+  "The historic lighthouse and bastions seen from directly above the coast.": [
+    "GalleryPage.tsx:154"
+  ],
+  "The island alive": [
+    "App.tsx:2000"
+  ],
+  "The island, experienced": [
+    "ExperiencesPage.tsx:121"
+  ],
+  "The island, fully alive": [
+    "App.tsx:1860"
+  ],
+  "The monumental temple gateway shining above the streets of Jaffna.": [
+    "GalleryPage.tsx:102"
+  ],
+  "The morning catch": [
+    "GalleryPage.tsx:84"
+  ],
+  "The Nallur entrance glowing beneath its intricately carved tower.": [
+    "GalleryPage.tsx:100"
+  ],
+  "The northern causeway": [
+    "GalleryPage.tsx:172"
+  ],
+  "The ornate staircase framed by forest and Yapahuwa's towering rock face.": [
+    "GalleryPage.tsx:70"
+  ],
+  "The Pearl of the Indian Ocean": [
+    "App.tsx:1592"
+  ],
+  "The Pekoe Trail": [
+    "GalleryPage.tsx:223",
+    "GalleryPage.tsx:320"
+  ],
+  "The Pekoe Trail, Sri Lanka": [
+    "GalleryPage.tsx:320"
+  ],
+  "The railway line curving through emerald slopes and tall mountain forest.": [
+    "GalleryPage.tsx:110"
+  ],
+  "The seven ridges": [
+    "GalleryPage.tsx:188"
+  ],
+  "The surf bay": [
+    "GalleryPage.tsx:141"
+  ],
+  "The sweeping white dome and a small Buddha shrine in a peaceful courtyard.": [
+    "GalleryPage.tsx:250"
+  ],
+  "The temple bell opens toward layered mountains and distant valleys.": [
+    "GalleryPage.tsx:252"
+  ],
+  "The turquoise coast": [
+    "GalleryPage.tsx:40"
+  ],
+  "The warmth of Sri Lankan people is unmatched. Every village we stopped in, someone offered tea and a smile. The food, the culture, the wildlife — a lifetime of memories in one small island.": [
+    "App.tsx:538"
+  ],
+  "The white stupa": [
+    "GalleryPage.tsx:245"
+  ],
+  "THE WILD": [
+    "App.tsx:1862"
+  ],
+  "The wild is not watched, it is felt": [
+    "App.tsx:1861"
+  ],
+  "Thelgamu Oya valley views": [
+    "DestinationsPage.tsx:187"
+  ],
+  "There is always": [
+    "ExperiencesPage.tsx:172"
+  ],
+  "This guide turns that variety into an easy starting point. Choose a feeling, see where it leads, then shape the pace around you.": [
+    "ExperiencesPage.tsx:135"
+  ],
+  "Thoughtful journeys through an island of ancient stories, wild landscapes, and generous welcomes.": [
+    "App.tsx:2350"
+  ],
+  "To": [
+    "TourPicker.tsx:147"
+  ],
+  "To be confirmed": [
+    "TourPicker.tsx:90"
+  ],
+  "to firelight.": [
+    "ExperiencesPage.tsx:182"
+  ],
+  "Toggle menu": [
+    "App.tsx:1459"
+  ],
+  "Tokyo, Japan": [
+    "App.tsx:492"
+  ],
+  "tour": [
+    "TourPicker.tsx:385"
+  ],
+  "Tour details": [
+    "TourPicker.tsx:475"
+  ],
+  "Tour filters": [
+    "TourPicker.tsx:365"
+  ],
+  "Tour van": [
+    "ToursPage.tsx:32"
+  ],
+  "Tourist Map": [
+    "DestinationsPage.tsx:1383",
+    "ToursPage.tsx:237"
+  ],
+  "tours": [
+    "TourPicker.tsx:385"
+  ],
+  "Tours": [
+    "SectionNavigator.tsx:11",
+    "SectionNavigator.tsx:24",
+    "App.tsx:19",
+    "App.tsx:986",
+    "App.tsx:2347"
+  ],
+  "Tower above the clouds": [
+    "GalleryPage.tsx:209"
+  ],
+  "Town at evening": [
+    "GalleryPage.tsx:174"
+  ],
+  "Town clock tower": [
+    "GalleryPage.tsx:95"
+  ],
+  "Toyota Corolla": [
+    "ToursPage.tsx:31"
+  ],
+  "Toyota Hiace": [
+    "ToursPage.tsx:32"
+  ],
+  "Toyota Prius": [
+    "ToursPage.tsx:29"
+  ],
+  "Traditional Ayurveda treatment": [
+    "App.tsx:441"
+  ],
+  "Traditional outrigger fishing craft meeting the surf on Negombo Beach.": [
+    "GalleryPage.tsx:79"
+  ],
+  "Traditional sails": [
+    "GalleryPage.tsx:83"
+  ],
+  "Traditional Sri Lankan Lunch": [
+    "ToursPage.tsx:37"
+  ],
+  "Trail to the summit": [
+    "GalleryPage.tsx:185"
+  ],
+  "Train above the valley": [
+    "GalleryPage.tsx:112"
+  ],
+  "Train at Nine Arch Bridge": [
+    "App.tsx:297",
+    "App.tsx:467"
+  ],
+  "Train through tea country": [
+    "GalleryPage.tsx:177"
+  ],
+  "Train through the highlands": [
+    "App.tsx:301"
+  ],
+  "Transfer to the south coast and settle in near Mirissa.": [
+    "App.tsx:273"
+  ],
+  "Transfer to Yala": [
+    "ToursPage.tsx:40"
+  ],
+  "Transport": [
+    "SectionNavigator.tsx:18"
+  ],
+  "Travel dates": [
+    "TourPicker.tsx:127"
+  ],
+  "Travel Destinations": [
+    "DestinationsPage.tsx:1425"
+  ],
+  "Travel dispatches from paradise": [
+    "App.tsx:597"
+  ],
+  "Travel Guide": [
+    "SriLankaTravelGuide.tsx:109"
+  ],
+  "Travel into the hills and settle in around Nuwara Eliya.": [
+    "App.tsx:308"
+  ],
+  "Travel journal": [
+    "App.tsx:2380"
+  ],
+  "Travel moods": [
+    "DestinationsPage.tsx:1708"
+  ],
+  "Travel note": [
+    "DestinationsPage.tsx:1053"
+  ],
+  "Travel safety": [
+    "SriLankaTravelGuide.tsx:54"
+  ],
+  "Travel style": [
+    "DestinationsPage.tsx:1534"
+  ],
+  "Travel thoughtfully": [
+    "DestinationsPage.tsx:1940"
+  ],
+  "Travel Tip": [
+    "DestinationsPage.tsx:1468"
+  ],
+  "Travel well": [
+    "ExperiencesPage.tsx:195",
+    "App.tsx:2369"
+  ],
+  "Travel window": [
+    "ReachUsPage.tsx:105"
+  ],
+  "Travel with intention.": [
+    "ExperiencesPage.tsx:42"
+  ],
+  "Traveller": [
+    "TravellerFeedback.tsx:89"
+  ],
+  "traveller rating": [
+    "DestinationsPage.tsx:1401",
+    "ToursPage.tsx:252"
+  ],
+  "Traveller stories": [
+    "App.tsx:591"
+  ],
+  "Travellers": [
+    "ReachUsPage.tsx:106",
+    "TourPicker.tsx:131",
+    "App.tsx:953"
+  ],
+  "Tree in the mist": [
+    "GalleryPage.tsx:179"
+  ],
+  "Trek tea-country ridges, raft rainforest rivers and climb into cloud forest on routes for every confidence level.": [
+    "ExperiencesPage.tsx:30"
+  ],
+  "Trincomalee": [
+    "DestinationsPage.tsx:23",
+    "DestinationsPage.tsx:222",
+    "DestinationsPage.tsx:223",
+    "DestinationsPage.tsx:308",
+    "DestinationsPage.tsx:887",
+    "ExperiencesPage.tsx:37",
+    "GalleryPage.tsx:174",
+    "GalleryPage.tsx:279",
+    "ToursPage.tsx:26",
+    "App.tsx:131",
+    "App.tsx:369",
+    "App.tsx:395"
+  ],
+  "Trincomalee District": [
+    "ToursPage.tsx:26"
+  ],
+  "Trincomalee, Sri Lanka": [
+    "GalleryPage.tsx:279"
+  ],
+  "Trip details": [
+    "TourPicker.tsx:124"
+  ],
+  "Trip style": [
+    "TourPicker.tsx:380"
+  ],
+  "Tropical Beach": [
+    "App.tsx:96"
+  ],
+  "Tropical headland": [
+    "GalleryPage.tsx:191"
+  ],
+  "Try a different search or explore all destinations.": [
+    "DestinationsPage.tsx:1788"
+  ],
+  "Tsunami Museum": [
+    "DestinationsPage.tsx:306",
+    "DestinationsPage.tsx:393"
+  ],
+  "Tunnel mouth": [
+    "GalleryPage.tsx:187"
+  ],
+  "Turn the view into a journey.": [
+    "GalleryPage.tsx:493"
+  ],
+  "Turquoise basin": [
+    "GalleryPage.tsx:189"
+  ],
+  "Turquoise bays, coral reefs, cliffside Hindu landmarks and sheltered beaches along a remarkable natural harbour.": [
+    "GalleryPage.tsx:279"
+  ],
+  "Turquoise cove": [
+    "GalleryPage.tsx:174"
+  ],
+  "Turquoise double-sided beach": [
+    "GalleryPage.tsx:324"
+  ],
+  "Turquoise island shore": [
+    "GalleryPage.tsx:228"
+  ],
+  "Turquoise pool": [
+    "GalleryPage.tsx:170"
+  ],
+  "Turtle care": [
+    "ExperiencesPage.tsx:37"
+  ],
+  "Turtle country": [
+    "GalleryPage.tsx:38"
+  ],
+  "Turtle encounters, coral shallows, palm-lined beaches and vivid west-coast evenings.": [
+    "GalleryPage.tsx:261"
+  ],
+  "Twin falls": [
+    "GalleryPage.tsx:170"
+  ],
+  "Twin waterfalls": [
+    "GalleryPage.tsx:184"
+  ],
+  "Two to three nights": [
+    "DestinationsPage.tsx:981"
+  ],
+  "Two-night base": [
+    "DestinationsPage.tsx:980"
+  ],
+  "Udawalawe": [
+    "DestinationsPage.tsx:33",
+    "ExperiencesPage.tsx:27",
+    "ExperiencesPage.tsx:40",
+    "App.tsx:149",
+    "App.tsx:339"
+  ],
+  "Udawalawe National Park": [
+    "DestinationsPage.tsx:33"
+  ],
+  "Udawalawe Reservoir": [
+    "DestinationsPage.tsx:311"
+  ],
+  "Udawattakele": [
+    "DestinationsPage.tsx:298"
+  ],
+  "Ududumbara": [
+    "GalleryPage.tsx:271"
+  ],
+  "Ududumbara, Sri Lanka": [
+    "GalleryPage.tsx:271"
+  ],
+  "Unawatuna": [
+    "DestinationsPage.tsx:19",
+    "DestinationsPage.tsx:39",
+    "DestinationsPage.tsx:251",
+    "DestinationsPage.tsx:300",
+    "ExperiencesPage.tsx:28",
+    "App.tsx:95",
+    "App.tsx:269"
+  ],
+  "underline decoration-white/40 underline-offset-4 hover:decoration-amber-200": [
+    "FooterContact.tsx:5"
+  ],
+  "UNESCO Heritage": [
+    "App.tsx:42"
+  ],
+  "UNESCO properties": [
+    "DestinationsPage.tsx:1705"
+  ],
+  "UNESCO Sites": [
+    "App.tsx:559"
+  ],
+  "unforgettable place.": [
+    "DestinationsPage.tsx:1428",
+    "DestinationsPage.tsx:1510"
+  ],
+  "Up to 6 days": [
+    "TourPicker.tsx:31"
+  ],
+  "Use a qualified guide for remote trails and check rainfall before river or mountain activities.": [
+    "ExperiencesPage.tsx:30"
+  ],
+  "Use a trusted ride service after dark and keep dress codes in mind for upscale venues.": [
+    "ExperiencesPage.tsx:39"
+  ],
+  "Use an authorised local guide, keep a respectful distance and never feed wildlife.": [
+    "DestinationsPage.tsx:282"
+  ],
+  "Use email app": [
+    "TourPicker.tsx:144"
+  ],
+  "Use ethical operators who keep distance, limit pursuit and never promise a sighting.": [
+    "ExperiencesPage.tsx:37"
+  ],
+  "Use the bay as a friendly base for the south-coast surf belt.": [
+    "DestinationsPage.tsx:316"
+  ],
+  "Use the destination list, thumbnails or arrow keys to explore images one by one.": [
+    "GalleryPage.tsx:411"
+  ],
+  "Use Unawatuna as a relaxed base for the Galle coast.": [
+    "DestinationsPage.tsx:302"
+  ],
+  "Uva Highlands": [
+    "GalleryPage.tsx:281"
+  ],
+  "Uva Province": [
+    "GalleryPage.tsx:309"
+  ],
+  "Valley in a stone frame": [
+    "GalleryPage.tsx:187"
+  ],
+  "Valley outlook": [
+    "GalleryPage.tsx:180"
+  ],
+  "Vehicle features": [
+    "App.tsx:952"
+  ],
+  "Vehicle fleet showcase": [
+    "ToursPage.tsx:291"
+  ],
+  "Vehicles": [
+    "SectionNavigator.tsx:27"
+  ],
+  "Veil of spray in the forest": [
+    "GalleryPage.tsx:319"
+  ],
+  "Verified journey": [
+    "App.tsx:595"
+  ],
+  "Victoria Park": [
+    "PlacesToExperience.tsx:55",
+    "ToursPage.tsx:39"
+  ],
+  "view": [
+    "GalleryPage.tsx:425"
+  ],
+  "View details": [
+    "TourPicker.tsx:434"
+  ],
+  "View details for {0}": [
+    "TourPicker.tsx:433"
+  ],
+  "View from the heights": [
+    "GalleryPage.tsx:71"
+  ],
+  "View from the shelter": [
+    "GalleryPage.tsx:171"
+  ],
+  "View from the trail": [
+    "GalleryPage.tsx:126"
+  ],
+  "View image {0}: {1}": [
+    "GalleryPage.tsx:471"
+  ],
+  "Viewer": [
+    "SectionNavigator.tsx:40"
+  ],
+  "Viewing": [
+    "DestinationsPage.tsx:1565"
+  ],
+  "views": [
+    "DestinationsPage.tsx:1954",
+    "GalleryPage.tsx:425",
+    "GalleryPage.tsx:487"
+  ],
+  "Views": [
+    "ToursPage.tsx:22"
+  ],
+  "Views from the upper ruins": [
+    "DestinationsPage.tsx:159"
+  ],
+  "Village & Rural Life": [
+    "ExperiencesPage.tsx:36"
+  ],
+  "Village beneath the clouds": [
+    "GalleryPage.tsx:313"
+  ],
+  "Village cultivation": [
+    "GalleryPage.tsx:237"
+  ],
+  "Village paddy fields framed by palms and Lakegala.": [
+    "GalleryPage.tsx:235"
+  ],
+  "Village walk": [
+    "ExperiencesPage.tsx:36"
+  ],
+  "Village walks & mountain scenery": [
+    "DestinationsPage.tsx:238"
+  ],
+  "Vintage colour": [
+    "GalleryPage.tsx:158"
+  ],
+  "Visa guide": [
+    "App.tsx:2371"
+  ],
+  "Visa information": [
+    "SriLankaTravelGuide.tsx:15"
+  ],
+  "Visit a tea estate and take the train toward Ella if seats are available.": [
+    "App.tsx:309"
+  ],
+  "Visit Anuradhapura’s sacred sites, leave time for Mihintale, then return for departure.": [
+    "App.tsx:240"
+  ],
+  "Visit sacred mountains, ancient monasteries and living temples where ritual and daily life continue side by side.": [
+    "ExperiencesPage.tsx:42"
+  ],
+  "Visit the Temple of the Tooth and explore the streets around Kandy Lake.": [
+    "PlacesToExperience.tsx:46"
+  ],
+  "Visit the Temple of the Tooth in Kandy and continue through the tea country with time for a train ride if space is available.": [
+    "App.tsx:477"
+  ],
+  "Visit time": [
+    "DestinationsPage.tsx:1925"
+  ],
+  "Visitors climb the garden path as lanterns begin to glow.": [
+    "GalleryPage.tsx:248"
+  ],
+  "Wake above ancient kingdoms, follow elephants through golden grass, and end the day barefoot beside the Indian Ocean. This is not a list of places—it is the trip you will still talk about years from now.": [
+    "DestinationsPage.tsx:1296"
+  ],
+  "Walk rainforest, watch endemic birds and stay close to nature with guides who understand fragile ecosystems.": [
+    "ExperiencesPage.tsx:41"
+  ],
+  "Walk sunset ramparts, lighthouse lanes and beautifully preserved streets beside the sea.": [
+    "ToursPage.tsx:23"
+  ],
+  "Walk the beach, catch sunset at Coconut Tree Hill, or head out on the water.": [
+    "PlacesToExperience.tsx:70"
+  ],
+  "Walk the old fort’s ramparts, lighthouse lanes, and colonial streets.": [
+    "PlacesToExperience.tsx:78"
+  ],
+  "Walk the ramparts at sunset, then explore the nearby coves.": [
+    "DestinationsPage.tsx:300"
+  ],
+  "Walk through centuries of living history, sacred architecture and stories carved into stone across Sri Lanka's cultural heartland.": [
+    "DestinationsPage.tsx:52"
+  ],
+  "Walk through Fort Frederick": [
+    "DestinationsPage.tsx:229"
+  ],
+  "Walk through Fort Frederick to the temple and bring clothing that covers shoulders and knees.": [
+    "DestinationsPage.tsx:225"
+  ],
+  "Walk through Galle Fort, with time for the lighthouse and a relaxed departure.": [
+    "App.tsx:452"
+  ],
+  "Walk through tea country": [
+    "GalleryPage.tsx:320"
+  ],
+  "Walk through tea country and stop at a factory to see how Ceylon tea is made.": [
+    "PlacesToExperience.tsx:54"
+  ],
+  "Walk through two thousand years.": [
+    "ExperiencesPage.tsx:29"
+  ],
+  "Walking shoes, sun protection and insect repellent": [
+    "SriLankaTravelGuide.tsx:39"
+  ],
+  "Walking toward Lakegala": [
+    "GalleryPage.tsx:234"
+  ],
+  "Walks": [
+    "ToursPage.tsx:21"
+  ],
+  "Wangedigala": [
+    "GalleryPage.tsx:211",
+    "GalleryPage.tsx:308"
+  ],
+  "Wangedigala, Sri Lanka": [
+    "GalleryPage.tsx:308"
+  ],
+  "Warm evening colour settles over the sacred terrace and surrounding forest.": [
+    "GalleryPage.tsx:251"
+  ],
+  "Warm lights trace the carved entrance wall beneath the evening sky.": [
+    "GalleryPage.tsx:244"
+  ],
+  "Watawala": [
+    "GalleryPage.tsx:208",
+    "GalleryPage.tsx:305"
+  ],
+  "Watawala, Sri Lanka": [
+    "GalleryPage.tsx:305"
+  ],
+  "Watch the sunrise in Arugam Bay, then start the return journey.": [
+    "App.tsx:400"
+  ],
+  "WATCHED": [
+    "App.tsx:1870"
+  ],
+  "Water gardens": [
+    "PlacesToExperience.tsx:23"
+  ],
+  "Waterfall beside the old railway": [
+    "GalleryPage.tsx:292"
+  ],
+  "Waterfall by the tunnel": [
+    "GalleryPage.tsx:187"
+  ],
+  "Waterfall gorge": [
+    "GalleryPage.tsx:189"
+  ],
+  "Waterfall in the forest": [
+    "GalleryPage.tsx:190"
+  ],
+  "Waterfall Trail": [
+    "DestinationsPage.tsx:205"
+  ],
+  "Waterfall village beneath the peaks": [
+    "GalleryPage.tsx:216"
+  ],
+  "Waterfall walkway": [
+    "GalleryPage.tsx:186"
+  ],
+  "Waterfalls": [
+    "ExperiencesPage.tsx:30",
+    "ToursPage.tsx:22"
+  ],
+  "Waterfalls & mountain roads": [
+    "GalleryPage.tsx:270"
+  ],
+  "Waterfalls and mountain trails": [
+    "DestinationsPage.tsx:67"
+  ],
+  "Waterfront scenery": [
+    "DestinationsPage.tsx:285"
+  ],
+  "Waves at sunrise": [
+    "App.tsx:393"
+  ],
+  "Wavulpane Cave": [
+    "DestinationsPage.tsx:311"
+  ],
+  "Weather and seasons": [
+    "SriLankaTravelGuide.tsx:25"
+  ],
+  "Weather dependent": [
+    "ExperiencesPage.tsx:44"
+  ],
+  "Weddagala": [
+    "DestinationsPage.tsx:167"
+  ],
+  "Welcome": [
+    "SectionNavigator.tsx:8",
+    "SectionNavigator.tsx:31",
+    "SectionNavigator.tsx:39"
+  ],
+  "Weligama": [
+    "DestinationsPage.tsx:36",
+    "ExperiencesPage.tsx:32",
+    "GalleryPage.tsx:262",
+    "App.tsx:179",
+    "App.tsx:421"
+  ],
+  "Weligama Bay": [
+    "DestinationsPage.tsx:297",
+    "DestinationsPage.tsx:722",
+    "GalleryPage.tsx:47"
+  ],
+  "Weligama, Sri Lanka": [
+    "GalleryPage.tsx:262"
+  ],
+  "Wellness": [
+    "ReachUsPage.tsx:9",
+    "App.tsx:437"
+  ],
+  "Wellness & water": [
+    "DestinationsPage.tsx:305"
+  ],
+  "West Coast": [
+    "PlacesToExperience.tsx:35"
+  ],
+  "West-coast sunset": [
+    "GalleryPage.tsx:41"
+  ],
+  "Wet-zone botanical retreat": [
+    "GalleryPage.tsx:286"
+  ],
+  "Wet-zone forest reserve": [
+    "GalleryPage.tsx:304"
+  ],
+  "Wewathenna": [
+    "GalleryPage.tsx:171",
+    "GalleryPage.tsx:226",
+    "GalleryPage.tsx:276"
+  ],
+  "Wewathenna, Sri Lanka": [
+    "GalleryPage.tsx:276"
+  ],
+  "Whale watching": [
+    "ExperiencesPage.tsx:37"
+  ],
+  "Whale-watching waters, Galle Fort, and palm-fringed beaches along the island's relaxed southern coast.": [
+    "App.tsx:271"
+  ],
+  "Whales": [
+    "ToursPage.tsx:24"
+  ],
+  "What are you drawn to?": [
+    "ReachUsPage.tsx:95"
+  ],
+  "What to notice": [
+    "DestinationsPage.tsx:1931"
+  ],
+  "What to pack": [
+    "SriLankaTravelGuide.tsx:35"
+  ],
+  "What went well, or what could we improve?": [
+    "TravellerFeedback.tsx:132"
+  ],
+  "What will you": [
+    "ExperiencesPage.tsx:188"
+  ],
+  "When to visit": [
+    "App.tsx:2373"
+  ],
+  "White Suzuki Every compact travel van": [
+    "DestinationsPage.tsx:1669"
+  ],
+  "White Suzuki Every compact van": [
+    "App.tsx:942"
+  ],
+  "White Suzuki Every travel van": [
+    "DestinationsPage.tsx:1000"
+  ],
+  "White-water rapids, jungle trails and cinematic river scenery in Sri Lanka's wet-zone highlands.": [
+    "GalleryPage.tsx:300"
+  ],
+  "Why this place belongs in your route": [
+    "DestinationsPage.tsx:1921"
+  ],
+  "Wide rock falls": [
+    "GalleryPage.tsx:190"
+  ],
+  "WILD": [
+    "App.tsx:1830"
+  ],
+  "Wild Coast": [
+    "App.tsx:146"
+  ],
+  "Wild country": [
+    "DestinationsPage.tsx:896"
+  ],
+  "Wild encounters": [
+    "DestinationsPage.tsx:1317",
+    "App.tsx:2000"
+  ],
+  "Wild encounters · Minneriya": [
+    "ExperiencesPage.tsx:136"
+  ],
+  "Wild landscapes and habitats": [
+    "DestinationsPage.tsx:282"
+  ],
+  "Wild plateau above the clouds": [
+    "GalleryPage.tsx:316"
+  ],
+  "Wild plateau and cloud forest": [
+    "GalleryPage.tsx:219"
+  ],
+  "Wild ridge & sunrise camp": [
+    "GalleryPage.tsx:283"
+  ],
+  "Wildlife": [
+    "DestinationsPage.tsx:17",
+    "DestinationsPage.tsx:907",
+    "DestinationsPage.tsx:1317",
+    "ReachUsPage.tsx:9",
+    "PlacesToExperience.tsx:4",
+    "PlacesToExperience.tsx:60",
+    "ToursPage.tsx:25",
+    "App.tsx:327"
+  ],
+  "Wildlife & Safari": [
+    "ExperiencesPage.tsx:27"
+  ],
+  "Wildlife & Wilderness": [
+    "App.tsx:321"
+  ],
+  "Wildlife moments": [
+    "App.tsx:1880"
+  ],
+  "Wildlife Park": [
+    "App.tsx:156"
+  ],
+  "Wildlife Safari": [
+    "App.tsx:78"
+  ],
+  "Wilpattu National Park": [
+    "DestinationsPage.tsx:310"
+  ],
+  "Wind and water": [
+    "GalleryPage.tsx:61"
+  ],
+  "Windswept camp": [
+    "GalleryPage.tsx:183"
+  ],
+  "Windy gap & green ridges": [
+    "GalleryPage.tsx:299"
+  ],
+  "With us.": [
+    "DestinationsPage.tsx:1646"
+  ],
+  "Wood carving": [
+    "ExperiencesPage.tsx:43"
+  ],
+  "Words from Wanderers": [
+    "App.tsx:589"
+  ],
+  "World Heritage rainforest": [
+    "GalleryPage.tsx:303"
+  ],
+  "World-famous waves, sweeping sandy bays, rock headlands and calm lagoons along Sri Lanka's sunlit eastern shore.": [
+    "GalleryPage.tsx:273"
+  ],
+  "World’s End viewpoint": [
+    "DestinationsPage.tsx:131"
+  ],
+  "Write a review": [
+    "TravellerFeedback.tsx:92",
+    "TravellerFeedback.tsx:100"
+  ],
+  "Write the first review": [
+    "TravellerFeedback.tsx:169"
+  ],
+  "Write to us": [
+    "ReachUsPage.tsx:83"
+  ],
+  "Yahangala": [
+    "GalleryPage.tsx:210",
+    "GalleryPage.tsx:307"
+  ],
+  "Yahangala, Sri Lanka": [
+    "GalleryPage.tsx:307"
+  ],
+  "Yala": [
+    "DestinationsPage.tsx:32",
+    "DestinationsPage.tsx:883",
+    "ExperiencesPage.tsx:27",
+    "ExperiencesPage.tsx:38",
+    "App.tsx:73",
+    "App.tsx:339"
+  ],
+  "Yala · safari lodge": [
+    "ToursPage.tsx:40"
+  ],
+  "Yala guesthouses & nature lodges": [
+    "DestinationsPage.tsx:540"
+  ],
+  "Yala market & café trail": [
+    "DestinationsPage.tsx:526"
+  ],
+  "Yala National Park": [
+    "DestinationsPage.tsx:32",
+    "PlacesToExperience.tsx:58",
+    "ToursPage.tsx:25"
+  ],
+  "Yapahuwa": [
+    "GalleryPage.tsx:264"
+  ],
+  "Yapahuwa Raja Maha Viharaya": [
+    "DestinationsPage.tsx:153"
+  ],
+  "Yapahuwa Rock Fortress, Sri Lanka": [
+    "GalleryPage.tsx:264"
+  ],
+  "Yapahuwa's celebrated stone staircase rising into the forested rock fortress.": [
+    "GalleryPage.tsx:67"
+  ],
+  "Year round": [
+    "DestinationsPage.tsx:77",
+    "DestinationsPage.tsx:1839"
+  ],
+  "Yoga": [
+    "ExperiencesPage.tsx:35"
+  ],
+  "Your air-conditioned Suzuki Every, a trusted local driver, and a route that changes whenever curiosity calls.": [
+    "App.tsx:928"
+  ],
+  "Your details are used only to help our local team respond to this trip enquiry.": [
+    "ReachUsPage.tsx:112"
+  ],
+  "Your email address": [
+    "App.tsx:601"
+  ],
+  "Your experience atlas": [
+    "ExperiencesPage.tsx:150"
+  ],
+  "Your feedback": [
+    "TravellerFeedback.tsx:131"
+  ],
+  "Your feedback couldn’t be saved. Please try again.": [
+    "TravellerFeedback.tsx:149"
+  ],
+  "Your feedback will appear below and is saved in this browser.": [
+    "TravellerFeedback.tsx:104"
+  ],
+  "Your journey, your rhythm": [
+    "ExperiencesPage.tsx:188"
+  ],
+  "Your name": [
+    "ReachUsPage.tsx:103"
+  ],
+  "Your pace": [
+    "DestinationsPage.tsx:1185"
+  ],
+  "Your rating and comment will appear publicly on this page. Use a display name or stay anonymous, and leave out private details.": [
+    "TravellerFeedback.tsx:103"
+  ],
+  "Your ride, your route": [
+    "ToursPage.tsx:281"
+  ],
+  "Your route. Your pace.": [
+    "DestinationsPage.tsx:1307"
+  ],
+  "Your Sri Lanka begins here": [
+    "DestinationsPage.tsx:1290"
+  ],
+  "Yuki Tanaka": [
+    "App.tsx:488"
+  ],
+  "Zoom map in": [
+    "DestinationsPage.tsx:1378",
+    "DestinationsPage.tsx:1415",
+    "ToursPage.tsx:263"
+  ],
+  "Zoom map out": [
+    "DestinationsPage.tsx:1376",
+    "DestinationsPage.tsx:1413",
+    "ToursPage.tsx:264"
+  ],
+  "Zoom to {0} and show details": [
+    "DestinationsPage.tsx:1367"
+  ]
+}

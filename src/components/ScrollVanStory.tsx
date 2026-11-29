@@ -1,3 +1,4 @@
+import { useLocale } from "../locale"
 import { useEffect, useRef } from "react"
 
 const DESKTOP_HERO = { x: 0.34, y: 0.29, scale: 1, roll: -2, pitch: 2 }
@@ -7,6 +8,7 @@ const TOURS_MOBILE_HERO = { x: 0.16, y: 0.14, scale: 0.86, roll: -2, pitch: 1 }
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
 export default function ScrollVanStory({ hidden = false, fixedHero = false }: { hidden?: boolean; fixedHero?: boolean }) {
+  const { t } = useLocale()
   const vanRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export default function ScrollVanStory({ hidden = false, fixedHero = false }: { 
         <span className="scroll-van-speed scroll-van-speed-two" />
         <img src="/suzuki-every-3d-cutout.png" alt="" />
       </div>
-      {!hidden && <div className="motion-maker-badge" aria-hidden="true"><span>✦</span> Island motion by <b>Lanka Ravana Tours</b></div>}
+      {!hidden && <div className="motion-maker-badge" aria-hidden="true"><span>✦</span>{" "}{t("Island motion by")}{" "}<b>{t("Lanka Ravana Tours")}</b></div>}
     </>
   )
 }

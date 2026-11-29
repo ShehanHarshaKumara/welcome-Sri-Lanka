@@ -1,3 +1,4 @@
+import { useLocale, type Translate } from "../locale"
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react"
 import destinationAdventureMap from "../assets/sri-lanka-destination-adventure-map.png"
 import areaGuidePhotos from "./areaGuidePhotos.json"
@@ -273,21 +274,21 @@ type NearbyPlaceStory = {
   travelTip: string
 }
 
-function getNearbyPlaceStory(place: string, parent: Destination): NearbyPlaceStory {
+function getNearbyPlaceStory(place: string, parent: Destination, t: Translate): NearbyPlaceStory {
   const words = place.toLowerCase()
   if (/temple|devalaya|vihara|bodhi|fort|monastery|tomb|museum|palace|heritage|archae|isurumuniya|ruwanwelisaya|kushtarajagala/.test(words)) {
-    return { kind: "Culture & heritage", intro: `${place} adds another layer to ${parent.name}'s story through sacred traditions, architecture and local history. Move slowly, observe respectfully and leave space for the details that make the site meaningful.`, bestMoment: "Early morning", visitTime: "1 — 2 hours", highlights: ["Historic architecture and details", "Living traditions and local stories", "Quiet photography opportunities"], travelTip: "Dress respectfully at religious sites and carry easy-to-remove footwear." }
+    return { kind: "Culture & heritage", intro: t("{0} adds another layer to {1}'s story through sacred traditions, architecture and local history. Move slowly, observe respectfully and leave space for the details that make the site meaningful.", t(place), t(parent.name)), bestMoment: "Early morning", visitTime: "1 — 2 hours", highlights: ["Historic architecture and details", "Living traditions and local stories", "Quiet photography opportunities"], travelTip: "Dress respectfully at religious sites and carry easy-to-remove footwear." }
   }
   if (/national park|sanctuary|forest|eco park|wetland|transit home|wildlife|bar reef/.test(words)) {
-    return { kind: "Nature & wildlife", intro: `${place} opens a wilder side of the region around ${parent.name}, with protected habitats and opportunities to understand Sri Lanka's biodiversity beyond the main attraction.`, bestMoment: "Dawn or late afternoon", visitTime: "3 — 5 hours", highlights: ["Wild landscapes and habitats", "Birdlife and seasonal wildlife", "Guided nature interpretation"], travelTip: "Use an authorised local guide, keep a respectful distance and never feed wildlife." }
+    return { kind: "Nature & wildlife", intro: t("{0} opens a wilder side of the region around {1}, with protected habitats and opportunities to understand Sri Lanka's biodiversity beyond the main attraction.", t(place), t(parent.name)), bestMoment: "Dawn or late afternoon", visitTime: "3 — 5 hours", highlights: ["Wild landscapes and habitats", "Birdlife and seasonal wildlife", "Guided nature interpretation"], travelTip: "Use an authorised local guide, keep a respectful distance and never feed wildlife." }
   }
   if (/beach|bay|island|coast|lagoon|lake|river|reservoir|canal|reef|harbour|polhena|nilaveli|midigama|hikkaduwa/.test(words)) {
-    return { kind: "Coast & water", intro: `${place} is a refreshing extension of ${parent.name}, shaped by water, local livelihoods and an unhurried tropical rhythm. It works especially well as a sunrise, sunset or half-day escape.`, bestMoment: "Morning or golden hour", visitTime: "2 — 4 hours", highlights: ["Waterfront scenery", "Local coastal life", "Swimming, boating or relaxed walks"], travelTip: "Check local sea conditions and follow lifeguard or community advice before entering the water." }
+    return { kind: "Coast & water", intro: t("{0} is a refreshing extension of {1}, shaped by water, local livelihoods and an unhurried tropical rhythm. It works especially well as a sunrise, sunset or half-day escape.", t(place), t(parent.name)), bestMoment: "Morning or golden hour", visitTime: "2 — 4 hours", highlights: ["Waterfront scenery", "Local coastal life", "Swimming, boating or relaxed walks"], travelTip: "Check local sea conditions and follow lifeguard or community advice before entering the water." }
   }
   if (/falls|peak|rock|plains|seat|garden|view|mount|loop|tea|gap|peak|hakgala|pidurangala/.test(words)) {
-    return { kind: "Scenic highlands", intro: `${place} reveals the landscape around ${parent.name} from a different angle—through trails, viewpoints, gardens or cool-climate scenery that rewards a slower visit.`, bestMoment: "Morning light", visitTime: "2 — 3 hours", highlights: ["Panoramic viewpoints", "Short trails and fresh air", "Landscape photography"], travelTip: "Start early, carry water and bring a light rain layer in the highlands." }
+    return { kind: "Scenic highlands", intro: t("{0} reveals the landscape around {1} from a different angle—through trails, viewpoints, gardens or cool-climate scenery that rewards a slower visit.", t(place), t(parent.name)), bestMoment: "Morning light", visitTime: "2 — 3 hours", highlights: ["Panoramic viewpoints", "Short trails and fresh air", "Landscape photography"], travelTip: "Start early, carry water and bring a light rain layer in the highlands." }
   }
-  return { kind: "Local discovery", intro: `${place} is a worthwhile addition around ${parent.name}, offering a closer look at the region's everyday character, community, food and lesser-known stories.`, bestMoment: "Morning to afternoon", visitTime: "1 — 3 hours", highlights: ["Local atmosphere", "Regional stories and culture", "A quieter alternative to headline sights"], travelTip: "Ask before photographing people and support locally owned guides, cafés and craft makers." }
+  return { kind: "Local discovery", intro: t("{0} is a worthwhile addition around {1}, offering a closer look at the region's everyday character, community, food and lesser-known stories.", t(place), t(parent.name)), bestMoment: "Morning to afternoon", visitTime: "1 — 3 hours", highlights: ["Local atmosphere", "Regional stories and culture", "A quieter alternative to headline sights"], travelTip: "Ask before photographing people and support locally owned guides, cafés and craft makers." }
 }
 
 const PLACE_INTELLIGENCE: Record<string, PlaceIntelligence> = {
@@ -926,11 +927,12 @@ function DestinationPhoto({ src, alt = "", className, loading = "lazy" }: {
   className: string
   loading?: "lazy" | "eager"
 }) {
+  const { t } = useLocale()
   const [failedSource, setFailedSource] = useState<string>()
 
   return (
     failedSource === src ? (
-      <span role={alt ? "img" : undefined} aria-label={alt ? `${alt} — photo unavailable` : undefined} aria-hidden={!alt} className={`${className} grid place-items-center bg-gradient-to-br from-[#16483e] to-[#092d27] text-white/60`}>
+      <span role={alt ? "img" : undefined} aria-label={alt ? t("{0} — photo unavailable", t(alt)) : undefined} aria-hidden={!alt} className={`${className} grid place-items-center bg-gradient-to-br from-[#16483e] to-[#092d27] text-white/60`}>
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="4" width="18" height="16" rx="2" />
           <path d="m3 16 5-5 5 5 3-3 5 5" />
@@ -938,15 +940,16 @@ function DestinationPhoto({ src, alt = "", className, loading = "lazy" }: {
         </svg>
       </span>
     ) : (
-      <img key={src} src={src} alt={alt} className={className} loading={loading} decoding="async" onError={() => setFailedSource(src)} />
+      <img key={src} src={src} alt={t(alt)} className={className} loading={loading} decoding="async" onError={() => setFailedSource(src)} />
     )
   )
 }
 
 function GuidePhoto({ destination }: { destination: Destination }) {
+  const { t } = useLocale()
   return (
     <div className="relative h-[clamp(16rem,78vw,24rem)] overflow-hidden bg-[#16483e] lg:h-[clamp(24rem,36vw,32rem)]">
-      <DestinationPhoto src={destination.img} alt={destination.name} className="absolute inset-0 h-full! w-full object-cover" />
+      <DestinationPhoto src={destination.img} alt={t(destination.name)} className="absolute inset-0 h-full! w-full object-cover" />
     </div>
   )
 }
@@ -954,6 +957,7 @@ function GuidePhoto({ destination }: { destination: Destination }) {
 type AroundCategory = "All" | "Culture & history" | "Nature" | "Restaurants" | "Hotels"
 
 function AroundPlacesPage({ destination, destinations, onBack }: { destination: Destination; destinations: Destination[]; onBack: () => void }) {
+  const { lang, t } = useLocale()
   useEffect(() => {
     document.documentElement.dataset.aroundPlaces = "true"
     return () => { delete document.documentElement.dataset.aroundPlaces }
@@ -969,16 +973,16 @@ function AroundPlacesPage({ destination, destinations, onBack }: { destination: 
   const imagePool = [destination, ...destinations.slice(parentIndex + 1), ...destinations.slice(0, parentIndex)].map((item) => item.img)
 
   const attractionPlaces = (intelligence?.nearby ?? []).map((place, index) => {
-    const story = getNearbyPlaceStory(place, destination)
+    const story = getNearbyPlaceStory(place, destination, t)
     const placeCategory: AroundCategory = story.kind === "Culture & heritage" ? "Culture & history" : "Nature"
-    return { name: place, category: placeCategory, description: story.intro, best: story.bestMoment, time: story.visitTime, tip: story.travelTip, image: destinations.find((item) => item.name === place)?.img ?? imagePool[index % imagePool.length], mapQuery: `${place}, ${district}, Sri Lanka` }
+    return { name: place, displayName: t(place), category: placeCategory, description: story.intro, best: story.bestMoment, time: story.visitTime, tip: story.travelTip, image: destinations.find((item) => item.name === place)?.img ?? imagePool[index % imagePool.length], mapQuery: `${place}, ${district}, Sri Lanka` }
   })
 
   const servicePlaces = [
-    { name: `Local flavours of ${destination.name}`, category: "Restaurants" as AroundCategory, description: `Discover the food culture around ${destination.name} through locally owned rice-and-curry kitchens, family restaurants and regional specialities prepared with seasonal Sri Lankan ingredients.`, best: "Lunch or early dinner", time: "1 — 2 hours", tip: "Ask for the day's vegetable curries and confirm spice levels when ordering.", image: imagePool[4 % imagePool.length], mapQuery: `local restaurants near ${destination.name}, Sri Lanka` },
-    { name: `${destination.name} market & café trail`, category: "Restaurants" as AroundCategory, description: `Combine a local market visit with small cafés, fresh fruit, tea and street-side snacks for an easy introduction to the everyday tastes and social rhythm of the area.`, best: "Morning", time: "2 — 3 hours", tip: "Carry small cash and choose busy food stalls with freshly prepared dishes.", image: imagePool[5 % imagePool.length], mapQuery: `cafes and markets near ${destination.name}, Sri Lanka` },
-    { name: `Boutique stays near ${destination.name}`, category: "Hotels" as AroundCategory, description: `Characterful boutique hotels and locally designed villas provide a comfortable base close to the main sights while keeping the experience connected to the landscape and community.`, best: "Two-night base", time: "Check-in from afternoon", tip: "Choose a licensed stay with recent reviews and confirm transport before arrival.", image: imagePool[6 % imagePool.length], mapQuery: `boutique hotels near ${destination.name}, Sri Lanka` },
-    { name: `${destination.name} guesthouses & nature lodges`, category: "Hotels" as AroundCategory, description: `Smaller guesthouses and nature lodges offer a more personal stay, often with home-cooked meals, local hosts and easy access to sunrise walks or quieter surrounding places.`, best: "Slow travel", time: "Two to three nights", tip: "Check room access, meal options and sustainability practices before booking.", image: imagePool[7 % imagePool.length], mapQuery: `guest houses and nature lodges near ${destination.name}, Sri Lanka` },
+    { name: `Local flavours of ${destination.name}`, displayName: t("Local flavours of {0}", t(destination.name)), category: "Restaurants" as AroundCategory, description: t("Discover the food culture around {0} through locally owned rice-and-curry kitchens, family restaurants and regional specialities prepared with seasonal Sri Lankan ingredients.", t(destination.name)), best: "Lunch or early dinner", time: "1 — 2 hours", tip: "Ask for the day's vegetable curries and confirm spice levels when ordering.", image: imagePool[4 % imagePool.length], mapQuery: `local restaurants near ${destination.name}, Sri Lanka` },
+    { name: `${destination.name} market & café trail`, displayName: t("{0} market & café trail", t(destination.name)), category: "Restaurants" as AroundCategory, description: `Combine a local market visit with small cafés, fresh fruit, tea and street-side snacks for an easy introduction to the everyday tastes and social rhythm of the area.`, best: "Morning", time: "2 — 3 hours", tip: "Carry small cash and choose busy food stalls with freshly prepared dishes.", image: imagePool[5 % imagePool.length], mapQuery: `cafes and markets near ${destination.name}, Sri Lanka` },
+    { name: `Boutique stays near ${destination.name}`, displayName: t("Boutique stays near {0}", t(destination.name)), category: "Hotels" as AroundCategory, description: `Characterful boutique hotels and locally designed villas provide a comfortable base close to the main sights while keeping the experience connected to the landscape and community.`, best: "Two-night base", time: "Check-in from afternoon", tip: "Choose a licensed stay with recent reviews and confirm transport before arrival.", image: imagePool[6 % imagePool.length], mapQuery: `boutique hotels near ${destination.name}, Sri Lanka` },
+    { name: `${destination.name} guesthouses & nature lodges`, displayName: t("{0} guesthouses & nature lodges", t(destination.name)), category: "Hotels" as AroundCategory, description: `Smaller guesthouses and nature lodges offer a more personal stay, often with home-cooked meals, local hosts and easy access to sunrise walks or quieter surrounding places.`, best: "Slow travel", time: "Two to three nights", tip: "Check room access, meal options and sustainability practices before booking.", image: imagePool[7 % imagePool.length], mapQuery: `guest houses and nature lodges near ${destination.name}, Sri Lanka` },
   ]
 
   const suppliedPhotos = AREA_GUIDE_PHOTOS[destination.name]
@@ -993,18 +997,18 @@ function AroundPlacesPage({ destination, destinations, onBack }: { destination: 
   return (
     <main className="min-h-screen bg-[#e9e5fb] pb-24 text-[#123f35]">
       <header className="relative isolate min-h-[68vh] overflow-hidden pt-24 text-white">
-        <img src={destination.img} alt={`Landscape around ${destination.name}`} className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={destination.img} alt={t("Landscape around {0}", t(destination.name))} className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(2,29,24,.94),rgba(2,29,24,.64)_52%,rgba(2,29,24,.2)),linear-gradient(0deg,rgba(2,29,24,.75),transparent_55%)]" />
-        <figure className="around-hero-vehicle" aria-label="Private Suzuki Every travel van">
+        <figure className="around-hero-vehicle" aria-label={t("Private Suzuki Every travel van")}>
           <span aria-hidden="true" />
-          <img src="/suzuki-every-3d-cutout.png" alt="White Suzuki Every travel van" />
+          <img src="/suzuki-every-3d-cutout.png" alt={t("White Suzuki Every travel van")} />
         </figure>
         <div className="relative z-10 mx-auto flex min-h-[calc(68vh-6rem)] max-w-[1600px] flex-col justify-between px-5 pb-10 sm:px-8 lg:px-12">
-          <button type="button" onClick={onBack} className="w-fit rounded-full border border-white/25 bg-black/15 px-5 py-2.5 text-[10px] font-bold uppercase tracking-[.16em] backdrop-blur-xl transition hover:bg-white hover:text-[#063e34]">← Back to {destination.name}</button>
+          <button type="button" onClick={onBack} className="w-fit rounded-full border border-white/25 bg-black/15 px-5 py-2.5 text-[10px] font-bold uppercase tracking-[.16em] backdrop-blur-xl transition hover:bg-white hover:text-[#063e34]">{t("← Back to {0}", t(destination.name))}</button>
           <div className="max-w-5xl">
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[.24em] text-[#b9ffd5]">Complete area guide · {district} District</p>
-            <h1 className="font-['Instrument_Serif'] text-[clamp(4.5rem,9vw,9rem)] font-normal leading-[.76] tracking-[-.05em]">More around<br /><em className="text-[#b9ffd5]">{destination.name}.</em></h1>
-            <p className="mt-7 max-w-2xl text-base leading-7 text-white/70">Explore cultural and historical places, nature, local dining areas and recommended stay styles—all organised with practical details and compact location maps.</p>
+            <p className="mb-4 text-[10px] font-bold uppercase tracking-[.24em] text-[#b9ffd5]">{t("Complete area guide ·")}{" "}{t("{0} District", t(district))}</p>
+            <h1 className="font-['Instrument_Serif'] text-[clamp(4.5rem,9vw,9rem)] font-normal leading-[.76] tracking-[-.05em]">{t("More around")}<br /><em className="text-[#b9ffd5]">{t(destination.name)}.</em></h1>
+            <p className="mt-7 max-w-2xl text-base leading-7 text-white/70">{t("Explore cultural and historical places, nature, local dining areas and recommended stay styles—all organised with practical details and compact location maps.")}</p>
           </div>
         </div>
       </header>
@@ -1012,28 +1016,28 @@ function AroundPlacesPage({ destination, destinations, onBack }: { destination: 
       <section className="mx-auto max-w-[1600px] px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="sticky top-16 z-30 mb-10 flex flex-col gap-3 rounded-[1.5rem] border border-[#0a5b49]/10 bg-[#f8fbf6]/92 p-3 shadow-[0_18px_60px_rgba(8,61,50,.12)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3">
-            <button type="button" onClick={onBack} aria-label={`Back to ${destination.name} destination guide`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#074d3f] text-lg text-white shadow-md transition hover:-translate-x-0.5 hover:bg-[#08715d]">←</button>
-            <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#07856f]">Area directory</p><strong className="mt-1 block text-sm">{visiblePlaces.length} detailed places and services</strong></div>
+            <button type="button" onClick={onBack} aria-label={t("Back to {0} destination guide", t(destination.name))} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#074d3f] text-lg text-white shadow-md transition hover:-translate-x-0.5 hover:bg-[#08715d]">←</button>
+            <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#07856f]">{t("Area directory")}</p><strong className="mt-1 block text-sm">{visiblePlaces.length}{" "}{t("detailed places and services")}</strong></div>
           </div>
           <div className="flex gap-1 overflow-x-auto">
-            {(["All", "Culture & history", "Nature", "Restaurants", "Hotels"] as AroundCategory[]).map((item) => <button type="button" key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-semibold transition ${category === item ? "bg-[#074d3f] text-white shadow-lg" : "text-[#4f6e65] hover:bg-[#e5f1e8]"}`}>{item}</button>)}
+            {(["All", "Culture & history", "Nature", "Restaurants", "Hotels"] as AroundCategory[]).map((item) => <button type="button" key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-semibold transition ${category === item ? "bg-[#074d3f] text-white shadow-lg" : "text-[#4f6e65] hover:bg-[#e5f1e8]"}`}>{t(item)}</button>)}
           </div>
         </div>
 
         <div className="space-y-5">
           {visiblePlaces.map((place, index) => {
-            const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(place.mapQuery)}&z=13&output=embed`
+            const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(place.mapQuery)}&z=13&output=embed&hl=${lang}`
             const additionalImages = place.gallery?.slice(1, 5) ?? [...imagePool.slice(index + 1), ...imagePool.slice(0, index + 1)]
               .filter((image, imageIndex, list) => image !== place.image && list.indexOf(image) === imageIndex)
               .slice(0, 4)
             return (
               <article key={place.name} className="grid overflow-hidden rounded-[2rem] border border-[#0a5b49]/10 bg-white shadow-[0_18px_55px_rgba(8,61,50,.08)] md:grid-cols-[12rem_minmax(0,1fr)_13rem] xl:grid-cols-[18rem_minmax(0,1fr)_17rem]">
-                <div className="relative min-h-64 overflow-hidden bg-[#123f35] md:min-h-[23rem]"><DestinationPhoto src={place.image} alt={`Regional view for ${place.name}`} className="absolute inset-0 h-full! w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-[#032a23]/80 via-transparent to-transparent" /><span className="absolute left-5 top-5 rounded-full border border-white/25 bg-black/20 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[.15em] text-white backdrop-blur-xl">{place.category}</span><strong className="absolute bottom-5 right-5 font-['Instrument_Serif'] text-4xl font-normal text-white/80">{String(index + 1).padStart(2, "0")}</strong></div>
+                <div className="relative min-h-64 overflow-hidden bg-[#123f35] md:min-h-[23rem]"><DestinationPhoto src={place.image} alt={t("Regional view for {0}", place.displayName)} className="absolute inset-0 h-full! w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-[#032a23]/80 via-transparent to-transparent" /><span className="absolute left-5 top-5 rounded-full border border-white/25 bg-black/20 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[.15em] text-white backdrop-blur-xl">{t(place.category)}</span><strong className="absolute bottom-5 right-5 font-['Instrument_Serif'] text-4xl font-normal text-white/80">{String(index + 1).padStart(2, "0")}</strong></div>
                 <div className="flex flex-col justify-between p-6 sm:p-7 xl:p-10">
                   <div>
-                    <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#07856f]">Around {destination.name}</p><h2 className="mt-3 font-['Instrument_Serif'] text-[clamp(2.7rem,4vw,4.8rem)] font-normal leading-[.86] tracking-[-.04em]">{place.name}</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#5b746c]">{place.description}</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#07856f]">{t("Around {0}", t(destination.name))}</p><h2 className="mt-3 font-['Instrument_Serif'] text-[clamp(2.7rem,4vw,4.8rem)] font-normal leading-[.86] tracking-[-.04em]">{place.displayName}</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#5b746c]">{t(place.description)}</p>
                     <div className="mt-5">
-                      <div className="mb-2 flex items-center justify-between"><span className="text-[8px] font-bold uppercase tracking-[.16em] text-[#07856f]">More original views</span><span className="text-[8px] font-semibold text-[#80948d]">+${additionalImages.length} images</span></div>
+                      <div className="mb-2 flex items-center justify-between"><span className="text-[8px] font-bold uppercase tracking-[.16em] text-[#07856f]">{t("More original views")}</span><span className="text-[8px] font-semibold text-[#80948d]">+${additionalImages.length}{" "}{t("images")}</span></div>
                       <div className="grid grid-cols-4 gap-1.5">
                         {additionalImages.map((image, galleryIndex) => {
                           const artworkAlt = GALLERY_ARTWORK_ALT[image]
@@ -1041,7 +1045,7 @@ function AroundPlacesPage({ destination, destinations, onBack }: { destination: 
                             <figure key={`${place.name}-gallery-${galleryIndex}`} className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#dce8df]">
                               <DestinationPhoto
                                 src={image}
-                                alt={artworkAlt ?? `${place.name} travel view ${galleryIndex + 2}`}
+                                alt={t(artworkAlt) ?? t("{0} travel view {1}", place.displayName, galleryIndex + 2)}
                                 className={`absolute inset-0 h-full! w-full ${artworkAlt ? "object-contain" : "object-cover"}`}
                               />
                             </figure>
@@ -1050,9 +1054,9 @@ function AroundPlacesPage({ destination, destinations, onBack }: { destination: 
                       </div>
                     </div>
                   </div>
-                  <div className="mt-7 grid grid-cols-2 gap-2 border-t border-[#0a5b49]/10 pt-5 sm:grid-cols-3"><div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-[#80948d]">Best moment</span><strong className="mt-1 block text-xs">{place.best}</strong></div><div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-[#80948d]">Allow</span><strong className="mt-1 block text-xs">{place.time}</strong></div><div className="col-span-2 sm:col-span-1"><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-[#80948d]">Travel note</span><strong className="mt-1 line-clamp-2 block text-xs font-medium">{place.tip}</strong></div></div>
+                  <div className="mt-7 grid grid-cols-2 gap-2 border-t border-[#0a5b49]/10 pt-5 sm:grid-cols-3"><div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-[#80948d]">{t("Best moment")}</span><strong className="mt-1 block text-xs">{t(place.best)}</strong></div><div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-[#80948d]">{t("Allow")}</span><strong className="mt-1 block text-xs">{t(place.time)}</strong></div><div className="col-span-2 sm:col-span-1"><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-[#80948d]">{t("Travel note")}</span><strong className="mt-1 line-clamp-2 block text-xs font-medium">{t(place.tip)}</strong></div></div>
                 </div>
-                <aside className="border-t border-[#0a5b49]/10 bg-[#e1ece2] p-3 md:border-l md:border-t-0"><div className="flex h-full min-h-64 flex-col overflow-hidden rounded-[1.25rem] bg-[#0a493e]"><div className="flex items-center justify-between gap-3 px-4 py-3 text-white"><div><span className="block text-[7px] font-bold uppercase tracking-[.15em] text-[#9cebc8]">Location</span><strong className="mt-1 block line-clamp-1 text-xs">{place.name}</strong></div><span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-xs">⌖</span></div><div className="relative flex-1 min-h-52"><iframe src={mapUrl} title={`Map of ${place.name}`} className="absolute inset-0 h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div></div></aside>
+                <aside className="border-t border-[#0a5b49]/10 bg-[#e1ece2] p-3 md:border-l md:border-t-0"><div className="flex h-full min-h-64 flex-col overflow-hidden rounded-[1.25rem] bg-[#0a493e]"><div className="flex items-center justify-between gap-3 px-4 py-3 text-white"><div><span className="block text-[7px] font-bold uppercase tracking-[.15em] text-[#9cebc8]">{t("Location")}</span><strong className="mt-1 block line-clamp-1 text-xs">{place.displayName}</strong></div><span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-xs">⌖</span></div><div className="relative flex-1 min-h-52"><iframe src={mapUrl} title={t("Map of {0}", place.displayName)} className="absolute inset-0 h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div></div></aside>
               </article>
             )
           })}
@@ -1063,6 +1067,7 @@ function AroundPlacesPage({ destination, destinations, onBack }: { destination: 
 }
 
 export default function DestinationsPage({ destinations: baseDestinations, onBack }: DestinationsPageProps) {
+  const { lang, t } = useLocale()
   const destinations = useMemo(() => [
     ...baseDestinations.map((destination) => {
       const photo = DESTINATION_PHOTOS[destination.name]
@@ -1143,30 +1148,33 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
       if (HIDDEN_GALLERY_DESTINATIONS.has(destination.name)) return false
       const matchesFilter = activeFilter === "All" || getCategory(destination) === activeFilter
       const intelligence = PLACE_INTELLIGENCE[destination.name]
-      const matchesQuery = !normalizedQuery ||
-        `${destination.name} ${destination.type} ${destination.tag} ${intelligence?.district ?? ""} ${intelligence?.bestFor ?? ""} ${intelligence?.nearby.join(" ") ?? ""}`.toLowerCase().includes(normalizedQuery)
+      const searchTerms = [destination.name, destination.type, destination.tag, getCategory(destination),
+        intelligence?.district, intelligence?.bestFor, ...(intelligence?.nearby ?? [])]
+      const matchesQuery = !normalizedQuery || searchTerms.some((term) =>
+        term && [term, t(term)].some((text) => text.toLowerCase().includes(normalizedQuery)),
+      )
       return matchesFilter && matchesQuery
     })
-  }, [activeFilter, destinations, query])
+  }, [activeFilter, destinations, query, t])
 
   const hero = destinations[0]
   const guideDestinations = GUIDE_DESTINATION_NAMES
     .map((name) => destinations.find((destination) => destination.name === name))
     .filter((destination): destination is Destination => Boolean(destination))
   const mapSelection = destinations.find((destination) => destination.name === mapSelectionName) ?? hero
-  const googleMapUrl = `https://www.google.com/maps?q=${encodeURIComponent(`${mapSelection.name}, Sri Lanka`)}&z=${mapSelection.name === "Sri Lanka" ? 8 : 11}&t=k&output=embed`
+  const googleMapUrl = `https://www.google.com/maps?q=${encodeURIComponent(`${mapSelection.name}, Sri Lanka`)}&z=${mapSelection.name === "Sri Lanka" ? 8 : 11}&t=k&output=embed&hl=${lang}`
   const selectedCategory = selected ? getCategory(selected) : null
   const selectedGuide = selected && selectedCategory
     ? GUIDE_ADDITIONS[selected.name]?.guide ?? DESTINATION_GUIDES[selectedCategory]
     : null
   const selectedIntel = selected ? PLACE_INTELLIGENCE[selected.name] : null
-  const nearbyStory = nearbySelection ? getNearbyPlaceStory(nearbySelection.place, nearbySelection.parent) : null
+  const nearbyStory = nearbySelection ? getNearbyPlaceStory(nearbySelection.place, nearbySelection.parent, t) : null
   const nearbyParentIntel = nearbySelection ? PLACE_INTELLIGENCE[nearbySelection.parent.name] : null
   const nearbyHero = nearbySelection
     ? destinations.find((destination) => destination.name === nearbySelection.place)?.img ?? nearbySelection.parent.img
     : ""
   const nearbyMapUrl = nearbySelection
-    ? `https://www.google.com/maps?q=${encodeURIComponent(`${nearbySelection.place}, ${nearbyParentIntel?.district ?? ""}, Sri Lanka`)}&z=13&t=k&output=embed`
+    ? `https://www.google.com/maps?q=${encodeURIComponent(`${nearbySelection.place}, ${nearbyParentIntel?.district ?? ""}, Sri Lanka`)}&z=13&t=k&output=embed&hl=${lang}`
     : ""
   const nearbyGallery = useMemo(() => {
     if (!nearbySelection) return []
@@ -1275,40 +1283,40 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
   return (
     <main className="destinations-page min-h-screen bg-[#e7e3fb] text-[#0d0b1a]">
       <section id="destination-overview" className="destination-hero-v2 relative isolate min-h-screen scroll-mt-20 overflow-hidden pt-20 text-white">
-        <img src={hero.img} alt="Sigiriya rock fortress rising above Sri Lanka's forest" className="absolute inset-0 -z-30 h-full w-full object-cover" />
+        <img src={hero.img} alt={t("Sigiriya rock fortress rising above Sri Lanka's forest")} className="absolute inset-0 -z-30 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-20 bg-[#031f1b]/65" />
 
         <div className="destination-hero-layout relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-7xl grid-cols-1 px-5 pb-8 pt-6 sm:px-8 sm:pt-8 lg:grid-cols-[1.08fr_.92fr] lg:px-12">
           <div className="destination-hero-main flex min-w-0 flex-col justify-between">
             <button type="button" onClick={onBack} className="group flex w-fit items-center gap-3 rounded-full border border-white/20 bg-black/15 px-4 py-2 text-xs font-medium text-white backdrop-blur-xl transition hover:bg-white hover:text-[#064e3b]">
-              <span className="transition-transform group-hover:-translate-x-1">←</span> Back to home
+              <span className="transition-transform group-hover:-translate-x-1">←</span>{" "}{t("Back to home")}
             </button>
 
             <div className="destination-hero-copy max-w-[48rem] py-9 sm:py-12 lg:py-8">
               <div className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#b9ffd5]">
                 <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#8ff1ba] opacity-60" /><span className="relative h-2 w-2 rounded-full bg-[#8ff1ba]" /></span>
-                Your Sri Lanka begins here
+                {t("Your Sri Lanka begins here")}
               </div>
               <h1 className="max-w-4xl font-['Instrument_Serif'] text-[clamp(3.35rem,16vw,5.25rem)] font-normal leading-[.8] tracking-[-.052em] sm:text-[clamp(4.2rem,8.1vw,8.4rem)]">
-                Come for a place.<br /><em className="text-[#c9f5d5]">Leave with a story.</em>
+                {t("Come for a place.")}<br /><em className="text-[#c9f5d5]">{t("Leave with a story.")}</em>
               </h1>
               <p className="mt-6 max-w-xl text-sm leading-6 text-white/72 sm:mt-8 sm:text-lg sm:leading-7">
-                Wake above ancient kingdoms, follow elephants through golden grass, and end the day barefoot beside the Indian Ocean. This is not a list of places—it is the trip you will still talk about years from now.
+                {t("Wake above ancient kingdoms, follow elephants through golden grass, and end the day barefoot beside the Indian Ocean. This is not a list of places—it is the trip you will still talk about years from now.")}
               </p>
 
-              <figure className="destination-mobile-vehicle" aria-label="Private Suzuki Every island travel vehicle">
-                <div className="destination-mobile-vehicle__topline"><span>✦ Private island rides</span><small>Ready in Colombo</small></div>
+              <figure className="destination-mobile-vehicle" aria-label={t("Private Suzuki Every island travel vehicle")}>
+                <div className="destination-mobile-vehicle__topline"><span>{t("✦ Private island rides")}</span><small>{t("Ready in Colombo")}</small></div>
                 <div className="destination-mobile-vehicle__stage">
                   <img className="destination-mobile-vehicle__scenery" src="/assets/destination-mobile-road-art.png" alt="" aria-hidden="true" />
-                  <span className="destination-mobile-vehicle__route">Colombo <i /> Anywhere</span>
-                  <img className="destination-mobile-vehicle__model" src="/suzuki-every-3d-cutout.png" alt="Suzuki Every travel van" />
+                  <span className="destination-mobile-vehicle__route">{t("Colombo")}{" "}<i />{" "}{t("Anywhere")}</span>
+                  <img className="destination-mobile-vehicle__model" src="/suzuki-every-3d-cutout.png" alt={t("Suzuki Every travel van")} />
                   <span className="destination-mobile-vehicle__shadow" aria-hidden="true" />
                 </div>
-                <figcaption><strong>Your route. Your pace.</strong><span>Air-conditioned · Local driver · Flexible stops</span></figcaption>
+                <figcaption><strong>{t("Your route. Your pace.")}</strong><span>{t("Air-conditioned · Local driver · Flexible stops")}</span></figcaption>
               </figure>
 
               <div className="mt-8">
-                <p className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] text-white/45">Start with the feeling you want</p>
+                <p className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] text-white/45">{t("Start with the feeling you want")}</p>
                 <div className="flex flex-wrap gap-2">
                   {[
                     ["Heritage", "Ancient wonder", "✦"],
@@ -1325,7 +1333,7 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
                       }}
                       className="group flex items-center gap-2 rounded-full border border-white/18 bg-white/[.08] px-4 py-2.5 text-xs font-semibold text-white/78 backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#b9ffd5]/70 hover:bg-[#b9ffd5] hover:text-[#063e34]"
                     >
-                      <span className="text-[#b9ffd5] transition group-hover:text-[#063e34]">{icon}</span>{label}
+                      <span className="text-[#b9ffd5] transition group-hover:text-[#063e34]">{icon}</span>{t(label)}
                     </button>
                   ))}
                 </div>
@@ -1333,8 +1341,8 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
             </div>
 
             <div className="flex max-w-2xl flex-col items-start justify-between gap-3 border-t border-white/18 py-5 text-[9px] font-bold uppercase tracking-[.2em] text-white/45 sm:flex-row sm:items-center sm:gap-5">
-              <span>6.9271° N · 79.8612° E</span>
-              <button type="button" onClick={() => document.getElementById("key-destinations-guide")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="flex items-center gap-3 text-white/75 transition hover:text-[#b9ffd5]">Explore destinations <span className="grid h-8 w-8 place-items-center rounded-full border border-white/20">↓</span></button>
+              <span>{t("6.9271° N · 79.8612° E")}</span>
+              <button type="button" onClick={() => document.getElementById("key-destinations-guide")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="flex items-center gap-3 text-white/75 transition hover:text-[#b9ffd5]">{t("Explore destinations")}{" "}<span className="grid h-8 w-8 place-items-center rounded-full border border-white/20">↓</span></button>
             </div>
           </div>
 
@@ -1343,10 +1351,10 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
               <figure key={destination.name} className={`destination-hero-postcard destination-hero-postcard-${index + 1}`}>
                 <img src={destination.img} alt="" />
                 <div />
-                <figcaption><small>0{index + 1} · {getCategory(destination)}</small><strong>{destination.name}</strong><span>{destination.tag}</span></figcaption>
+                <figcaption><small>0{index + 1} · {t(getCategory(destination))}</small><strong>{t(destination.name)}</strong><span>{t(destination.tag)}</span></figcaption>
               </figure>
             ))}
-            <div className="destination-hero-note"><span>{destinations.length}</span><p>places.<br />One small island.</p></div>
+            <div className="destination-hero-note"><span>{destinations.length}</span><p>{t("places.")}<br />{t("One small island.")}</p></div>
           </div>
         </div>
       </section>
@@ -1362,57 +1370,57 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
         >
           <div ref={touristMapCanvasRef} className={`mobile-map-canvas absolute inset-0 ${isTouristMapDragging ? "transition-none" : "transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"}`} style={{ transform: `translate3d(${touristMapTranslateX}%, ${touristMapTranslateY}%, 0) scale(${touristMapZoom})`, transformOrigin: "50% 50%" }}>
             <div className="mobile-map-image-stage">
-              <img src={destinationAdventureMap} alt="Detailed illustrated Sri Lanka adventure map with destinations across the island" className="h-full w-full object-contain object-center" />
+              <img src={destinationAdventureMap} alt={t("Detailed illustrated Sri Lanka adventure map with destinations across the island")} className="h-full w-full object-contain object-center" />
               <div className="absolute inset-0 bg-[#00182a]/5" />
-              {DESTINATION_TOURIST_MAP_POINTS.map((point) => <button type="button" key={point.label} onClick={() => focusTouristMapPlace(point.destination)} aria-label={`Zoom to ${point.label} and show details`} className="map-hotspot absolute z-10 h-14 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent outline-none focus-visible:ring-4 focus-visible:ring-white/70" style={{ left: `${point.x}%`, top: `${point.y}%` }}><span className="sr-only">{point.label}</span></button>)}
+              {DESTINATION_TOURIST_MAP_POINTS.map((point) => <button type="button" key={point.label} onClick={() => focusTouristMapPlace(point.destination)} aria-label={t("Zoom to {0} and show details", t(point.label))} className="map-hotspot absolute z-10 h-14 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent outline-none focus-visible:ring-4 focus-visible:ring-white/70" style={{ left: `${point.x}%`, top: `${point.y}%` }}><span className="sr-only">{t(point.label)}</span></button>)}
             </div>
           </div>
 
-          <div className="mobile-map-swipe-hint" aria-hidden="true"><span>↔</span> Swipe to explore the full map</div>
+          <div className="mobile-map-swipe-hint" aria-hidden="true"><span>↔</span>{" "}{t("Swipe to explore the full map")}</div>
 
           <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#021725]/95 to-transparent lg:hidden" />
           <div className="mobile-map-ui relative z-30 grid min-h-[62rem] content-between gap-5 p-4 sm:p-6 lg:absolute lg:inset-0 lg:block lg:min-h-0 lg:p-0">
-            <div className="mobile-map-controls" data-map-ui aria-label="Map zoom controls">
-              <button type="button" onClick={() => setMobileMapZoom((zoom) => Math.max(1, Number((zoom - .25).toFixed(2))))} disabled={mobileMapZoom <= 1} aria-label="Zoom map out">−</button>
+            <div className="mobile-map-controls" data-map-ui aria-label={t("Map zoom controls")}>
+              <button type="button" onClick={() => setMobileMapZoom((zoom) => Math.max(1, Number((zoom - .25).toFixed(2))))} disabled={mobileMapZoom <= 1} aria-label={t("Zoom map out")}>−</button>
               <output aria-live="polite">{Math.round(mobileMapZoom * 100)}%</output>
-              <button type="button" onClick={() => setMobileMapZoom((zoom) => Math.min(2, Number((zoom + .25).toFixed(2))))} disabled={mobileMapZoom >= 2} aria-label="Zoom map in">+</button>
-              <button type="button" onClick={() => { setMobileMapZoom(1); setTouristMapOpen(false) }} aria-label="Fit the complete map on screen">Fit</button>
+              <button type="button" onClick={() => setMobileMapZoom((zoom) => Math.min(2, Number((zoom + .25).toFixed(2))))} disabled={mobileMapZoom >= 2} aria-label={t("Zoom map in")}>+</button>
+              <button type="button" onClick={() => { setMobileMapZoom(1); setTouristMapOpen(false) }} aria-label={t("Fit the complete map on screen")}>{t("Fit")}</button>
             </div>
             <aside className="destination-map-menu rounded-2xl border border-white/20 bg-[#031c2f]/88 p-4 shadow-2xl backdrop-blur-xl lg:absolute lg:p-4">
-              <p className="text-xs font-semibold text-white/80 sm:text-sm">Explore Sri Lanka</p>
-              <h2 id="destination-tourist-map-title" className="mt-1 text-3xl font-black leading-none sm:text-4xl lg:text-[clamp(1.3rem,2.1vw,2.2rem)]">Tourist Map</h2>
-              <p className="mt-2 text-xs leading-5 text-white/65 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">Choose a destination to zoom into the island and reveal its travel details.</p>
+              <p className="text-xs font-semibold text-white/80 sm:text-sm">{t("Explore Sri Lanka")}</p>
+              <h2 id="destination-tourist-map-title" className="mt-1 text-3xl font-black leading-none sm:text-4xl lg:text-[clamp(1.3rem,2.1vw,2.2rem)]">{t("Tourist Map")}</h2>
+              <p className="mt-2 text-xs leading-5 text-white/65 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{t("Choose a destination to zoom into the island and reveal its travel details.")}</p>
               <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:max-h-[36rem] lg:flex-col lg:overflow-y-auto lg:pr-1">
                 {DESTINATION_TOURIST_MAP_POINTS.map((point) => {
                   const isActive = touristMapOpen && mapSelection.name === point.destination
                   return <button type="button" key={point.label} onClick={() => focusTouristMapPlace(point.destination)} aria-pressed={isActive} className={`flex min-w-[12rem] shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-left transition lg:min-w-0 ${isActive ? "border-[#ffc25a] bg-[#173950] shadow-[0_0_18px_rgba(255,194,90,.6)]" : "border-white/20 bg-[#08253a]/90 hover:border-white/45"}`}>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-black text-white" style={{ background: point.color }}>⌖</span>
-                    <span className="min-w-0 flex-1 truncate text-xs font-bold xl:text-sm">{point.label}</span><span aria-hidden="true">›</span>
+                    <span className="min-w-0 flex-1 truncate text-xs font-bold xl:text-sm">{t(point.label)}</span><span aria-hidden="true">›</span>
                   </button>
                 })}
               </div>
             </aside>
 
             {touristMapOpen ? <article ref={touristMapDetailsRef} className="destination-map-details relative self-end overflow-hidden rounded-2xl border border-white/25 bg-[#04243a]/94 p-3 text-white shadow-2xl backdrop-blur-xl lg:absolute lg:p-4" aria-live="polite">
-              <button type="button" onClick={resetTouristMap} className="absolute right-5 top-5 z-10 grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-[#021827]/75 text-sm text-white backdrop-blur hover:bg-white hover:text-[#06223a]" aria-label="Close destination details">×</button>
-              <DestinationPhoto src={mapSelection.img} alt={mapSelection.name} className="h-40! w-full rounded-xl object-cover lg:h-[clamp(6.5rem,11vw,10rem)]!" loading="eager" />
-              <div className="mt-3 flex items-center gap-2"><span className="text-xl text-[#ffbf4a]">⌖</span><h3 className="min-w-0 truncate text-2xl font-black lg:text-[clamp(1.1rem,1.7vw,1.8rem)]">{mapSelection.name}</h3></div>
-              <p className="mt-1 text-xs text-white/55">⌖ {mapIntel?.district ?? "Sri Lanka"} District</p>
-              <p className="mt-2 text-xs font-bold text-[#ffd05e]">★ 4.9 <span className="font-normal text-white/60">traveller rating</span></p>
-              <p className="mt-3 text-xs leading-5 text-white/75 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{mapGuide.intro}</p>
-              <div className="mt-3 grid grid-cols-2 gap-1"><span className="rounded-lg border border-white/15 bg-white/[.04] px-2 py-2 text-center text-[9px] font-bold">{getCategory(mapSelection)}</span><span className="rounded-lg border border-white/15 bg-white/[.04] px-2 py-2 text-center text-[9px] font-bold">{mapIntel?.bestFor ?? mapSelection.tag}</span></div>
-              <button type="button" onClick={openSmartDestination} className="mt-4 w-full rounded-full bg-gradient-to-r from-[#ffad19] to-[#f23f6d] px-4 py-3 text-xs font-black text-white shadow-lg">Explore {mapSelection.name} →</button>
-            </article> : <div className="destination-map-welcome self-end rounded-2xl border border-white/20 bg-[#032139]/80 p-4 shadow-xl backdrop-blur-xl lg:absolute"><p className="text-[9px] font-black uppercase tracking-[.2em] text-[#60bdf3]">Interactive map</p><p className="mt-2 text-sm leading-6 text-white/75">Choose a destination from the list or select a marker on the island to see its travel details.</p></div>}
+              <button type="button" onClick={resetTouristMap} className="absolute right-5 top-5 z-10 grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-[#021827]/75 text-sm text-white backdrop-blur hover:bg-white hover:text-[#06223a]" aria-label={t("Close destination details")}>×</button>
+              <DestinationPhoto src={mapSelection.img} alt={t(mapSelection.name)} className="h-40! w-full rounded-xl object-cover lg:h-[clamp(6.5rem,11vw,10rem)]!" loading="eager" />
+              <div className="mt-3 flex items-center gap-2"><span className="text-xl text-[#ffbf4a]">⌖</span><h3 className="min-w-0 truncate text-2xl font-black lg:text-[clamp(1.1rem,1.7vw,1.8rem)]">{t(mapSelection.name)}</h3></div>
+              <p className="mt-1 text-xs text-white/55">⌖ {mapIntel?.district ? t("{0} District", t(mapIntel.district)) : t("Sri Lanka")}</p>
+              <p className="mt-2 text-xs font-bold text-[#ffd05e]">★ 4.9 <span className="font-normal text-white/60">{t("traveller rating")}</span></p>
+              <p className="mt-3 text-xs leading-5 text-white/75 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{t(mapGuide.intro)}</p>
+              <div className="mt-3 grid grid-cols-2 gap-1"><span className="rounded-lg border border-white/15 bg-white/[.04] px-2 py-2 text-center text-[9px] font-bold">{t(getCategory(mapSelection))}</span><span className="rounded-lg border border-white/15 bg-white/[.04] px-2 py-2 text-center text-[9px] font-bold">{t(mapIntel?.bestFor) ?? t(mapSelection.tag)}</span></div>
+              <button type="button" onClick={openSmartDestination} className="mt-4 w-full rounded-full bg-gradient-to-r from-[#ffad19] to-[#f23f6d] px-4 py-3 text-xs font-black text-white shadow-lg">{t("Explore")}{" "}{t(mapSelection.name)} →</button>
+            </article> : <div className="destination-map-welcome self-end rounded-2xl border border-white/20 bg-[#032139]/80 p-4 shadow-xl backdrop-blur-xl lg:absolute"><p className="text-[9px] font-black uppercase tracking-[.2em] text-[#60bdf3]">{t("Interactive map")}</p><p className="mt-2 text-sm leading-6 text-white/75">{t("Choose a destination from the list or select a marker on the island to see its travel details.")}</p></div>}
 
             <div data-map-ui className="destination-map-help pointer-events-none absolute hidden items-center gap-2 rounded-full border border-white/20 bg-[#031b2d]/80 px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-white/75 shadow-xl backdrop-blur lg:flex">
-              <span className="text-base text-[#60bdf3]">↔</span> Drag map to move
+              <span className="text-base text-[#60bdf3]">↔</span>{" "}{t("Drag map to move")}
             </div>
 
             <div className="destination-map-zoom absolute hidden overflow-hidden rounded-xl border border-white/25 bg-[#031b2d]/90 shadow-xl backdrop-blur lg:flex">
-              <button type="button" onClick={resetTouristMap} className="map-fit-button" aria-label="Fit the complete island map on screen"><span aria-hidden="true">⌖</span> Fit map</button>
-              <button type="button" onClick={() => setTouristMapZoom((zoom) => Math.max(.82, Number((zoom - .12).toFixed(2))))} aria-label="Zoom map out">−</button>
-              <output aria-live="polite" aria-label="Current map zoom">{Math.round(touristMapZoom * 100)}%</output>
-              <button type="button" onClick={() => setTouristMapZoom((zoom) => Math.min(2, Number((zoom + .12).toFixed(2))))} aria-label="Zoom map in">+</button>
+              <button type="button" onClick={resetTouristMap} className="map-fit-button" aria-label={t("Fit the complete island map on screen")}><span aria-hidden="true">⌖</span>{" "}{t("Fit map")}</button>
+              <button type="button" onClick={() => setTouristMapZoom((zoom) => Math.max(.82, Number((zoom - .12).toFixed(2))))} aria-label={t("Zoom map out")}>−</button>
+              <output aria-live="polite" aria-label={t("Current map zoom")}>{Math.round(touristMapZoom * 100)}%</output>
+              <button type="button" onClick={() => setTouristMapZoom((zoom) => Math.min(2, Number((zoom + .12).toFixed(2))))} aria-label={t("Zoom map in")}>+</button>
             </div>
           </div>
         </div>
@@ -1422,23 +1430,23 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 space-y-4 text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/75 px-6 py-2 shadow-[0_8px_32px_rgba(31,38,135,.12)] backdrop-blur-xl">
-              <span className="text-xl text-[#FFD700]">⌖</span><span className="text-sm uppercase tracking-wider text-[#0A2342]">Travel Destinations</span>
+              <span className="text-xl text-[#FFD700]">⌖</span><span className="text-sm uppercase tracking-wider text-[#0A2342]">{t("Travel Destinations")}</span>
             </div>
             <h2 id="key-destinations-guide-title" className="bg-gradient-to-r from-[#0A2342] via-[#1a4a7a] to-[#0A2342] bg-clip-text text-4xl font-medium text-transparent md:text-6xl">
-              Find your next <em className="not-italic">unforgettable place.</em>
+              {t("Find your next")}{" "}<em className="not-italic">{t("unforgettable place.")}</em>
             </h2>
-            <p className="mx-auto max-w-2xl text-base text-gray-600 md:text-xl">Key Destinations Guide · Explore the beautiful places of Sri Lanka</p>
+            <p className="mx-auto max-w-2xl text-base text-gray-600 md:text-xl">{t("Key Destinations Guide · Explore the beautiful places of Sri Lanka")}</p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
             <aside className="min-w-0 lg:col-span-1">
               <div className="rounded-2xl border-2 border-gray-200 bg-white p-4 shadow-xl md:p-6">
-                <h3 className="mb-4 flex items-center gap-2 text-lg font-medium text-[#0A2342] md:text-xl"><span className="text-[#FFD700]">✦</span>Select Destination</h3>
+                <h3 className="mb-4 flex items-center gap-2 text-lg font-medium text-[#0A2342] md:text-xl"><span className="text-[#FFD700]">✦</span>{t("Select Destination")}</h3>
                 <div className="flex gap-3 overflow-x-auto pb-3 lg:block lg:max-h-[720px] lg:space-y-2 lg:overflow-y-auto lg:pr-2">
                   {guideDestinations.map((destination,index)=>{
                     const isActive=destination.name===mapSelection.name
                     return <button type="button" key={destination.name} onClick={()=>setMapSelectionName(destination.name)} aria-pressed={isActive} className={`w-[11rem] shrink-0 rounded-xl p-3 text-left transition duration-300 lg:w-full lg:p-4 ${isActive?"bg-gradient-to-br from-[#FFD700] to-[#FFA500] shadow-lg lg:scale-[1.02]":"bg-gray-50 hover:bg-gray-100"}`}>
-                      <div className="flex items-center gap-3"><span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-slate-100"><DestinationPhoto src={destination.img} className="h-full! w-full object-cover" /></span><span className="min-w-0"><small className={`block text-[9px] font-bold uppercase tracking-wider ${isActive?"text-[#0A2342]/60":"text-gray-400"}`}>{String(index+1).padStart(2,"0")} · {getCategory(destination)}</small><strong className={`mt-1 block truncate text-sm ${isActive?"text-[#0A2342]":"text-gray-700"}`}>{destination.name}</strong><span className={`block truncate text-xs ${isActive?"text-[#0A2342]/70":"text-gray-500"}`}>{destination.tag}</span></span></div>
+                      <div className="flex items-center gap-3"><span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-slate-100"><DestinationPhoto src={destination.img} className="h-full! w-full object-cover" /></span><span className="min-w-0"><small className={`block text-[9px] font-bold uppercase tracking-wider ${isActive?"text-[#0A2342]/60":"text-gray-400"}`}>{String(index+1).padStart(2,"0")} · {t(getCategory(destination))}</small><strong className={`mt-1 block truncate text-sm ${isActive?"text-[#0A2342]":"text-gray-700"}`}>{t(destination.name)}</strong><span className={`block truncate text-xs ${isActive?"text-[#0A2342]/70":"text-gray-500"}`}>{t(destination.tag)}</span></span></div>
                     </button>
                   })}
                 </div>
@@ -1449,36 +1457,36 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
               <GuidePhoto key={mapSelection.img} destination={mapSelection} />
               <div className="space-y-7 p-5 md:p-8">
                 <header className="border-b border-slate-200 pb-5">
-                  <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#FFD700] px-3 py-1 text-xs font-bold text-[#0A2342]">{mapSelection.tag}</span><span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-[#0A2342]">{getCategory(mapSelection)}</span></div>
-                  <h3 className="break-words text-4xl font-medium text-[#0A2342] md:text-5xl">{mapSelection.name}</h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 md:text-base">{mapGuide.intro}</p>
+                  <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#FFD700] px-3 py-1 text-xs font-bold text-[#0A2342]">{t(mapSelection.tag)}</span><span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-[#0A2342]">{t(getCategory(mapSelection))}</span></div>
+                  <h3 className="break-words text-4xl font-medium text-[#0A2342] md:text-5xl">{t(mapSelection.name)}</h3>
+                  <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 md:text-base">{t(mapGuide.intro)}</p>
                 </header>
 
                 <div className="grid gap-3 sm:grid-cols-3 md:gap-4">
-                  <div className="flex items-center gap-3 rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50 to-white p-4"><span className="text-blue-600">◷</span><div><small className="block text-xs text-gray-500">Best Time</small><strong className="text-sm font-medium text-gray-900">{mapGuide.bestTime}</strong></div></div>
-                  <div className="flex items-center gap-3 rounded-xl border border-green-200 bg-gradient-to-br from-green-50 to-white p-4"><span className="text-green-600">◴</span><div><small className="block text-xs text-gray-500">Duration</small><strong className="text-sm font-medium text-gray-900">{mapGuide.stay}</strong></div></div>
-                  <div className="flex items-center gap-3 rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4"><span className="text-amber-600">⌖</span><div><small className="block text-xs text-gray-500">From Colombo</small><strong className="text-sm font-medium text-gray-900">{smartTrip.distance} · {smartTrip.drive}</strong></div></div>
+                  <div className="flex items-center gap-3 rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50 to-white p-4"><span className="text-blue-600">◷</span><div><small className="block text-xs text-gray-500">{t("Best Time")}</small><strong className="text-sm font-medium text-gray-900">{t(mapGuide.bestTime)}</strong></div></div>
+                  <div className="flex items-center gap-3 rounded-xl border border-green-200 bg-gradient-to-br from-green-50 to-white p-4"><span className="text-green-600">◴</span><div><small className="block text-xs text-gray-500">{t("Duration")}</small><strong className="text-sm font-medium text-gray-900">{t(mapGuide.stay)}</strong></div></div>
+                  <div className="flex items-center gap-3 rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4"><span className="text-amber-600">⌖</span><div><small className="block text-xs text-gray-500">{t("From Colombo")}</small><strong className="text-sm font-medium text-gray-900">{t(smartTrip.distance)} · {t(smartTrip.drive)}</strong></div></div>
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2">
-                  <div><h4 className="mb-3 flex items-center gap-2 text-lg font-medium text-[#0A2342]"><span className="text-[#FFD700]">★</span>Highlights</h4><div className="space-y-2">{mapGuide.highlights.map((highlight)=><div key={highlight} className="flex items-start gap-2 rounded-lg p-2 text-sm text-gray-700 transition hover:bg-gray-50"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#FFD700]"/>{highlight}</div>)}</div></div>
-                  <div><h4 className="mb-3 flex items-center gap-2 text-lg font-medium text-[#0A2342]"><span className="text-[#FFD700]">◎</span>Nearby Places</h4><div className="flex flex-wrap gap-2">{(mapIntel?.nearby??[mapSelection.type,mapSelection.tag]).map((place)=><button type="button" key={place} onClick={()=>setNearbySelection({parent:mapSelection,place})} className="rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5">{place}</button>)}</div></div>
+                  <div><h4 className="mb-3 flex items-center gap-2 text-lg font-medium text-[#0A2342]"><span className="text-[#FFD700]">★</span>{t("Highlights")}</h4><div className="space-y-2">{mapGuide.highlights.map((highlight)=><div key={highlight} className="flex items-start gap-2 rounded-lg p-2 text-sm text-gray-700 transition hover:bg-gray-50"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#FFD700]"/>{t(highlight)}</div>)}</div></div>
+                  <div><h4 className="mb-3 flex items-center gap-2 text-lg font-medium text-[#0A2342]"><span className="text-[#FFD700]">◎</span>{t("Nearby Places")}</h4><div className="flex flex-wrap gap-2">{(mapIntel?.nearby??[mapSelection.type,mapSelection.tag]).map((place)=><button type="button" key={place} onClick={()=>setNearbySelection({parent:mapSelection,place})} className="rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5">{t(place)}</button>)}</div></div>
                 </div>
 
-                <div className="rounded-xl border-2 border-green-200 bg-gradient-to-br from-green-50 to-white p-5"><h4 className="mb-2 flex items-center gap-2 text-lg font-medium text-green-800"><span>ⓘ</span>Travel Tip</h4><p className="text-sm leading-6 text-gray-700">{mapIntel?.routeNote??`Allow enough time to experience ${mapSelection.name} at a relaxed pace.`}</p></div>
+                <div className="rounded-xl border-2 border-green-200 bg-gradient-to-br from-green-50 to-white p-5"><h4 className="mb-2 flex items-center gap-2 text-lg font-medium text-green-800"><span>ⓘ</span>{t("Travel Tip")}</h4><p className="text-sm leading-6 text-gray-700">{t(mapIntel?.routeNote)??t("Allow enough time to experience {0} at a relaxed pace.", t(mapSelection.name))}</p></div>
 
                 <div className="overflow-hidden rounded-2xl border-2 border-[#FFD700]/30 bg-white shadow-xl">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 bg-gradient-to-r from-[#0A2342] to-[#1a4a7a] px-5 py-4 text-white">
-                    <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#FFD700]">Satellite location map</p><h4 className="mt-1 text-xl font-medium">{mapSelection.name}, Sri Lanka</h4></div>
-                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white/80">⌖ Live location</span>
+                    <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#FFD700]">{t("Satellite location map")}</p><h4 className="mt-1 text-xl font-medium">{t("{0}, Sri Lanka", t(mapSelection.name))}</h4></div>
+                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white/80">{t("⌖ Live location")}</span>
                   </div>
                   <div className="relative h-72 bg-[#dce9e4] sm:h-[22rem]">
-                    <iframe key={`guide-map-${mapSelection.name}`} src={googleMapUrl} title={`Satellite map of ${mapSelection.name}, Sri Lanka`} className="absolute inset-0 h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
-                    <div className="pointer-events-none absolute bottom-4 left-4 rounded-full border border-white/30 bg-[#041f1d]/75 px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-white shadow-lg backdrop-blur-xl">Satellite view · {mapSelection.name}</div>
+                    <iframe key={`guide-map-${mapSelection.name}`} src={googleMapUrl} title={t("Satellite map of {0}, Sri Lanka", t(mapSelection.name))} className="absolute inset-0 h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
+                    <div className="pointer-events-none absolute bottom-4 left-4 rounded-full border border-white/30 bg-[#041f1d]/75 px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-white shadow-lg backdrop-blur-xl">{t("Satellite view ·")}{" "}{t(mapSelection.name)}</div>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 pt-5"><p className="text-sm text-gray-500">Best for <strong className="text-gray-700">{mapIntel?.bestFor??smartTrip.mood}</strong></p><button type="button" onClick={openSmartDestination} className="rounded-lg bg-[#FFD700] px-6 py-3 font-semibold text-[#0A2342] shadow-lg transition hover:bg-[#FFA500]">Explore {mapSelection.name} →</button></div>
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 pt-5"><p className="text-sm text-gray-500">{t("Best for")}{" "}<strong className="text-gray-700">{t(mapIntel?.bestFor)??t(smartTrip.mood)}</strong></p><button type="button" onClick={openSmartDestination} className="rounded-lg bg-[#FFD700] px-6 py-3 font-semibold text-[#0A2342] shadow-lg transition hover:bg-[#FFA500]">{t("Explore")}{" "}{t(mapSelection.name)} →</button></div>
               </div>
             </article>
           </div>
@@ -1502,15 +1510,15 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
                 <div className="mb-5 flex items-center justify-between gap-4">
                   <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] text-[#a5f3cf]">
                     <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#62e9ad] opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#62e9ad]" /></span>
-                    Island intelligence
+                    {t("Island intelligence")}
                   </p>
-                  <span className="rounded-full border border-[#7af0bd]/20 bg-[#7af0bd]/10 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.16em] text-[#b9ffd5]">Live explorer</span>
+                  <span className="rounded-full border border-[#7af0bd]/20 bg-[#7af0bd]/10 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.16em] text-[#b9ffd5]">{t("Live explorer")}</span>
                 </div>
                 <h2 className="font-['Instrument_Serif'] text-[clamp(3rem,4.4vw,5rem)] font-normal leading-[.86] tracking-[-0.045em]">
-                  Find your next<br /><em className="bg-gradient-to-r from-[#baffdc] via-[#8eeec9] to-[#8ecfff] bg-clip-text text-transparent">unforgettable place.</em>
+                  {t("Find your next")}<br /><em className="bg-gradient-to-r from-[#baffdc] via-[#8eeec9] to-[#8ecfff] bg-clip-text text-transparent">{t("unforgettable place.")}</em>
                 </h2>
                 <div className="mt-5 flex items-center gap-3">
-                  <span className="text-[9px] font-bold uppercase tracking-[.2em] text-white/35">Explore</span>
+                  <span className="text-[9px] font-bold uppercase tracking-[.2em] text-white/35">{t("Explore")}</span>
                   <span className="h-px flex-1 bg-white/10"><span className="block h-px bg-gradient-to-r from-[#7af0bd] to-transparent" style={{ width: `${((mapSelectionIndex + 1) / guideDestinations.length) * 100}%` }} /></span>
                   <span className="text-[10px] font-semibold tabular-nums text-white/60">{String(mapSelectionIndex + 1).padStart(2, "0")} / {String(guideDestinations.length).padStart(2, "0")}</span>
                 </div>
@@ -1521,25 +1529,25 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,26,24,.04),rgba(3,26,24,.94))]" />
                 <div className="relative flex min-h-[13.5rem] flex-col justify-between p-5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="w-fit rounded-full border border-white/20 bg-black/20 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-xl">Smart pick</span>
-                    <span className="rounded-full border border-white/15 bg-black/20 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[.16em] text-[#b9ffd5] backdrop-blur-xl">{smartTrip.mood}</span>
+                    <span className="w-fit rounded-full border border-white/20 bg-black/20 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-xl">{t("Smart pick")}</span>
+                    <span className="rounded-full border border-white/15 bg-black/20 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[.16em] text-[#b9ffd5] backdrop-blur-xl">{t(smartTrip.mood)}</span>
                   </div>
                   <div>
-                    <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-[#a9f1d0]">{getCategory(mapSelection)} · Selected scene</p>
-                    <h3 className="font-['Instrument_Serif'] text-4xl leading-none">{mapSelection.name}</h3>
-                    <p className="mt-2 line-clamp-1 text-xs text-white/62">{mapSelection.tag} · {mapSelection.type}</p>
+                    <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-[#a9f1d0]">{t(getCategory(mapSelection))}{" "}{t("· Selected scene")}</p>
+                    <h3 className="font-['Instrument_Serif'] text-4xl leading-none">{t(mapSelection.name)}</h3>
+                    <p className="mt-2 line-clamp-1 text-xs text-white/62">{t(mapSelection.tag)} · {t(mapSelection.type)}</p>
                     <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/12 pt-3">
-                      <div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-white/35">From Colombo</span><strong className="mt-1 block text-xs text-white/90">{smartTrip.distance}</strong></div>
-                      <div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-white/35">Drive</span><strong className="mt-1 block text-xs text-white/90">{smartTrip.drive}</strong></div>
-                      <div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-white/35">Travel style</span><strong className="mt-1 block truncate text-xs text-white/90">Private</strong></div>
+                      <div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-white/35">{t("From Colombo")}</span><strong className="mt-1 block text-xs text-white/90">{t(smartTrip.distance)}</strong></div>
+                      <div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-white/35">{t("Drive")}</span><strong className="mt-1 block text-xs text-white/90">{t(smartTrip.drive)}</strong></div>
+                      <div><span className="block text-[8px] font-bold uppercase tracking-[.15em] text-white/35">{t("Travel style")}</span><strong className="mt-1 block truncate text-xs text-white/90">{t("Private")}</strong></div>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div className="flex items-center justify-between px-5 pb-1 pt-5">
-                <p className="text-[9px] font-bold uppercase tracking-[.22em] text-white/45">Recommended places</p>
-                <span className="text-[9px] font-semibold text-white/30">Tap to explore</span>
+                <p className="text-[9px] font-bold uppercase tracking-[.22em] text-white/45">{t("Recommended places")}</p>
+                <span className="text-[9px] font-semibold text-white/30">{t("Tap to explore")}</span>
               </div>
               <div className="destination-map-list flex-1 overflow-y-auto p-3">
                 {guideDestinations.map((destination, index) => {
@@ -1558,11 +1566,11 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
                         <span className="absolute inset-0 bg-black/10" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className={`block text-[8px] font-bold uppercase tracking-[0.16em] ${isActive ? "text-[#07856f]" : "text-white/40"}`}>{String(index + 1).padStart(2, "0")} · {getCategory(destination)}</span>
-                        <strong className="mt-1 block truncate text-sm font-semibold">{destination.name}</strong>
-                        <small className={`block truncate text-[11px] ${isActive ? "text-[#55736b]" : "text-white/45"}`}>{destination.type}</small>
+                        <span className={`block text-[8px] font-bold uppercase tracking-[0.16em] ${isActive ? "text-[#07856f]" : "text-white/40"}`}>{String(index + 1).padStart(2, "0")} · {t(getCategory(destination))}</span>
+                        <strong className="mt-1 block truncate text-sm font-semibold">{t(destination.name)}</strong>
+                        <small className={`block truncate text-[11px] ${isActive ? "text-[#55736b]" : "text-white/45"}`}>{t(destination.type)}</small>
                       </span>
-                      <span className={`transition group-hover:translate-x-1 ${isActive ? "rounded-full bg-[#dff7e8] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-[#07856f]" : "text-lg text-white/30"}`}>{isActive ? "Viewing" : "→"}</span>
+                      <span className={`transition group-hover:translate-x-1 ${isActive ? "rounded-full bg-[#dff7e8] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-[#07856f]" : "text-lg text-white/30"}`}>{isActive ? t("Viewing") : "→"}</span>
                     </button>
                   )
                 })}
@@ -1573,7 +1581,7 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
               <iframe
                 key={mapSelection.name}
                 src={googleMapUrl}
-                title={`Google satellite map of ${mapSelection.name}`}
+                title={t("Google satellite map of {0}", t(mapSelection.name))}
                 className="absolute inset-0 h-full w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -1582,28 +1590,28 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
               <div className="pointer-events-none absolute inset-x-5 top-5 flex items-center justify-between gap-4 sm:inset-x-6">
                 <div className="flex items-center gap-3 rounded-full border border-white/25 bg-[#041f1d]/72 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-[0_12px_30px_rgba(0,0,0,.22)] backdrop-blur-2xl">
                   <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#8ff0aa] opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#8ff0aa]" /></span>
-                  Satellite intelligence
+                  {t("Satellite intelligence")}
                 </div>
                 <div className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#041f1d]/60 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/60 backdrop-blur-2xl sm:flex">
-                  <span>{getCategory(mapSelection)}</span><span className="h-1 w-1 rounded-full bg-[#6ee7b7]" /><span>Sri Lanka</span>
+                  <span>{t(getCategory(mapSelection))}</span><span className="h-1 w-1 rounded-full bg-[#6ee7b7]" /><span>{t("Sri Lanka")}</span>
                 </div>
               </div>
               <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(1,18,17,.12)_0%,transparent_28%,transparent_60%,rgba(1,18,17,.5)_100%)]" />
               <div className="pointer-events-auto absolute inset-x-4 bottom-4 overflow-hidden rounded-[1.5rem] border border-white/18 bg-[#031c1a]/72 p-5 shadow-[0_24px_65px_rgba(0,0,0,.4)] backdrop-blur-2xl sm:inset-x-6 sm:bottom-6 sm:p-6">
                 <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
                   <div>
-                    <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.22em] text-[#a7e7c3]">Smart destination · {getCategory(mapSelection)}</p>
-                    <h3 className="font-['Instrument_Serif'] text-5xl leading-none sm:text-6xl">{mapSelection.name}</h3>
-                    <p className="mt-2 text-xs text-white/55 sm:text-sm">{mapSelection.tag} · {mapSelection.type}</p>
+                    <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.22em] text-[#a7e7c3]">{t("Smart destination ·")}{" "}{t(getCategory(mapSelection))}</p>
+                    <h3 className="font-['Instrument_Serif'] text-5xl leading-none sm:text-6xl">{t(mapSelection.name)}</h3>
+                    <p className="mt-2 text-xs text-white/55 sm:text-sm">{t(mapSelection.tag)} · {t(mapSelection.type)}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <div className="mr-2 hidden gap-5 border-r border-white/12 pr-5 md:flex">
-                      <div><span className="block text-[8px] font-bold uppercase tracking-[.16em] text-white/35">Distance</span><strong className="mt-1 block text-sm">{smartTrip.distance}</strong></div>
-                      <div><span className="block text-[8px] font-bold uppercase tracking-[.16em] text-white/35">Drive</span><strong className="mt-1 block text-sm">{smartTrip.drive}</strong></div>
+                      <div><span className="block text-[8px] font-bold uppercase tracking-[.16em] text-white/35">{t("Distance")}</span><strong className="mt-1 block text-sm">{t(smartTrip.distance)}</strong></div>
+                      <div><span className="block text-[8px] font-bold uppercase tracking-[.16em] text-white/35">{t("Drive")}</span><strong className="mt-1 block text-sm">{t(smartTrip.drive)}</strong></div>
                     </div>
-                    <button type="button" onClick={() => selectRelativeDestination(-1)} aria-label="Previous destination" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[.07] text-white transition hover:bg-white hover:text-[#063e34]">←</button>
-                    <button type="button" onClick={() => selectRelativeDestination(1)} aria-label="Next destination" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[.07] text-white transition hover:bg-white hover:text-[#063e34]">→</button>
-                    <button type="button" onClick={openSmartDestination} className="ml-1 flex h-11 items-center gap-3 rounded-full bg-[#b9ffd5] px-5 text-[10px] font-bold uppercase tracking-[.16em] text-[#063e34] transition hover:-translate-y-0.5 hover:bg-white">Open travel guide <span>↗</span></button>
+                    <button type="button" onClick={() => selectRelativeDestination(-1)} aria-label={t("Previous destination")} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[.07] text-white transition hover:bg-white hover:text-[#063e34]">←</button>
+                    <button type="button" onClick={() => selectRelativeDestination(1)} aria-label={t("Next destination")} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[.07] text-white transition hover:bg-white hover:text-[#063e34]">→</button>
+                    <button type="button" onClick={openSmartDestination} className="ml-1 flex h-11 items-center gap-3 rounded-full bg-[#b9ffd5] px-5 text-[10px] font-bold uppercase tracking-[.16em] text-[#063e34] transition hover:-translate-y-0.5 hover:bg-white">{t("Open travel guide")}{" "}<span>↗</span></button>
                   </div>
                 </div>
               </div>
@@ -1642,31 +1650,31 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
           <div className="transport-showcase-road" aria-hidden="true"><div className="transport-road-lines"><i /><i /><i /><i /><i /></div></div>
 
           <div className="transport-showcase-copy">
-            <p className="transport-showcase-eyebrow"><i aria-hidden="true" /> Smart destination ride</p>
-            <h2 id="destination-smart-ride-title">Plan your tour.<br /><em>With us.</em></h2>
+            <p className="transport-showcase-eyebrow"><i aria-hidden="true" />{" "}{t("Smart destination ride")}</p>
+            <h2 id="destination-smart-ride-title">{t("Plan your tour.")}<br /><em>{t("With us.")}</em></h2>
             <p className="transport-showcase-description">
-              Meet your private Suzuki Every—air-conditioned, locally driven, and ready to turn the road to {mapSelection.name} into part of the story.
+              {t("Meet your private Suzuki Every—air-conditioned, locally driven, and ready to turn the road to")}{" "}{t(mapSelection.name)}{" "}{t("into part of the story.")}
             </p>
-            <div className="smart-route-chips" aria-label="Choose a smart route">
+            <div className="smart-route-chips" aria-label={t("Choose a smart route")}>
               {guideDestinations.filter((destination) => SMART_TRIP_FACTS[destination.name]).slice(0, 5).map((destination) => (
                 <button type="button" key={destination.name} className={destination.name === mapSelection.name ? "is-active" : ""} onClick={() => setMapSelectionName(destination.name)}>
-                  {destination.name}
+                  {t(destination.name)}
                 </button>
               ))}
             </div>
-            <div className="transport-showcase-route" aria-label={`Example route from Colombo to ${mapSelection.name}`}>
-              <span><b>01</b> Colombo</span><i><strong /></i><span><b>02</b> {mapSelection.name}</span>
+            <div className="transport-showcase-route" aria-label={t("Example route from Colombo to {0}", t(mapSelection.name))}>
+              <span><b>01</b>{" "}{t("Colombo")}</span><i><strong /></i><span><b>02</b> {t(mapSelection.name)}</span>
             </div>
             <button type="button" className="transport-showcase-cta" onClick={openSmartDestination}>
-              Explore {mapSelection.name} <span aria-hidden="true">↗</span>
+              {t("Explore")}{" "}{t(mapSelection.name)} <span aria-hidden="true">↗</span>
             </button>
           </div>
 
-          <div className="transport-vehicle-stage" aria-label="Animated white Suzuki Every van">
+          <div className="transport-vehicle-stage" aria-label={t("Animated white Suzuki Every van")}>
             <div className="transport-vehicle-shadow" aria-hidden="true" />
             <div className="transport-vehicle-bob">
               <div className="transport-vehicle-asset">
-                <img src="/suzuki-every-3d-cutout.png" alt="White Suzuki Every compact travel van" loading="lazy" />
+                <img src="/suzuki-every-3d-cutout.png" alt={t("White Suzuki Every compact travel van")} loading="lazy" />
                 <span className="transport-vehicle-wheel transport-vehicle-wheel-front" aria-hidden="true"><i /></span>
                 <span className="transport-vehicle-wheel transport-vehicle-wheel-rear" aria-hidden="true"><i /></span>
               </div>
@@ -1676,12 +1684,12 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
             <span className="transport-vehicle-speed transport-vehicle-speed-three" aria-hidden="true" />
           </div>
 
-          <div className="transport-showcase-specs" aria-label="Smart route information">
-            <span><i>{smartTrip.distance}</i><b>Distance</b></span>
-            <span><i>{smartTrip.drive}</i><b>Drive</b></span>
-            <span><i>AC</i><b>{smartTrip.mood}</b></span>
+          <div className="transport-showcase-specs" aria-label={t("Smart route information")}>
+            <span><i>{t(smartTrip.distance)}</i><b>{t("Distance")}</b></span>
+            <span><i>{t(smartTrip.drive)}</i><b>{t("Drive")}</b></span>
+            <span><i>{t("AC")}</i><b>{t(smartTrip.mood)}</b></span>
           </div>
-          <div className="transport-showcase-status"><i aria-hidden="true" /> Live route · {mapSelection.name}</div>
+          <div className="transport-showcase-status"><i aria-hidden="true" />{" "}{t("Live route ·")}{" "}{t(mapSelection.name)}</div>
           <div className="transport-showcase-glare" aria-hidden="true" />
         </div>
       </section>
@@ -1689,14 +1697,14 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
       <section id="destination-gallery" className="relative z-10 mx-auto max-w-[1600px] scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <header className="mb-12 grid gap-8 lg:grid-cols-[1fr_23rem] lg:items-end">
           <div>
-            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-[#07856f]"><span className="h-px w-10 bg-[#07856f]/45" /> Curated island gallery</p>
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-[#07856f]"><span className="h-px w-10 bg-[#07856f]/45" />{" "}{t("Curated island gallery")}</p>
             <h2 className="max-w-3xl font-['Instrument_Serif'] text-[clamp(3rem,6vw,6rem)] font-normal leading-[.88] tracking-[-0.035em]">
-              Go where the island <em className="text-[#07856f]">moves you.</em>
+              {t("Go where the island")}{" "}<em className="text-[#07856f]">{t("moves you.")}</em>
             </h2>
           </div>
           <div className="border-l border-[#0a5b49]/20 pl-5">
-            <p className="text-sm leading-6 text-[#47675f]">Browse the gallery and open any destination for its best season, signature experiences and nearby places worth adding to your route.</p>
-            <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#07856f]">Select a photograph to explore ↗</p>
+            <p className="text-sm leading-6 text-[#47675f]">{t("Browse the gallery and open any destination for its best season, signature experiences and nearby places worth adding to your route.")}</p>
+            <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#07856f]">{t("Select a photograph to explore ↗")}</p>
           </div>
         </header>
 
@@ -1708,9 +1716,9 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
             ["5", "Travel moods", "Find your rhythm"],
           ].map(([value, label, note]) => (
             <div key={label} className="group rounded-[1.35rem] border border-[#0a5b49]/10 bg-white/65 p-4 shadow-[0_10px_35px_rgba(8,61,50,.05)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white sm:p-5">
-              <div className="flex items-start justify-between gap-3"><strong className="font-['Instrument_Serif'] text-4xl font-normal leading-none text-[#0a5b49] sm:text-5xl">{value}</strong><span className="mt-1 h-2 w-2 rounded-full bg-[#ef956c] ring-4 ring-[#ef956c]/12" /></div>
-              <p className="mt-3 text-[10px] font-bold uppercase tracking-[.16em] text-[#204f44]">{label}</p>
-              <p className="mt-1 text-[10px] text-[#71877f]">{note}</p>
+              <div className="flex items-start justify-between gap-3"><strong className="font-['Instrument_Serif'] text-4xl font-normal leading-none text-[#0a5b49] sm:text-5xl">{t(value)}</strong><span className="mt-1 h-2 w-2 rounded-full bg-[#ef956c] ring-4 ring-[#ef956c]/12" /></div>
+              <p className="mt-3 text-[10px] font-bold uppercase tracking-[.16em] text-[#204f44]">{t(label)}</p>
+              <p className="mt-1 text-[10px] text-[#71877f]">{t(note)}</p>
             </div>
           ))}
         </div>
@@ -1719,14 +1727,14 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
           <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
             <label className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl bg-white px-4 py-3 text-[#55736b] shadow-sm">
               <SearchIcon />
-              <span className="sr-only">Search destinations</span>
-              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search a place, mood or landscape..." className="w-full bg-transparent text-sm text-[#083d32] outline-none placeholder:text-[#708a83]" />
-              {query && <button type="button" onClick={() => setQuery("")} className="text-xs font-bold">✕</button>}
+              <span className="sr-only">{t("Search destinations")}</span>
+              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("Search a place, mood or landscape...")} className="w-full bg-transparent text-sm text-[#083d32] outline-none placeholder:text-[#708a83]" />
+              {query && <button type="button" onClick={() => setQuery("")} className="text-xs font-bold" aria-label={t("Clear search")}>✕</button>}
             </label>
-            <div className="flex gap-1 overflow-x-auto p-1" aria-label="Filter destinations">
+            <div className="flex gap-1 overflow-x-auto p-1" aria-label={t("Filter destinations")}>
               {FILTERS.map((filter) => (
                 <button type="button" key={filter} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter} className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-semibold transition ${activeFilter === filter ? "bg-[#074d3f] text-white shadow-lg" : "text-[#4f6e65] hover:bg-[#e5f1e8]"}`}>
-                  {filter}
+                  {t(filter)}
                 </button>
               ))}
             </div>
@@ -1734,7 +1742,7 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
         </div>
 
         <div className="mb-6 flex items-center justify-between">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#668078]">{String(filteredDestinations.length).padStart(2, "0")} places in the gallery</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#668078]">{String(filteredDestinations.length).padStart(2, "0")}{" "}{t("places in the gallery")}</p>
           <span className="ml-5 h-px flex-1 bg-[#0a5b49]/10" />
         </div>
 
@@ -1745,35 +1753,35 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
               const guide = GUIDE_ADDITIONS[destination.name]?.guide ?? DESTINATION_GUIDES[category]
               const intelligence = PLACE_INTELLIGENCE[destination.name]
               return (
-                <button type="button" key={destination.name} onClick={() => setSelected(destination)} aria-label={`Open full guide to ${destination.name}`} className="group flex min-h-[37rem] w-full flex-col overflow-hidden rounded-[1.8rem] border border-[#0a5b49]/10 bg-white text-left shadow-[0_16px_45px_rgba(8,61,50,.07)] outline-none ring-[#ff9a6c] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_70px_rgba(8,61,50,.14)] focus-visible:ring-4">
+                <button type="button" key={destination.name} onClick={() => setSelected(destination)} aria-label={t("Open full guide to {0}", t(destination.name))} className="group flex min-h-[37rem] w-full flex-col overflow-hidden rounded-[1.8rem] border border-[#0a5b49]/10 bg-white text-left shadow-[0_16px_45px_rgba(8,61,50,.07)] outline-none ring-[#ff9a6c] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_70px_rgba(8,61,50,.14)] focus-visible:ring-4">
                   <div className="relative h-72 w-full shrink-0 overflow-hidden bg-[#16483e]">
                     <DestinationPhoto src={destination.img} className="absolute inset-0 h-full! w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105" />
                     <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,35,29,.02),rgba(3,35,29,.58))]" />
                     <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5">
-                      <span className="rounded-full border border-white/35 bg-[#062f28]/25 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-xl">{destination.tag}</span>
+                      <span className="rounded-full border border-white/35 bg-[#062f28]/25 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-xl">{t(destination.tag)}</span>
                       <span className="font-['Instrument_Serif'] text-2xl text-white/80">{String(index + 1).padStart(2, "0")}</span>
                     </div>
                     <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 text-[9px] font-bold uppercase tracking-[.16em] text-white/75">
-                      <span>{intelligence?.district ?? "Sri Lanka"} district</span><span className="rounded-full border border-white/20 bg-black/15 px-2.5 py-1 backdrop-blur-lg">{category}</span>
+                      <span>{t(intelligence?.district) ?? t("Sri Lanka")}{" "}{t("district")}</span><span className="rounded-full border border-white/20 bg-black/15 px-2.5 py-1 backdrop-blur-lg">{t(category)}</span>
                     </div>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <div className="mb-4 flex items-center gap-3 text-[9px] font-bold uppercase tracking-[0.18em] text-[#07856f]"><span className="h-px w-8 bg-[#07856f]/40" /> {intelligence?.bestFor ?? destination.type}</div>
-                      <h3 className="font-['Instrument_Serif'] text-[clamp(2.7rem,3.2vw,3.8rem)] font-normal leading-[.84] tracking-[-.04em] text-[#103f35]">{destination.name}</h3>
-                      <p className="mt-4 line-clamp-2 text-sm leading-6 text-[#60766f]">{intelligence?.routeNote ?? guide.intro}</p>
+                      <div className="mb-4 flex items-center gap-3 text-[9px] font-bold uppercase tracking-[0.18em] text-[#07856f]"><span className="h-px w-8 bg-[#07856f]/40" /> {t(intelligence?.bestFor) ?? t(destination.type)}</div>
+                      <h3 className="font-['Instrument_Serif'] text-[clamp(2.7rem,3.2vw,3.8rem)] font-normal leading-[.84] tracking-[-.04em] text-[#103f35]">{t(destination.name)}</h3>
+                      <p className="mt-4 line-clamp-2 text-sm leading-6 text-[#60766f]">{t(intelligence?.routeNote) ?? t(guide.intro)}</p>
 
                       <div className="mt-5">
-                        <p className="mb-2 text-[8px] font-bold uppercase tracking-[.18em] text-[#80948d]">Explore nearby</p>
+                        <p className="mb-2 text-[8px] font-bold uppercase tracking-[.18em] text-[#80948d]">{t("Explore nearby")}</p>
                         <div className="flex flex-wrap gap-1.5">
-                          {intelligence?.nearby.slice(0, 3).map((place) => <span key={place} className="rounded-full bg-[#eaf2eb] px-2.5 py-1 text-[9px] font-semibold text-[#46675e]">{place}</span>)}
+                          {intelligence?.nearby.slice(0, 3).map((place) => <span key={place} className="rounded-full bg-[#eaf2eb] px-2.5 py-1 text-[9px] font-semibold text-[#46675e]">{t(place)}</span>)}
                           {intelligence && <span className="rounded-full bg-[#0a5b49] px-2.5 py-1 text-[9px] font-bold text-white">+{intelligence.nearby.length}</span>}
                         </div>
                       </div>
                     </div>
                     <div className="mt-6 flex items-center justify-between gap-5 border-t border-[#0a5b49]/10 pt-4">
-                      <div className="flex gap-4 text-[8px] font-bold uppercase tracking-[.13em] text-[#7a8d86]"><span>Best · {guide.bestTime}</span><span>Stay · {guide.stay}</span></div>
+                      <div className="flex gap-4 text-[8px] font-bold uppercase tracking-[.13em] text-[#7a8d86]"><span>{t("Best ·")}{" "}{t(guide.bestTime)}</span><span>{t("Stay ·")}{" "}{t(guide.stay)}</span></div>
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0a5b49] text-white shadow-lg transition duration-300 group-hover:rotate-45 group-hover:bg-[#ef956c] group-hover:text-[#123f35]">↗</span>
                     </div>
                   </div>
@@ -1784,9 +1792,9 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
         ) : (
           <div className="rounded-[2rem] border border-dashed border-[#0a5b49]/25 px-6 py-24 text-center">
             <span className="mb-5 block text-4xl">⌁</span>
-            <h3 className="font-['Instrument_Serif'] text-4xl">No places found</h3>
-            <p className="mt-3 text-sm text-[#638078]">Try a different search or explore all destinations.</p>
-            <button type="button" onClick={() => { setQuery(""); setActiveFilter("All") }} className="mt-6 rounded-full bg-[#074d3f] px-5 py-2.5 text-xs font-bold text-white">Show all places</button>
+            <h3 className="font-['Instrument_Serif'] text-4xl">{t("No places found")}</h3>
+            <p className="mt-3 text-sm text-[#638078]">{t("Try a different search or explore all destinations.")}</p>
+            <button type="button" onClick={() => { setQuery(""); setActiveFilter("All") }} className="mt-6 rounded-full bg-[#074d3f] px-5 py-2.5 text-xs font-bold text-white">{t("Show all places")}</button>
           </div>
         )}
       </section>
@@ -1796,95 +1804,95 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#69d790]/20 blur-3xl" />
           <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-[#9fe2b3]">Need a human compass?</p>
-              <h2 className="max-w-3xl font-['Instrument_Serif'] text-[clamp(3rem,6vw,5.5rem)] font-normal leading-[.9]">Let the island surprise you.</h2>
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-[#9fe2b3]">{t("Need a human compass?")}</p>
+              <h2 className="max-w-3xl font-['Instrument_Serif'] text-[clamp(3rem,6vw,5.5rem)] font-normal leading-[.9]">{t("Let the island surprise you.")}</h2>
             </div>
-            <button type="button" onClick={onBack} className="w-fit rounded-full bg-white px-6 py-3 text-sm font-bold text-[#064e3b] transition hover:-translate-y-1">Plan my journey ↗</button>
+            <button type="button" onClick={onBack} className="w-fit rounded-full bg-white px-6 py-3 text-sm font-bold text-[#064e3b] transition hover:-translate-y-1">{t("Plan my journey ↗")}</button>
           </div>
         </div>
       </section>
 
       {selected && (
-        <div className="fixed inset-x-0 bottom-0 top-[4.1rem] z-[80] flex items-center justify-center overflow-hidden bg-[#031d19]/86 p-2 backdrop-blur-md sm:p-4 lg:p-5" role="dialog" aria-modal="true" aria-label={`${selected.name} destination guide`} onMouseDown={(event) => { if (event.currentTarget === event.target) setSelected(null) }}>
+        <div className="fixed inset-x-0 bottom-0 top-[4.1rem] z-[80] flex items-center justify-center overflow-hidden bg-[#031d19]/86 p-2 backdrop-blur-md sm:p-4 lg:p-5" role="dialog" aria-modal="true" aria-label={t("{0} destination guide", t(selected.name))} onMouseDown={(event) => { if (event.currentTarget === event.target) setSelected(null) }}>
           <article key={selected.name} className="relative max-h-full w-full max-w-6xl overflow-y-auto overscroll-contain rounded-[1.5rem] bg-[#f4f6ef] shadow-[0_40px_120px_rgba(0,0,0,.45)] sm:rounded-[2rem] lg:h-[min(82dvh,48rem)] lg:overflow-hidden lg:rounded-[2.25rem]">
-            <button type="button" onClick={() => setSelected(null)} className="absolute right-4 top-4 z-20 grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-white/92 text-[#063e34] shadow-xl transition hover:rotate-90 sm:right-6 sm:top-6" aria-label="Close destination guide">✕</button>
+            <button type="button" onClick={() => setSelected(null)} className="absolute right-4 top-4 z-20 grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-white/92 text-[#063e34] shadow-xl transition hover:rotate-90 sm:right-6 sm:top-6" aria-label={t("Close destination guide")}>✕</button>
 
             <div className="grid lg:h-full lg:grid-cols-[.94fr_1.06fr]">
               <div className="relative min-h-[20rem] overflow-hidden bg-[#123f35] sm:min-h-[25rem] lg:min-h-0">
-                <DestinationPhoto src={selected.img} alt={`Landscape around ${selected.name}`} className="absolute inset-0 h-full! w-full object-cover" loading="eager" />
+                <DestinationPhoto src={selected.img} alt={t("Landscape around {0}", t(selected.name))} className="absolute inset-0 h-full! w-full object-cover" loading="eager" />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,28,24,.12)_20%,rgba(3,28,24,.34)_55%,rgba(3,28,24,.92)_100%)]" />
                 <div className="absolute left-6 top-6 flex items-center gap-2 sm:left-8 sm:top-8">
-                  <span className="rounded-full border border-white/30 bg-black/15 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-xl">{selected.tag}</span>
-                  <span className="rounded-full border border-white/20 bg-black/15 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/75 backdrop-blur-xl">Sri Lanka</span>
+                  <span className="rounded-full border border-white/30 bg-black/15 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-xl">{t(selected.tag)}</span>
+                  <span className="rounded-full border border-white/20 bg-black/15 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/75 backdrop-blur-xl">{t("Sri Lanka")}</span>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-10 lg:p-12">
-                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.25em] text-[#b4f3d0]">{selectedCategory} · {selected.type}</p>
-                  <h2 className="break-words font-['Instrument_Serif'] text-[clamp(3.4rem,6vw,6.25rem)] leading-[.8] tracking-[-.045em]">{selected.name}</h2>
+                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.25em] text-[#b4f3d0]">{t(selectedCategory)} · {t(selected.type)}</p>
+                  <h2 className="break-words font-['Instrument_Serif'] text-[clamp(3.4rem,6vw,6.25rem)] leading-[.8] tracking-[-.045em]">{t(selected.name)}</h2>
                   <div className="mt-7 flex items-center gap-4 border-t border-white/20 pt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65">
-                    <span>Island destination guide</span><span className="h-1 w-1 rounded-full bg-[#9cebc8]" /><span>Curated locally</span>
+                    <span>{t("Island destination guide")}</span><span className="h-1 w-1 rounded-full bg-[#9cebc8]" /><span>{t("Curated locally")}</span>
                   </div>
                 </div>
               </div>
 
               <div className="p-6 sm:p-9 lg:h-full lg:overflow-y-auto lg:p-10 xl:p-12">
                 <div className="mb-8 flex items-center justify-between gap-5 border-b border-[#0a5b49]/12 pb-5">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#07856f]">Everything to know</p>
-                  <span className="text-[10px] font-semibold text-[#758a83]">01 / Destination</span>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#07856f]">{t("Everything to know")}</p>
+                  <span className="text-[10px] font-semibold text-[#758a83]">{t("01 / Destination")}</span>
                 </div>
 
-                <p className="font-['Instrument_Serif'] text-3xl leading-[1.08] tracking-[-.02em] text-[#123f35] sm:text-4xl">{selectedGuide?.intro}</p>
-                <p className="mt-5 text-sm leading-7 text-[#5a716a]">{selectedIntel?.routeNote ?? `Known for ${selected.tag.toLowerCase()}, ${selected.name} brings together beautiful scenery, local character and memorable island experiences.`} Give yourself time to explore beyond the main viewpoint.</p>
+                <p className="font-['Instrument_Serif'] text-3xl leading-[1.08] tracking-[-.02em] text-[#123f35] sm:text-4xl">{t(selectedGuide?.intro)}</p>
+                <p className="mt-5 text-sm leading-7 text-[#5a716a]">{t(selectedIntel?.routeNote) ?? t("Known for {0}, {1} brings together beautiful scenery, local character and memorable island experiences.", t(selected.tag).toLowerCase(), t(selected.name))}{" "}{t("Give yourself time to explore beyond the main viewpoint.")}</p>
 
                 <div className="my-8 grid grid-cols-3 gap-2 sm:gap-3">
                   {[["Experience", selected.type], ["Best time", selectedGuide?.bestTime ?? "Year round"], ["Ideal stay", selectedGuide?.stay ?? "2 — 3 days"]].map(([label, value]) => (
-                    <div key={label} className="rounded-[1.25rem] border border-[#0a5b49]/8 bg-white p-3.5 shadow-sm sm:p-4"><span className="block text-[8px] font-bold uppercase tracking-[.16em] text-[#789087]">{label}</span><strong className="mt-2 block text-xs font-semibold leading-4 text-[#123f35] sm:text-sm">{value}</strong></div>
+                    <div key={label} className="rounded-[1.25rem] border border-[#0a5b49]/8 bg-white p-3.5 shadow-sm sm:p-4"><span className="block text-[8px] font-bold uppercase tracking-[.16em] text-[#789087]">{t(label)}</span><strong className="mt-2 block text-xs font-semibold leading-4 text-[#123f35] sm:text-sm">{t(value)}</strong></div>
                   ))}
                 </div>
 
                 {selectedIntel && (
                   <div className="mb-8 rounded-[1.6rem] border border-[#0a5b49]/10 bg-white p-5 shadow-sm sm:p-6">
                     <div className="flex items-start justify-between gap-5">
-                      <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#07856f]">Smart place cluster</p><h3 className="mt-1 font-['Instrument_Serif'] text-3xl text-[#123f35]">Around {selected.name}</h3></div>
-                      <span className="rounded-full bg-[#e7f2e9] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#0a5b49]">{selectedIntel.district}</span>
+                      <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#07856f]">{t("Smart place cluster")}</p><h3 className="mt-1 font-['Instrument_Serif'] text-3xl text-[#123f35]">{t("Around {0}", t(selected.name))}</h3></div>
+                      <span className="rounded-full bg-[#e7f2e9] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#0a5b49]">{t(selectedIntel.district)}</span>
                     </div>
                     <div className="mt-5 grid gap-2 sm:grid-cols-2">
                       {selectedIntel.nearby.map((place, index) => (
                         <div key={place} className="flex items-center gap-3 rounded-xl bg-[#f2f5ef] px-3.5 py-3">
                           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#0a5b49] text-[8px] font-bold text-white">{String(index + 1).padStart(2, "0")}</span>
-                          <span className="min-w-0 flex-1"><strong className="block truncate text-xs font-semibold text-[#315a50]">{place}</strong><small className="mt-0.5 block text-[8px] font-bold uppercase tracking-[.12em] text-[#789087]">Nearby place</small></span>
+                          <span className="min-w-0 flex-1"><strong className="block truncate text-xs font-semibold text-[#315a50]">{t(place)}</strong><small className="mt-0.5 block text-[8px] font-bold uppercase tracking-[.12em] text-[#789087]">{t("Nearby place")}</small></span>
                         </div>
                       ))}
                     </div>
-                    <button type="button" onClick={() => { setAroundPageDestination(selected); setSelected(null) }} className="mt-5 flex w-full items-center justify-between rounded-full bg-[#0a5b49] px-5 py-3.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#08715d] hover:shadow-lg"><span>More around places details</span><span>Open separate page →</span></button>
+                    <button type="button" onClick={() => { setAroundPageDestination(selected); setSelected(null) }} className="mt-5 flex w-full items-center justify-between rounded-full bg-[#0a5b49] px-5 py-3.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#08715d] hover:shadow-lg"><span>{t("More around places details")}</span><span>{t("Open separate page →")}</span></button>
                   </div>
                 )}
 
                 <div className="rounded-[1.6rem] bg-[#0a493e] p-5 text-white sm:p-6">
-                  <p className="mb-4 text-[9px] font-bold uppercase tracking-[.2em] text-[#9cebc8]">Signature experiences</p>
+                  <p className="mb-4 text-[9px] font-bold uppercase tracking-[.2em] text-[#9cebc8]">{t("Signature experiences")}</p>
                   <div className="grid gap-1">
                     {selectedGuide?.highlights.map((highlight, index) => (
-                      <div key={highlight} className="flex items-center gap-4 border-t border-white/12 py-3 first:border-t-0 first:pt-0 last:pb-0"><span className="text-[9px] font-bold text-[#8be5bb]">0{index + 1}</span><span className="text-sm text-white/82">{highlight}</span></div>
+                      <div key={highlight} className="flex items-center gap-4 border-t border-white/12 py-3 first:border-t-0 first:pt-0 last:pb-0"><span className="text-[9px] font-bold text-[#8be5bb]">0{index + 1}</span><span className="text-sm text-white/82">{t(highlight)}</span></div>
                     ))}
                   </div>
                 </div>
 
                 <div className="mt-9">
                   <div className="mb-4 flex items-end justify-between gap-4">
-                    <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#07856f]">Continue exploring</p><h3 className="mt-1 font-['Instrument_Serif'] text-3xl text-[#123f35]">Beautiful places nearby</h3></div>
-                    <span className="text-xs text-[#758a83]">Select to open</span>
+                    <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#07856f]">{t("Continue exploring")}</p><h3 className="mt-1 font-['Instrument_Serif'] text-3xl text-[#123f35]">{t("Beautiful places nearby")}</h3></div>
+                    <span className="text-xs text-[#758a83]">{t("Select to open")}</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     {relatedDestinations.map((destination) => (
                       <button type="button" key={destination.name} onClick={() => setSelected(destination)} className="group relative min-h-32 overflow-hidden rounded-[1.2rem] bg-[#16483e] text-left text-white">
                         <DestinationPhoto src={destination.img} className="absolute inset-0 h-full! w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                         <span className="absolute inset-0 bg-gradient-to-t from-[#042d26]/90 via-[#042d26]/15 to-transparent" />
-                        <span className="absolute inset-x-0 bottom-0 p-3"><small className="block text-[8px] font-bold uppercase tracking-wider text-white/65">{getCategory(destination)}</small><strong className="mt-0.5 block font-['Instrument_Serif'] text-xl font-normal">{destination.name}</strong></span>
+                        <span className="absolute inset-x-0 bottom-0 p-3"><small className="block text-[8px] font-bold uppercase tracking-wider text-white/65">{t(getCategory(destination))}</small><strong className="mt-0.5 block font-['Instrument_Serif'] text-xl font-normal">{t(destination.name)}</strong></span>
                       </button>
                     ))}
                   </div>
                 </div>
 
-                <button type="button" onClick={onBack} className="mt-8 flex w-full items-center justify-between rounded-full bg-[#ef956c] px-6 py-4 text-sm font-bold text-[#123f35] transition hover:bg-[#f5a47e]"><span>Build a trip around {selected.name}</span><span>↗</span></button>
+                <button type="button" onClick={onBack} className="mt-8 flex w-full items-center justify-between rounded-full bg-[#ef956c] px-6 py-4 text-sm font-bold text-[#123f35] transition hover:bg-[#f5a47e]"><span>{t("Build a trip around")}{" "}{t(selected.name)}</span><span>↗</span></button>
               </div>
             </div>
           </article>
@@ -1892,25 +1900,25 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
       )}
 
       {nearbySelection && nearbyStory && (
-        <div className="fixed inset-0 z-[110] overflow-y-auto bg-[#021713]/88 p-2 backdrop-blur-xl sm:p-5" role="dialog" aria-modal="true" aria-label={`${nearbySelection.place} nearby place details`} onMouseDown={(event) => { if (event.currentTarget === event.target) setNearbySelection(null) }}>
+        <div className="fixed inset-0 z-[110] overflow-y-auto bg-[#021713]/88 p-2 backdrop-blur-xl sm:p-5" role="dialog" aria-modal="true" aria-label={t("{0} nearby place details", t(nearbySelection.place))} onMouseDown={(event) => { if (event.currentTarget === event.target) setNearbySelection(null) }}>
           <article className="relative mx-auto max-w-[1500px] overflow-hidden rounded-[2rem] bg-[#eef2eb] shadow-[0_50px_150px_rgba(0,0,0,.55)] sm:rounded-[2.5rem]">
-            <button type="button" onClick={() => setNearbySelection(null)} className="fixed right-5 top-5 z-30 grid h-12 w-12 place-items-center rounded-full border border-white/50 bg-white/92 text-[#063e34] shadow-xl transition hover:rotate-90 sm:absolute sm:right-7 sm:top-7" aria-label="Close nearby place details">✕</button>
+            <button type="button" onClick={() => setNearbySelection(null)} className="fixed right-5 top-5 z-30 grid h-12 w-12 place-items-center rounded-full border border-white/50 bg-white/92 text-[#063e34] shadow-xl transition hover:rotate-90 sm:absolute sm:right-7 sm:top-7" aria-label={t("Close nearby place details")}>✕</button>
 
             <header className="relative min-h-[62vh] overflow-hidden bg-[#123f35] text-white">
-              <DestinationPhoto src={nearbyHero} alt={`Regional view near ${nearbySelection.place}`} className="absolute inset-0 h-full! w-full object-cover" loading="eager" />
+              <DestinationPhoto src={nearbyHero} alt={t("Regional view near {0}", t(nearbySelection.place))} className="absolute inset-0 h-full! w-full object-cover" loading="eager" />
               <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,27,23,.92)_0%,rgba(2,27,23,.6)_48%,rgba(2,27,23,.15)_80%),linear-gradient(0deg,rgba(2,27,23,.8),transparent_60%)]" />
               <div className="relative flex min-h-[62vh] flex-col justify-between p-6 sm:p-10 lg:p-14">
                 <div className="flex flex-wrap items-center gap-2">
-                  <button type="button" onClick={() => setNearbySelection(null)} className="rounded-full border border-white/25 bg-black/15 px-4 py-2 text-[9px] font-bold uppercase tracking-[.17em] text-white backdrop-blur-xl transition hover:bg-white hover:text-[#063e34]">← Back to {nearbySelection.parent.name}</button>
-                  <span className="rounded-full border border-white/20 bg-black/15 px-4 py-2 text-[9px] font-bold uppercase tracking-[.17em] text-white/75 backdrop-blur-xl">{nearbyStory.kind}</span>
+                  <button type="button" onClick={() => setNearbySelection(null)} className="rounded-full border border-white/25 bg-black/15 px-4 py-2 text-[9px] font-bold uppercase tracking-[.17em] text-white backdrop-blur-xl transition hover:bg-white hover:text-[#063e34]">{t("← Back to {0}", t(nearbySelection.parent.name))}</button>
+                  <span className="rounded-full border border-white/20 bg-black/15 px-4 py-2 text-[9px] font-bold uppercase tracking-[.17em] text-white/75 backdrop-blur-xl">{t(nearbyStory.kind)}</span>
                 </div>
                 <div className="max-w-5xl">
-                  <p className="mb-4 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-[#a9f1d0]"><span className="h-px w-10 bg-[#a9f1d0]/60" /> Nearby discovery · {nearbyParentIntel?.district} District</p>
-                  <h2 className="max-w-5xl font-['Instrument_Serif'] text-[clamp(4.5rem,10vw,10rem)] font-normal leading-[.75] tracking-[-.05em]">{nearbySelection.place}</h2>
+                  <p className="mb-4 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-[#a9f1d0]"><span className="h-px w-10 bg-[#a9f1d0]/60" />{" "}{t("Nearby discovery ·")}{" "}{t("{0} District", t(nearbyParentIntel?.district ?? nearbySelection.parent.name))}</p>
+                  <h2 className="max-w-5xl font-['Instrument_Serif'] text-[clamp(4.5rem,10vw,10rem)] font-normal leading-[.75] tracking-[-.05em]">{t(nearbySelection.place)}</h2>
                   <div className="mt-8 flex flex-wrap gap-2">
-                    <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-semibold backdrop-blur-xl">Near {nearbySelection.parent.name}</span>
-                    <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-semibold backdrop-blur-xl">Best · {nearbyStory.bestMoment}</span>
-                    <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-semibold backdrop-blur-xl">Allow · {nearbyStory.visitTime}</span>
+                    <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-semibold backdrop-blur-xl">{t("Near {0}", t(nearbySelection.parent.name))}</span>
+                    <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-semibold backdrop-blur-xl">{t("Best ·")}{" "}{t(nearbyStory.bestMoment)}</span>
+                    <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-semibold backdrop-blur-xl">{t("Allow ·")}{" "}{t(nearbyStory.visitTime)}</span>
                   </div>
                 </div>
               </div>
@@ -1918,46 +1926,46 @@ export default function DestinationsPage({ destinations: baseDestinations, onBac
 
             <div className="grid lg:grid-cols-[1.05fr_.95fr]">
               <div className="p-6 sm:p-10 lg:p-14">
-                <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#07856f]">Why this place belongs in your route</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#07856f]">{t("Why this place belongs in your route")}</p>
                 <p className="mt-5 font-['Instrument_Serif'] text-3xl leading-[1.08] tracking-[-.02em] text-[#123f35] sm:text-5xl">{nearbyStory.intro}</p>
 
                 <div className="my-9 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {[["Main base", nearbySelection.parent.name], ["Location", `${nearbyParentIntel?.district} District`], ["Visit time", nearbyStory.visitTime]].map(([label, value]) => (
-                    <div key={label} className="rounded-[1.25rem] border border-[#0a5b49]/9 bg-white p-4 shadow-sm"><span className="text-[8px] font-bold uppercase tracking-[.16em] text-[#789087]">{label}</span><strong className="mt-2 block text-sm text-[#123f35]">{value}</strong></div>
+                  {[["Main base", nearbySelection.parent.name], ["Location", t("{0} District", t(nearbyParentIntel?.district ?? nearbySelection.parent.name))], ["Visit time", nearbyStory.visitTime]].map(([label, value]) => (
+                    <div key={label} className="rounded-[1.25rem] border border-[#0a5b49]/9 bg-white p-4 shadow-sm"><span className="text-[8px] font-bold uppercase tracking-[.16em] text-[#789087]">{t(label)}</span><strong className="mt-2 block text-sm text-[#123f35]">{t(value)}</strong></div>
                   ))}
                 </div>
 
                 <div className="rounded-[1.6rem] bg-[#073f35] p-5 text-white sm:p-7">
-                  <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#9cebc8]">What to notice</p>
+                  <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#9cebc8]">{t("What to notice")}</p>
                   <div className="mt-4 grid gap-1">
                     {nearbyStory.highlights.map((highlight, index) => (
-                      <div key={highlight} className="flex items-center gap-4 border-t border-white/12 py-3 first:border-t-0"><span className="grid h-7 w-7 place-items-center rounded-full bg-[#a9f1d0] text-[8px] font-bold text-[#073f35]">0{index + 1}</span><span className="text-sm text-white/82">{highlight}</span></div>
+                      <div key={highlight} className="flex items-center gap-4 border-t border-white/12 py-3 first:border-t-0"><span className="grid h-7 w-7 place-items-center rounded-full bg-[#a9f1d0] text-[8px] font-bold text-[#073f35]">0{index + 1}</span><span className="text-sm text-white/82">{t(highlight)}</span></div>
                     ))}
                   </div>
                 </div>
 
                 <div className="mt-5 rounded-[1.4rem] border border-[#ef956c]/25 bg-[#fff4ed] p-5">
-                  <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#9c5738]">Travel thoughtfully</p>
-                  <p className="mt-2 text-sm leading-6 text-[#6e594e]">{nearbyStory.travelTip}</p>
+                  <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#9c5738]">{t("Travel thoughtfully")}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#6e594e]">{t(nearbyStory.travelTip)}</p>
                 </div>
               </div>
 
               <aside className="bg-[#dfe9df] p-4 sm:p-6 lg:p-8">
                 <div className="overflow-hidden rounded-[1.6rem] border border-[#0a5b49]/10 bg-[#123f35] shadow-lg">
-                  <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 text-white"><div><p className="text-[8px] font-bold uppercase tracking-[.18em] text-[#9cebc8]">Live location</p><strong className="mt-1 block text-sm">{nearbySelection.place}, Sri Lanka</strong></div><span className="grid h-9 w-9 place-items-center rounded-full bg-white/10">⌖</span></div>
+                  <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 text-white"><div><p className="text-[8px] font-bold uppercase tracking-[.18em] text-[#9cebc8]">{t("Live location")}</p><strong className="mt-1 block text-sm">{t("{0}, Sri Lanka", t(nearbySelection.place))}</strong></div><span className="grid h-9 w-9 place-items-center rounded-full bg-white/10">⌖</span></div>
                   <div className="relative min-h-[25rem] bg-[#214d44]">
-                    <iframe src={nearbyMapUrl} title={`Satellite map of ${nearbySelection.place}`} className="absolute inset-0 h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+                    <iframe src={nearbyMapUrl} title={t("Satellite map of {0}", t(nearbySelection.place))} className="absolute inset-0 h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
                   </div>
                 </div>
 
                 <div className="mt-5">
-                  <div className="mb-3 flex items-end justify-between gap-4"><div><p className="text-[8px] font-bold uppercase tracking-[.18em] text-[#07856f]">Regional gallery</p><h3 className="mt-1 font-['Instrument_Serif'] text-3xl text-[#123f35]">See the atmosphere</h3></div><span className="text-[9px] text-[#6d847c]">{nearbyGallery.length} views</span></div>
+                  <div className="mb-3 flex items-end justify-between gap-4"><div><p className="text-[8px] font-bold uppercase tracking-[.18em] text-[#07856f]">{t("Regional gallery")}</p><h3 className="mt-1 font-['Instrument_Serif'] text-3xl text-[#123f35]">{t("See the atmosphere")}</h3></div><span className="text-[9px] text-[#6d847c]">{nearbyGallery.length}{" "}{t("views")}</span></div>
                   <div className="grid grid-cols-2 gap-2">
                     {nearbyGallery.map((destination, index) => (
                       <figure key={`${destination.name}-${index}`} className={`relative overflow-hidden rounded-[1.2rem] bg-[#123f35] ${index === 0 ? "col-span-2 min-h-56" : "min-h-36"}`}>
-                        <DestinationPhoto src={destination.img} alt={`Regional inspiration from ${destination.name}`} className="absolute inset-0 h-full! w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-105" />
+                        <DestinationPhoto src={destination.img} alt={t("Regional inspiration from {0}", t(destination.name))} className="absolute inset-0 h-full! w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-105" />
                         <span className="absolute inset-0 bg-gradient-to-t from-[#03251f]/70 via-transparent to-transparent" />
-                        <figcaption className="absolute inset-x-0 bottom-0 p-4 text-white"><small className="block text-[8px] font-bold uppercase tracking-[.15em] text-white/60">Regional inspiration</small><strong className="mt-1 block font-['Instrument_Serif'] text-2xl font-normal">{destination.name}</strong></figcaption>
+                        <figcaption className="absolute inset-x-0 bottom-0 p-4 text-white"><small className="block text-[8px] font-bold uppercase tracking-[.15em] text-white/60">{t("Regional inspiration")}</small><strong className="mt-1 block font-['Instrument_Serif'] text-2xl font-normal">{t(destination.name)}</strong></figcaption>
                       </figure>
                     ))}
                   </div>

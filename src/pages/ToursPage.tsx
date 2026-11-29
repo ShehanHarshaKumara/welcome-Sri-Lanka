@@ -1,3 +1,4 @@
+import { useLocale } from "../locale"
 import { useEffect, useRef, useState, type KeyboardEvent } from "react"
 import interactiveTourMap from "../assets/sri-lanka-interactive-tour-map.png"
 import toursHeroImage from "../assets/tours-hero-tea-country.jpg"
@@ -41,6 +42,7 @@ const sampleRoute=[
   {day:"5",title:"Mirissa & Return to Colombo",theme:"Beach & Whale Watching",activities:[["05:00","Optional Whale Watching"],["10:30","Mirissa Beach"],["12:30","Seafood Lunch"],["14:00","Galle Fort Visit"],["16:30","Return to Colombo"]],stay:"Departure or optional Colombo stay"},
 ]
 function AboutSriLanka() {
+  const { t } = useLocale()
   const [activeTopic, setActiveTopic] = useState(0)
   const [autoplayPreference, setAutoplayPreference] = useState<boolean | null>(null)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -97,8 +99,8 @@ function AboutSriLanka() {
   return (
     <section id="tour-overview" className="mb-20 scroll-mt-28" aria-labelledby="tour-overview-title">
       <header className="mb-8 text-center sm:mb-12">
-        <h2 id="tour-overview-title" className="mb-4 text-4xl font-medium text-[#0A2342] md:text-5xl">About Sri Lanka</h2>
-        <p className="mx-auto max-w-3xl text-lg text-gray-600">Discover the history, climate, food and location that make this compact island an extraordinary place to tour.</p>
+        <h2 id="tour-overview-title" className="mb-4 text-4xl font-medium text-[#0A2342] md:text-5xl">{t("About Sri Lanka")}</h2>
+        <p className="mx-auto max-w-3xl text-lg text-gray-600">{t("Discover the history, climate, food and location that make this compact island an extraordinary place to tour.")}</p>
       </header>
 
       <div
@@ -113,11 +115,11 @@ function AboutSriLanka() {
             onClick={() => setAutoplayPreference(!autoplayEnabled)}
           >
             <span aria-hidden="true">{autoplayEnabled ? "⏸" : "▶"}</span>
-            {autoplayEnabled ? "Pause slideshow" : "Play slideshow"}
+            {autoplayEnabled ? t("Pause slideshow") : t("Play slideshow")}
           </button>
           <div
             role="tablist"
-            aria-label="About Sri Lanka topics"
+            aria-label={t("About Sri Lanka topics")}
             className="tour-about-topics grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-3"
             onFocusCapture={pauseAutoplay}
           >
@@ -139,7 +141,7 @@ function AboutSriLanka() {
                 onKeyDown={(event) => handleTabKey(event, index)}
               >
                 <span className="tour-about-tab__icon" aria-hidden="true">{icon}</span>
-                <span>{title}</span>
+                <span>{t(title)}</span>
               </button>
             ))}
           </div>
@@ -161,8 +163,8 @@ function AboutSriLanka() {
                   className="tour-about-watch__panel"
                 >
                   <span className="tour-about-watch__icon" aria-hidden="true">{icon}</span>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
+                  <h3>{t(title)}</h3>
+                  <p>{t(copy)}</p>
                 </div>
               ))}
               <div className="tour-about-watch__dots" aria-hidden="true">
@@ -177,6 +179,7 @@ function AboutSriLanka() {
 }
 
 export default function ToursPage({tours,onNavigate}:ToursPageProps){
+  const { t } = useLocale()
   const [selectedMapPlace,setSelectedMapPlace]=useState<string|null>(null)
   const [mapZoom,setMapZoom]=useState(1)
   const [selectedVehicle,setSelectedVehicle]=useState(0)
@@ -204,11 +207,11 @@ export default function ToursPage({tours,onNavigate}:ToursPageProps){
       <img src={toursHeroImage} alt="" fetchPriority="high" className="absolute inset-0 h-full! w-full object-cover object-[64%_center] md:object-[center_12%]"/>
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#071b2c]/40 via-[#071b2c]/60 to-[#071b2c]/30"/>
       <div className="relative z-10 mx-auto max-w-3xl px-4 text-white">
-        <h1 className="mb-4 text-4xl font-medium leading-tight sm:text-5xl md:text-6xl">Sri Lanka Tour Packages</h1>
-        <p className="mx-auto max-w-2xl text-base leading-7 text-white/90 sm:text-lg md:text-xl">Sri Lanka, known as the Pearl of the Indian Ocean, is a beautiful island where rich history, diverse culture and stunning natural landscapes come together.</p>
+        <h1 className="mb-4 text-4xl font-medium leading-tight sm:text-5xl md:text-6xl">{t("Sri Lanka Tour Packages")}</h1>
+        <p className="mx-auto max-w-2xl text-base leading-7 text-white/90 sm:text-lg md:text-xl">{t("Sri Lanka, known as the Pearl of the Indian Ocean, is a beautiful island where rich history, diverse culture and stunning natural landscapes come together.")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <span className="rounded-full bg-[#FFD700] px-4 py-2 text-sm font-semibold text-[#0A2342]">◷ 5–14 Days</span>
-          <span className="rounded-full bg-[#FFD700] px-4 py-2 text-sm font-semibold text-[#0A2342]">♟ Private Travel</span>
+          <span className="rounded-full bg-[#FFD700] px-4 py-2 text-sm font-semibold text-[#0A2342]">{t("◷ 5–14 Days")}</span>
+          <span className="rounded-full bg-[#FFD700] px-4 py-2 text-sm font-semibold text-[#0A2342]">{t("♟ Private Travel")}</span>
           <span className="rounded-full bg-[#FFD700] px-4 py-2 text-sm font-semibold text-[#0A2342]">★ 4.9/5</span>
         </div>
       </div>
@@ -223,45 +226,45 @@ export default function ToursPage({tours,onNavigate}:ToursPageProps){
         <section id="tour-map" className="relative left-1/2 my-20 w-screen -translate-x-1/2 scroll-mt-24 overflow-hidden bg-[#021d31] text-white shadow-[0_35px_100px_rgba(3,29,50,.35)]" aria-labelledby="tour-route-map-title">
           <div className="mobile-map-shell relative min-h-[62rem] overflow-hidden lg:aspect-[16/9] lg:min-h-0">
             <div className="mobile-map-canvas absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]" style={{transform:`scale(${mapZoom})`,transformOrigin:`${activeMapPlace.x}% ${activeMapPlace.y}%`}}>
-              <img src={interactiveTourMap} alt="Illustrated Sri Lanka tourist map with major destinations" className="h-full w-full object-cover object-center" />
+              <img src={interactiveTourMap} alt={t("Illustrated Sri Lanka tourist map with major destinations")} className="h-full w-full object-cover object-center" />
               <div className="absolute inset-0 bg-[#00182a]/5" />
-              {mapPlaces.map((place)=><button type="button" key={place.name} onClick={()=>focusMapPlace(place.name)} aria-label={`Show ${place.name} details`} className="absolute z-10 hidden h-14 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent outline-none focus-visible:ring-4 focus-visible:ring-white/70 lg:block" style={{left:`${place.x}%`,top:`${place.y}%`}}><span className="sr-only">{place.name}</span></button>)}
+              {mapPlaces.map((place)=><button type="button" key={place.name} onClick={()=>focusMapPlace(place.name)} aria-label={t("Show {0} details", t(place.name))} className="absolute z-10 hidden h-14 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent outline-none focus-visible:ring-4 focus-visible:ring-white/70 lg:block" style={{left:`${place.x}%`,top:`${place.y}%`}}><span className="sr-only">{t(place.name)}</span></button>)}
             </div>
 
-            <div className="mobile-map-swipe-hint" aria-hidden="true"><span>↔</span> Swipe to explore the full map</div>
+            <div className="mobile-map-swipe-hint" aria-hidden="true"><span>↔</span>{" "}{t("Swipe to explore the full map")}</div>
 
             <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#021725]/95 to-transparent lg:hidden" />
             <div className="mobile-map-ui relative z-30 grid min-h-[62rem] content-between gap-5 p-4 sm:p-6 lg:absolute lg:inset-0 lg:block lg:min-h-0 lg:p-0">
               <aside className="rounded-2xl border border-white/20 bg-[#031c2f]/88 p-4 shadow-2xl backdrop-blur-xl lg:absolute lg:left-[1.4%] lg:top-[9%] lg:w-[18.5%] lg:p-3 xl:p-4">
-                <p className="text-xs font-semibold text-white/80 sm:text-sm">Explore Sri Lanka</p>
-                <h2 id="tour-route-map-title" className="mt-1 text-3xl font-black leading-none sm:text-4xl lg:text-[clamp(1.3rem,2.1vw,2.2rem)]">Tourist Map</h2>
-                <p className="mt-2 text-xs leading-5 text-white/65 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">Click a destination to reveal its travel details.</p>
+                <p className="text-xs font-semibold text-white/80 sm:text-sm">{t("Explore Sri Lanka")}</p>
+                <h2 id="tour-route-map-title" className="mt-1 text-3xl font-black leading-none sm:text-4xl lg:text-[clamp(1.3rem,2.1vw,2.2rem)]">{t("Tourist Map")}</h2>
+                <p className="mt-2 text-xs leading-5 text-white/65 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{t("Click a destination to reveal its travel details.")}</p>
                 <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
                   {mapPlaces.map((place)=><button type="button" key={place.name} onClick={()=>focusMapPlace(place.name)} aria-pressed={selectedMapPlace===place.name} className={`flex min-w-[12rem] shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-left transition lg:min-w-0 ${selectedMapPlace===place.name?"border-[#ffc25a] bg-[#173950] shadow-[0_0_18px_rgba(255,194,90,.6)]":"border-white/20 bg-[#08253a]/90 hover:border-white/45"}`}>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-black text-white" style={{background:place.color}}>⌖</span>
-                    <span className="min-w-0 flex-1 truncate text-xs font-bold xl:text-sm">{place.name}</span><span>›</span>
+                    <span className="min-w-0 flex-1 truncate text-xs font-bold xl:text-sm">{t(place.name)}</span><span>›</span>
                   </button>)}
                 </div>
               </aside>
 
               {selectedMapPlace ? <article className="tour-map-detail-card relative self-end overflow-hidden rounded-2xl border border-white/25 bg-[#04243a]/94 p-3 text-white shadow-2xl backdrop-blur-xl lg:absolute lg:right-[1.2%] lg:top-[9%] lg:w-[21.5%] lg:p-3 xl:p-4" aria-live="polite">
-                <button type="button" onClick={()=>{setSelectedMapPlace(null);setMapZoom(1)}} className="absolute right-5 top-5 z-10 grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-[#021827]/75 text-sm text-white backdrop-blur hover:bg-white hover:text-[#06223a]" aria-label="Close destination details">×</button>
-                <img key={activeMapPlace.image} src={activeMapPlace.image} alt={activeMapPlace.name} className="h-40 w-full rounded-xl object-cover lg:h-[clamp(6.5rem,11vw,10rem)]" />
-                <div className="mt-3 flex items-center gap-2"><span className="text-xl" style={{color:activeMapPlace.color}}>⌖</span><h3 className="min-w-0 truncate text-2xl font-black lg:text-[clamp(1.1rem,1.7vw,1.8rem)]">{activeMapPlace.name}</h3></div>
-                <p className="mt-1 text-xs text-white/55">⌖ {activeMapPlace.district}</p>
-                <p className="mt-2 text-xs font-bold text-[#ffd05e]">★ {activeMapPlace.rating} <span className="font-normal text-white/60">traveller rating</span></p>
-                <p className="mt-3 text-xs leading-5 text-white/75 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{activeMapPlace.summary}</p>
-                <div className="mt-3 grid grid-cols-4 gap-1">{activeMapPlace.tags.map((tag)=><span key={tag} className="grid min-h-11 place-items-center rounded-lg border border-white/15 bg-white/[.04] px-1 text-center text-[8px] font-bold text-white/75">{tag}</span>)}</div>
-                <button type="button" onClick={()=>onNavigate("reach-us")} className="mt-4 w-full rounded-full bg-gradient-to-r from-[#ffad19] to-[#f23f6d] px-4 py-3 text-xs font-black text-white shadow-lg">Explore tours →</button>
+                <button type="button" onClick={()=>{setSelectedMapPlace(null);setMapZoom(1)}} className="absolute right-5 top-5 z-10 grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-[#021827]/75 text-sm text-white backdrop-blur hover:bg-white hover:text-[#06223a]" aria-label={t("Close destination details")}>×</button>
+                <img key={activeMapPlace.image} src={activeMapPlace.image} alt={t(activeMapPlace.name)} className="h-40 w-full rounded-xl object-cover lg:h-[clamp(6.5rem,11vw,10rem)]" />
+                <div className="mt-3 flex items-center gap-2"><span className="text-xl" style={{color:activeMapPlace.color}}>⌖</span><h3 className="min-w-0 truncate text-2xl font-black lg:text-[clamp(1.1rem,1.7vw,1.8rem)]">{t(activeMapPlace.name)}</h3></div>
+                <p className="mt-1 text-xs text-white/55">⌖ {t(activeMapPlace.district)}</p>
+                <p className="mt-2 text-xs font-bold text-[#ffd05e]">★ {activeMapPlace.rating} <span className="font-normal text-white/60">{t("traveller rating")}</span></p>
+                <p className="mt-3 text-xs leading-5 text-white/75 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{t(activeMapPlace.summary)}</p>
+                <div className="mt-3 grid grid-cols-4 gap-1">{activeMapPlace.tags.map((tag)=><span key={tag} className="grid min-h-11 place-items-center rounded-lg border border-white/15 bg-white/[.04] px-1 text-center text-[8px] font-bold text-white/75">{t(tag)}</span>)}</div>
+                <button type="button" onClick={()=>onNavigate("reach-us")} className="mt-4 w-full rounded-full bg-gradient-to-r from-[#ffad19] to-[#f23f6d] px-4 py-3 text-xs font-black text-white shadow-lg">{t("Explore tours →")}</button>
               </article> : <div className="self-end rounded-2xl border border-white/20 bg-[#032139]/80 p-4 shadow-xl backdrop-blur-xl lg:absolute lg:right-[1.5%] lg:top-[10%] lg:w-[18rem]">
-                <p className="text-[9px] font-black uppercase tracking-[.2em] text-[#60bdf3]">Interactive map</p>
-                <p className="mt-2 text-sm leading-6 text-white/75">Choose a destination from the list or tap a coloured map pin to open its details.</p>
+                <p className="text-[9px] font-black uppercase tracking-[.2em] text-[#60bdf3]">{t("Interactive map")}</p>
+                <p className="mt-2 text-sm leading-6 text-white/75">{t("Choose a destination from the list or tap a coloured map pin to open its details.")}</p>
               </div>}
 
               <div className="absolute bottom-4 right-4 hidden flex-col overflow-hidden rounded-xl border border-white/25 bg-[#031b2d]/90 shadow-xl backdrop-blur lg:flex">
-                <button type="button" onClick={()=>{setSelectedMapPlace(null);setMapZoom(1)}} className="grid h-10 w-10 place-items-center border-b border-white/15 text-xs hover:bg-white/10" aria-label="Show the full island map">⌂</button>
-                <button type="button" onClick={()=>setMapZoom((zoom)=>Math.min(1.55,Number((zoom+.12).toFixed(2))))} className="grid h-10 w-10 place-items-center border-b border-white/15 text-lg hover:bg-white/10" aria-label="Zoom map in">+</button>
-                <button type="button" onClick={()=>setMapZoom((zoom)=>Math.max(1,Number((zoom-.12).toFixed(2))))} className="grid h-10 w-10 place-items-center text-lg hover:bg-white/10" aria-label="Zoom map out">−</button>
+                <button type="button" onClick={()=>{setSelectedMapPlace(null);setMapZoom(1)}} className="grid h-10 w-10 place-items-center border-b border-white/15 text-xs hover:bg-white/10" aria-label={t("Show the full island map")}>⌂</button>
+                <button type="button" onClick={()=>setMapZoom((zoom)=>Math.min(1.55,Number((zoom+.12).toFixed(2))))} className="grid h-10 w-10 place-items-center border-b border-white/15 text-lg hover:bg-white/10" aria-label={t("Zoom map in")}>+</button>
+                <button type="button" onClick={()=>setMapZoom((zoom)=>Math.max(1,Number((zoom-.12).toFixed(2))))} className="grid h-10 w-10 place-items-center text-lg hover:bg-white/10" aria-label={t("Zoom map out")}>−</button>
               </div>
             </div>
           </div>
@@ -278,49 +281,49 @@ export default function ToursPage({tours,onNavigate}:ToursPageProps){
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-cyan-200"><span className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" />Your ride, your route</span>
-                <h2 id="fleet-title" className="mt-5 text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl">Meet the fleet for your Sri Lanka journey</h2>
-                <p className="mt-5 max-w-2xl text-base leading-7 text-white/65 sm:text-lg">Preview each vehicle style and choose the one that feels right for your route.</p>
+                <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-cyan-200"><span className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" />{t("Your ride, your route")}</span>
+                <h2 id="fleet-title" className="mt-5 text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl">{t("Meet the fleet for your Sri Lanka journey")}</h2>
+                <p className="mt-5 max-w-2xl text-base leading-7 text-white/65 sm:text-lg">{t("Preview each vehicle style and choose the one that feels right for your route.")}</p>
               </div>
-              <button type="button" onClick={()=>onNavigate("reach-us")} className="w-fit rounded-full bg-[#FFD700] px-6 py-3 text-sm font-bold text-[#07131f] shadow-[0_12px_35px_rgba(255,215,0,.22)] transition hover:-translate-y-0.5 hover:bg-[#ffe34d]">Ask about a vehicle →</button>
+              <button type="button" onClick={()=>onNavigate("reach-us")} className="w-fit rounded-full bg-[#FFD700] px-6 py-3 text-sm font-bold text-[#07131f] shadow-[0_12px_35px_rgba(255,215,0,.22)] transition hover:-translate-y-0.5 hover:bg-[#ffe34d]">{t("Ask about a vehicle →")}</button>
             </div>
 
             <div className="grid gap-5 lg:grid-cols-[1.35fr_.85fr]">
               <article className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[.04] p-2 shadow-[0_24px_60px_rgba(0,0,0,.28)] sm:p-3">
                 <div className="relative overflow-hidden rounded-[1.5rem] bg-black">
-                  <video ref={fleetVideoRef} className="pointer-events-none aspect-video w-full object-cover" src="/assets/vehicles/fleet-showcase.mp4" autoPlay muted loop playsInline preload="auto" aria-label="Vehicle fleet showcase" />
-                  <div className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-3 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-white backdrop-blur-md sm:left-6 sm:top-6 sm:text-xs"><span className="h-2 w-2 rounded-full bg-emerald-400" />Auto loop</div>
+                  <video ref={fleetVideoRef} className="pointer-events-none aspect-video w-full object-cover" src="/assets/vehicles/fleet-showcase.mp4" autoPlay muted loop playsInline preload="auto" aria-label={t("Vehicle fleet showcase")} />
+                  <div className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-3 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-white backdrop-blur-md sm:left-6 sm:top-6 sm:text-xs"><span className="h-2 w-2 rounded-full bg-emerald-400" />{t("Auto loop")}</div>
                 </div>
                 <div className="flex flex-col gap-2 px-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                  <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-cyan-300">Fleet in motion</p><p className="mt-1 text-sm text-white/70">A quick look before you choose.</p></div>
-                  <span className="text-xs text-white/40">No controls · Seamless playback</span>
+                  <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-cyan-300">{t("Fleet in motion")}</p><p className="mt-1 text-sm text-white/70">{t("A quick look before you choose.")}</p></div>
+                  <span className="text-xs text-white/40">{t("No controls · Seamless playback")}</span>
                 </div>
               </article>
 
               <article className="group relative min-h-[24rem] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0d1e2c] shadow-[0_30px_80px_rgba(0,0,0,.28)]">
-                <img key={activeVehicle.image} src={activeVehicle.image} alt={activeVehicle.name} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]" />
+                <img key={activeVehicle.image} src={activeVehicle.image} alt={t(activeVehicle.name)} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#06101a] via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                   <div className={`mb-4 h-1 w-16 rounded-full bg-gradient-to-r ${activeVehicle.accent}`} />
-                  <p className="text-xs font-bold uppercase tracking-[.22em] text-white/55">Selected vehicle · {String(selectedVehicle+1).padStart(2,"0")}</p>
-                  <h3 className="mt-2 text-3xl font-medium sm:text-4xl">{activeVehicle.name}</h3>
-                  <p className="mt-2 text-sm text-white/65">{activeVehicle.type}</p>
+                  <p className="text-xs font-bold uppercase tracking-[.22em] text-white/55">{t("Selected vehicle ·")}{" "}{String(selectedVehicle+1).padStart(2,"0")}</p>
+                  <h3 className="mt-2 text-3xl font-medium sm:text-4xl">{t(activeVehicle.name)}</h3>
+                  <p className="mt-2 text-sm text-white/65">{t(activeVehicle.type)}</p>
                 </div>
               </article>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" aria-label="Choose a vehicle to preview">
-              {vehicleFleet.map((vehicle,index)=><button type="button" key={vehicle.name} onClick={()=>setSelectedVehicle(index)} aria-label={`Preview ${vehicle.name}`} aria-pressed={selectedVehicle===index} className={`group overflow-hidden rounded-2xl border p-1.5 text-left transition duration-300 ${selectedVehicle===index?"border-[#FFD700] bg-white/10 shadow-[0_0_0_1px_rgba(255,215,0,.25),0_15px_35px_rgba(0,0,0,.25)]":"border-white/10 bg-white/[.035] hover:-translate-y-1 hover:border-white/30"}`}>
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" aria-label={t("Choose a vehicle to preview")}>
+              {vehicleFleet.map((vehicle,index)=><button type="button" key={vehicle.name} onClick={()=>setSelectedVehicle(index)} aria-label={t("Preview {0}", t(vehicle.name))} aria-pressed={selectedVehicle===index} className={`group overflow-hidden rounded-2xl border p-1.5 text-left transition duration-300 ${selectedVehicle===index?"border-[#FFD700] bg-white/10 shadow-[0_0_0_1px_rgba(255,215,0,.25),0_15px_35px_rgba(0,0,0,.25)]":"border-white/10 bg-white/[.035] hover:-translate-y-1 hover:border-white/30"}`}>
                 <img src={vehicle.image} alt="" className="aspect-[4/3] w-full rounded-xl object-cover" />
-                <div className="px-2 pb-2 pt-3"><p className="truncate text-sm font-semibold text-white">{vehicle.name}</p><p className="mt-0.5 truncate text-[11px] text-white/45">{vehicle.type}</p></div>
+                <div className="px-2 pb-2 pt-3"><p className="truncate text-sm font-semibold text-white">{t(vehicle.name)}</p><p className="mt-0.5 truncate text-[11px] text-white/45">{t(vehicle.type)}</p></div>
               </button>)}
             </div>
           </div>
         </section>
 
         <section id="sample-journey" className="mb-20 scroll-mt-28">
-          <div className="mb-12 text-center"><span className="inline-block rounded-full border border-[#FFD700]/40 bg-white px-6 py-2 text-sm uppercase tracking-wider text-[#0A2342]">Day by Day</span><h2 className="mt-4 text-4xl font-medium text-[#0A2342] md:text-5xl">Sample 5-Day Journey</h2></div>
-          <div className="space-y-8">{sampleRoute.map((day)=><article key={day.day} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xl sm:p-6 md:p-8"><div className="mb-7 flex flex-col gap-4 md:flex-row md:items-center"><div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFD700] to-[#FFA500] text-2xl font-semibold text-[#0A2342] shadow-lg">{day.day}</div><div><span className="inline-block rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 px-3 py-1 text-xs font-semibold text-white">{day.theme}</span><h3 className="mt-2 text-2xl font-medium text-[#0A2342]">{day.title}</h3></div></div><div className="ml-2 space-y-3 border-l-4 border-[#FFD700]/30 pl-5 sm:ml-5 sm:pl-7">{day.activities.map(([time,activity])=><div key={time} className="relative rounded-xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 p-3 sm:p-4"><span className="absolute -left-[35px] top-4 flex h-7 w-7 items-center justify-center rounded-full bg-[#FFD700] text-xs text-[#0A2342] sm:-left-[45px]">●</span><div className="flex flex-wrap items-center gap-3"><span className="rounded-md bg-[#0A2342] px-2.5 py-1 text-xs text-white">{time}</span><strong className="font-medium text-[#0A2342]">{activity}</strong></div></div>)}</div><div className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-gray-600"><strong className="text-[#0A2342]">Accommodation:</strong> {day.stay}</div></article>)}</div>
+          <div className="mb-12 text-center"><span className="inline-block rounded-full border border-[#FFD700]/40 bg-white px-6 py-2 text-sm uppercase tracking-wider text-[#0A2342]">{t("Day by Day")}</span><h2 className="mt-4 text-4xl font-medium text-[#0A2342] md:text-5xl">{t("Sample 5-Day Journey")}</h2></div>
+          <div className="space-y-8">{sampleRoute.map((day)=><article key={day.day} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xl sm:p-6 md:p-8"><div className="mb-7 flex flex-col gap-4 md:flex-row md:items-center"><div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFD700] to-[#FFA500] text-2xl font-semibold text-[#0A2342] shadow-lg">{t(day.day)}</div><div><span className="inline-block rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 px-3 py-1 text-xs font-semibold text-white">{t(day.theme)}</span><h3 className="mt-2 text-2xl font-medium text-[#0A2342]">{t(day.title)}</h3></div></div><div className="ml-2 space-y-3 border-l-4 border-[#FFD700]/30 pl-5 sm:ml-5 sm:pl-7">{day.activities.map(([time,activity])=><div key={time} className="relative rounded-xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 p-3 sm:p-4"><span className="absolute -left-[35px] top-4 flex h-7 w-7 items-center justify-center rounded-full bg-[#FFD700] text-xs text-[#0A2342] sm:-left-[45px]">●</span><div className="flex flex-wrap items-center gap-3"><span className="rounded-md bg-[#0A2342] px-2.5 py-1 text-xs text-white">{time}</span><strong className="font-medium text-[#0A2342]">{t(activity)}</strong></div></div>)}</div><div className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-gray-600"><strong className="text-[#0A2342]">{t("Accommodation:")}</strong> {t(day.stay)}</div></article>)}</div>
         </section>
 
       </div>
