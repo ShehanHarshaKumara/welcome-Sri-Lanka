@@ -1,0 +1,134 @@
+/* ── Shine pill button ─────────────────────────────────────────────────────
+   Blue "Apply Now" pill with a soft glow, a light sweep on hover, and an
+   arrow that nudges forward. Used for the home-page journey CTA.
+   ──────────────────────────────────────────────────────────────────────── */
+
+.shine-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  padding-block: 0.5rem;
+  padding-inline: 1.25rem;
+  border: 3px solid #ffffff4d;
+  border-radius: 9999px;
+  background-color: rgb(0 107 179);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.3s ease-in-out,
+    border-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    background-color 0.3s ease-in-out;
+}
+
+.shine-button__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Light sweep that travels across the button. */
+.shine-button::before {
+  position: absolute;
+  top: 0;
+  left: -100px;
+  width: 100px;
+  height: 100%;
+  background-image: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0.6;
+  content: "";
+  pointer-events: none;
+}
+
+.shine-button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .shine-button:hover {
+    border-color: #fff9;
+    box-shadow: 0 14px 26px rgba(0, 0, 0, 0.24);
+    transform: scale(1.05);
+  }
+
+  .shine-button:hover .shine-button__icon {
+    transform: translateX(4px);
+  }
+
+  .shine-button:hover::before {
+    animation: shine-button-sweep 1.5s ease-out infinite;
+  }
+}
+
+.shine-button:active {
+  transform: scale(1.01);
+}
+
+/* Wide split-label variant used inside destination detail panels. */
+.shine-button--wide {
+  width: 100%;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  font-size: 0.75rem;
+  text-align: left;
+  white-space: normal;
+}
+
+.shine-button--wide > span:last-child {
+  flex-shrink: 0;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+@keyframes shine-button-sweep {
+  0% {
+    left: -100px;
+  }
+
+  60% {
+    left: 100%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine-button,
+  .shine-button__icon {
+    transition: none;
+  }
+
+  .shine-button:hover,
+  .shine-button:active {
+    transform: none;
+  }
+
+  .shine-button:hover::before {
+    animation: none;
+  }
+}

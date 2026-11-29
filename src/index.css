@@ -1,6 +1,8 @@
 @import './styles/fonts.css';
 @import 'tailwindcss';
 @import './styles/theme.css';
+@import './styles/plan-cta.css';
+@import './styles/shine-button.css';
 @source './pages/**/*.tsx';
 
 * {
@@ -3551,6 +3553,222 @@ html[data-around-places="true"] .scroll-van-story {
   }
 }
 
+/* Mobile island-ride card inside the "More around" hero */
+.around-ride {
+  position: relative;
+  height: 10.25rem;
+  overflow: hidden;
+  margin: 1rem 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(58% 88% at 82% 30%, rgba(244, 207, 114, 0.26), transparent 60%),
+    linear-gradient(135deg, #0e4d41 0%, #072a23 58%, #041c18 100%);
+  box-shadow: 0 1.3rem 3rem rgba(0, 0, 0, 0.28);
+}
+
+.around-ride::before {
+  position: absolute;
+  right: -12%;
+  bottom: 1.55rem;
+  left: -12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 207, 114, 0.55) 35%, rgba(244, 207, 114, 0.15) 75%, transparent);
+  content: "";
+  transform: rotate(-3deg);
+}
+
+.around-ride::after {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 0.6px, transparent 0.7px);
+  background-size: 12px 12px;
+  content: "";
+  opacity: 0.18;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000, transparent 65%);
+}
+
+.around-ride__copy {
+  position: absolute;
+  z-index: 3;
+  top: 1.05rem;
+  left: 1.1rem;
+  display: grid;
+  max-width: 58%;
+  gap: 0.3rem;
+}
+
+.around-ride__eyebrow {
+  color: #f4cf72;
+  font-size: 0.52rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.around-ride__route {
+  color: #fff;
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.35rem, 6vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.around-ride__meta {
+  max-width: 15rem;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.55rem;
+  line-height: 1.45;
+}
+
+.around-ride__stage {
+  position: absolute;
+  z-index: 2;
+  right: -3%;
+  bottom: -5%;
+  width: 68%;
+  height: 84%;
+}
+
+.around-ride__stage img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: drop-shadow(0 1rem 0.8rem rgba(0, 0, 0, 0.45));
+}
+
+.around-ride__shadow {
+  position: absolute;
+  z-index: 0;
+  right: 6%;
+  bottom: 7%;
+  width: 80%;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.44);
+  filter: blur(10px);
+}
+
+@media (max-width: 380px) {
+  .around-ride {
+    height: 10rem;
+  }
+
+  .around-ride__copy {
+    left: 0.9rem;
+    max-width: 62%;
+  }
+
+  .around-ride__stage {
+    right: -5%;
+    width: 66%;
+  }
+}
+
+/* Mobile closing "human compass" CTA */
+.mobile-compass-cta {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(90% 80% at 105% -5%, rgba(244, 207, 114, 0.24), transparent 58%),
+    radial-gradient(60% 55% at -8% 108%, rgba(105, 215, 144, 0.18), transparent 64%),
+    linear-gradient(155deg, #0a453a 0%, #062922 56%, #031a16 100%);
+  box-shadow:
+    0 24px 60px rgba(2, 20, 17, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.mobile-compass-cta::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+  content: "";
+  mask-image: radial-gradient(70% 60% at 85% 0%, #000 0%, transparent 70%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.compass-orbit {
+  position: absolute;
+  top: -5.5rem;
+  right: -5rem;
+  width: 15rem;
+  height: 15rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 1.55rem, rgba(255, 255, 255, 0.04) 1.6rem 1.65rem);
+  box-shadow: inset 0 0 0 2.5rem rgba(255, 255, 255, 0.012);
+  pointer-events: none;
+}
+
+.compass-dial {
+  display: grid;
+  width: 4.35rem;
+  height: 4.35rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(244, 207, 114, 0.28);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #1d5d4e 0%, #082f27 62%, #041d18 100%);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.035),
+    0 0.8rem 1.8rem rgba(0, 0, 0, 0.3);
+}
+
+.compass-dial svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.compass-ring,
+.compass-needle {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.compass-ring {
+  animation: compass-ring-spin 36s linear infinite;
+}
+
+.compass-needle {
+  animation: compass-needle-sway 6.5s ease-in-out infinite;
+}
+
+@keyframes compass-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes compass-needle-sway {
+  0%,
+  100% {
+    transform: rotate(28deg);
+  }
+
+  50% {
+    transform: rotate(35deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compass-ring,
+  .compass-needle {
+    animation: none;
+  }
+}
+
 .vehicle-motion-wrap {
   padding: clamp(3.5rem, 7vw, 6.5rem) 1.25rem;
   background: #07110e;
@@ -5348,6 +5566,7 @@ video {
     grid-template-rows: var(--mobile-map-height) auto;
     overflow: hidden !important;
     background: #021d31;
+    touch-action: auto;
   }
 
   .mobile-map-canvas {
@@ -5360,9 +5579,10 @@ video {
     overflow-x: auto;
     overflow-y: auto;
     transform: none !important;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
+    overscroll-behavior-y: contain;
     touch-action: pan-x pan-y;
     -webkit-overflow-scrolling: touch;
   }
@@ -5387,13 +5607,15 @@ video {
     height: 100% !important;
     object-fit: contain !important;
     object-position: center !important;
+    user-select: none;
+    -webkit-user-drag: none;
   }
 
   .map-hotspot {
     display: block;
     min-width: 4.5rem;
     min-height: 3rem;
-    touch-action: manipulation;
+    touch-action: pan-x pan-y;
   }
 
   .mobile-map-swipe-hint {
@@ -5589,6 +5811,32 @@ video {
   .mobile-map-shell {
     --mobile-map-width: 50rem;
     --mobile-map-height: 28.125rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .tour-map-shell {
+    --mobile-map-height: 18.5rem;
+  }
+
+  .tour-map-shell .mobile-map-image-stage {
+    width: calc(54rem * var(--tour-map-zoom, 1));
+    min-width: calc(54rem * var(--tour-map-zoom, 1));
+    height: calc(30.375rem * var(--tour-map-zoom, 1));
+    min-height: calc(30.375rem * var(--tour-map-zoom, 1));
+    aspect-ratio: auto;
+  }
+
+  .tour-map-shell .mobile-map-ui aside h2 {
+    font-size: 1.85rem;
+  }
+
+  html[data-tour-map-detail="true"] .plan-cta {
+    animation: none;
+    opacity: 0;
+    transform: translateY(1rem) scale(0.94);
+    pointer-events: none;
+    visibility: hidden;
   }
 }
 

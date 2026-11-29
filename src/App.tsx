@@ -11,6 +11,8 @@ import type { Tour } from "./components/TourPicker"
 import FooterClock from "./components/FooterClock"
 import FooterContact from "./components/FooterContact"
 import LanguagePicker from "./components/LanguagePicker"
+import PlanJourneyButton from "./components/PlanJourneyButton"
+import ApplyNowButton from "./components/ApplyNowButton"
 import footerLogo from "./assets/lanka-ravana-tours-logo.jpg"
 
 // ─── Data ────────────────────────────────────────────────────────────────────
@@ -1262,6 +1264,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
+  const openPlanning = () => {
+    if (page === "reach-us") {
+      document.getElementById("reach-enquiry")?.scrollIntoView({ behavior: "smooth", block: "start" })
+      return
+    }
+    showPage("reach-us")
+  }
+
   return (
     <div
       className="motion-prompt-shell app-shell"
@@ -1423,6 +1433,8 @@ export default function App() {
 
       <SectionNavigator page={page} />
 
+      <PlanJourneyButton onPlan={openPlanning} />
+
       {page === "destinations" ? (
         <DestinationsPage
           destinations={DESTINATIONS}
@@ -1547,6 +1559,13 @@ export default function App() {
           >
             {homeText(lang, "hero_desc")}
           </p>
+
+          {/* Primary journey CTA */}
+          <div className="animate-fade-rise-delay-2 mt-9">
+            <ApplyNowButton onClick={() => showPage("destinations")}>
+              {homeText(lang, "cta")}
+            </ApplyNowButton>
+          </div>
 
           {/* Stats */}
           <div className="home-hero-stats animate-fade-rise-delay-3 mt-16 flex flex-wrap justify-center gap-12">

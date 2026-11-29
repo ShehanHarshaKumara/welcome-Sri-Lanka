@@ -21,3 +21,10 @@ A Vite development server is **always running** on `$PORT` (default 8443). You d
 ## Styling
 
 This project uses **Tailwind CSS v4** for styling. Use Tailwind utility classes directly in JSX. Tailwind is loaded via the Vite plugin — no PostCSS config needed.
+
+## UI Scope
+
+- The user reviews this project in **mobile preview only**.
+- Design and verify UI changes at mobile widths (360–430 px) by default.
+- Do not change desktop or tablet layouts unless the user explicitly asks for desktop.
+- Scope responsive changes to mobile with `md:` / `lg:` guards so the desktop experience stays intact.

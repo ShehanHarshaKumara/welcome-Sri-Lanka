@@ -1,5 +1,5 @@
 import { useLocale } from "../locale"
-import { useEffect, useRef, useState, type KeyboardEvent } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import interactiveTourMap from "../assets/sri-lanka-interactive-tour-map.png"
 import toursHeroImage from "../assets/tours-hero-tea-country.jpg"
 import PlacesToExperience from "../components/PlacesToExperience"
@@ -184,6 +184,7 @@ export default function ToursPage({tours,onNavigate}:ToursPageProps){
   const [mapZoom,setMapZoom]=useState(1)
   const [selectedVehicle,setSelectedVehicle]=useState(0)
   const fleetVideoRef=useRef<HTMLVideoElement>(null)
+  const mapCanvasRef=useRef<HTMLDivElement>(null)
   const activeMapPlace=mapPlaces.find((place)=>place.name===selectedMapPlace)??mapPlaces[0]
   const activeVehicle=vehicleFleet[selectedVehicle]
 
@@ -191,6 +192,91 @@ export default function ToursPage({tours,onNavigate}:ToursPageProps){
     setSelectedMapPlace(name)
     setMapZoom(1.45)
   }
+
+  const resetMap=()=>{
+    setSelectedMapPlace(null)
+    setMapZoom(1)
+    const canvas=mapCanvasRef.current
+    if(!canvas||!window.matchMedia("(max-width: 767px)").matches) return
+    window.requestAnimationFrame(()=>{
+      window.requestAnimationFrame(()=>{
+        canvas.scrollTo({
+          left:Math.max(0,(canvas.scrollWidth-canvas.clientWidth)/2),
+          top:Math.max(0,(canvas.scrollHeight-canvas.clientHeight)/2),
+          behavior:"smooth",
+        })
+      })
+    })
+  }
+
+  useEffect(()=>{
+    const canvas=mapCanvasRef.current
+    if(!canvas||!window.matchMedia("(max-width: 767px)").matches||selectedMapPlace) return
+
+    let centered=false
+    const centerMap=()=>{
+      if(centered) return
+      const maxLeft=canvas.scrollWidth-canvas.clientWidth
+      if(maxLeft<=0) return
+      canvas.scrollLeft=maxLeft/2
+      canvas.scrollTop=Math.max(0,(canvas.scrollHeight-canvas.clientHeight)/2)
+      centered=true
+      observer.disconnect()
+    }
+
+    const observer=new ResizeObserver(centerMap)
+    observer.observe(canvas.querySelector(".mobile-map-image-stage") ?? canvas)
+    const frame=window.requestAnimationFrame(centerMap)
+    const timer=window.setTimeout(centerMap,600)
+
+    return ()=>{
+      observer.disconnect()
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+  },[])
+
+  useEffect(()=>{
+    if(!selectedMapPlace||!window.matchMedia("(max-width: 767px)").matches) return
+    const canvas=mapCanvasRef.current
+    const place=mapPlaces.find((item)=>item.name===selectedMapPlace)
+    const section=document.getElementById("tour-map")
+    if(!canvas||!place) return
+
+    let innerFrame=0
+    const outerFrame=window.requestAnimationFrame(()=>{
+      innerFrame=window.requestAnimationFrame(()=>{
+        const maxLeft=Math.max(0,canvas.scrollWidth-canvas.clientWidth)
+        const maxTop=Math.max(0,canvas.scrollHeight-canvas.clientHeight)
+        const left=(canvas.scrollWidth*place.x)/100-canvas.clientWidth/2
+        const top=(canvas.scrollHeight*place.y)/100-canvas.clientHeight*.36
+        canvas.scrollTo({
+          left:Math.max(0,Math.min(maxLeft,left)),
+          top:Math.max(0,Math.min(maxTop,top)),
+          behavior:"smooth",
+        })
+      })
+    })
+
+    if(section){
+      const top=window.scrollY+section.getBoundingClientRect().top-70
+      window.scrollTo({top:Math.max(0,top),behavior:"smooth"})
+    }
+
+    return ()=>{
+      window.cancelAnimationFrame(outerFrame)
+      window.cancelAnimationFrame(innerFrame)
+    }
+  },[selectedMapPlace])
+
+  useEffect(()=>{
+    if(!selectedMapPlace){
+      delete document.documentElement.dataset.tourMapDetail
+      return
+    }
+    document.documentElement.dataset.tourMapDetail="true"
+    return ()=>{ delete document.documentElement.dataset.tourMapDetail }
+  },[selectedMapPlace])
 
   useEffect(()=>{
     const video=fleetVideoRef.current
@@ -224,22 +310,31 @@ export default function ToursPage({tours,onNavigate}:ToursPageProps){
         <TourPicker tours={tours} />
 
         <section id="tour-map" className="relative left-1/2 my-20 w-screen -translate-x-1/2 scroll-mt-24 overflow-hidden bg-[#021d31] text-white shadow-[0_35px_100px_rgba(3,29,50,.35)]" aria-labelledby="tour-route-map-title">
-          <div className="mobile-map-shell relative min-h-[62rem] overflow-hidden lg:aspect-[16/9] lg:min-h-0">
-            <div className="mobile-map-canvas absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]" style={{transform:`scale(${mapZoom})`,transformOrigin:`${activeMapPlace.x}% ${activeMapPlace.y}%`}}>
-              <img src={interactiveTourMap} alt={t("Illustrated Sri Lanka tourist map with major destinations")} className="h-full w-full object-cover object-center" />
-              <div className="absolute inset-0 bg-[#00182a]/5" />
-              {mapPlaces.map((place)=><button type="button" key={place.name} onClick={()=>focusMapPlace(place.name)} aria-label={t("Show {0} details", t(place.name))} className="absolute z-10 hidden h-14 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent outline-none focus-visible:ring-4 focus-visible:ring-white/70 lg:block" style={{left:`${place.x}%`,top:`${place.y}%`}}><span className="sr-only">{t(place.name)}</span></button>)}
+          <div className="mobile-map-shell tour-map-shell relative min-h-[62rem] overflow-hidden lg:aspect-[16/9] lg:min-h-0" style={{ "--tour-map-zoom": mapZoom } as CSSProperties}>
+            <div ref={mapCanvasRef} className="mobile-map-canvas absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]" style={{transform:`scale(${mapZoom})`,transformOrigin:`${activeMapPlace.x}% ${activeMapPlace.y}%`}}>
+              <div className="mobile-map-image-stage">
+                <img src={interactiveTourMap} alt={t("Illustrated Sri Lanka tourist map with major destinations")} className="h-full w-full object-cover object-center" draggable={false} />
+                <div className="pointer-events-none absolute inset-0 bg-[#00182a]/5" />
+                {mapPlaces.map((place)=><button type="button" key={place.name} onClick={()=>focusMapPlace(place.name)} aria-label={t("Show {0} details", t(place.name))} className="map-hotspot absolute z-10 h-14 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent outline-none focus-visible:ring-4 focus-visible:ring-white/70" style={{left:`${place.x}%`,top:`${place.y}%`}}><span className="sr-only">{t(place.name)}</span></button>)}
+              </div>
             </div>
 
-            <div className="mobile-map-swipe-hint" aria-hidden="true"><span>↔</span>{" "}{t("Swipe to explore the full map")}</div>
+            {!selectedMapPlace && <div className="mobile-map-swipe-hint" aria-hidden="true"><span>↔</span>{" "}{t("Swipe to explore the full map")}</div>}
 
-            <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#021725]/95 to-transparent lg:hidden" />
-            <div className="mobile-map-ui relative z-30 grid min-h-[62rem] content-between gap-5 p-4 sm:p-6 lg:absolute lg:inset-0 lg:block lg:min-h-0 lg:p-0">
-              <aside className="rounded-2xl border border-white/20 bg-[#031c2f]/88 p-4 shadow-2xl backdrop-blur-xl lg:absolute lg:left-[1.4%] lg:top-[9%] lg:w-[18.5%] lg:p-3 xl:p-4">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#021725]/95 to-transparent lg:hidden" />
+
+            {selectedMapPlace && <div className="pointer-events-none absolute left-3 top-3 z-20 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full border border-white/20 bg-[#021827]/85 px-3 py-2 text-white shadow-xl backdrop-blur-xl md:hidden">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{background:activeMapPlace.color}} />
+              <strong className="truncate text-[11px] font-black">{t(activeMapPlace.name)}</strong>
+              <span className="truncate text-[9px] text-white/55">· {t(activeMapPlace.district)}</span>
+            </div>}
+
+            <div className="mobile-map-ui relative z-30 grid min-h-[62rem] content-between gap-3 p-4 sm:gap-5 sm:p-6 lg:absolute lg:inset-0 lg:block lg:min-h-0 lg:p-0">
+              <aside className="rounded-2xl border border-white/20 bg-[#031c2f]/88 p-3.5 shadow-2xl backdrop-blur-xl sm:p-4 lg:absolute lg:left-[1.4%] lg:top-[9%] lg:w-[18.5%] lg:p-3 xl:p-4">
                 <p className="text-xs font-semibold text-white/80 sm:text-sm">{t("Explore Sri Lanka")}</p>
-                <h2 id="tour-route-map-title" className="mt-1 text-3xl font-black leading-none sm:text-4xl lg:text-[clamp(1.3rem,2.1vw,2.2rem)]">{t("Tourist Map")}</h2>
-                <p className="mt-2 text-xs leading-5 text-white/65 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{t("Click a destination to reveal its travel details.")}</p>
-                <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
+                <h2 id="tour-route-map-title" className="mt-1 text-2xl font-black leading-none sm:text-4xl lg:text-[clamp(1.3rem,2.1vw,2.2rem)]">{t("Tourist Map")}</h2>
+                <p className="mt-2 hidden text-xs leading-5 text-white/65 sm:block lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{t("Click a destination to reveal its travel details.")}</p>
+                <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:mt-4 lg:flex-col lg:overflow-visible">
                   {mapPlaces.map((place)=><button type="button" key={place.name} onClick={()=>focusMapPlace(place.name)} aria-pressed={selectedMapPlace===place.name} className={`flex min-w-[12rem] shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-left transition lg:min-w-0 ${selectedMapPlace===place.name?"border-[#ffc25a] bg-[#173950] shadow-[0_0_18px_rgba(255,194,90,.6)]":"border-white/20 bg-[#08253a]/90 hover:border-white/45"}`}>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-black text-white" style={{background:place.color}}>⌖</span>
                     <span className="min-w-0 flex-1 truncate text-xs font-bold xl:text-sm">{t(place.name)}</span><span>›</span>
@@ -248,21 +343,23 @@ export default function ToursPage({tours,onNavigate}:ToursPageProps){
               </aside>
 
               {selectedMapPlace ? <article className="tour-map-detail-card relative self-end overflow-hidden rounded-2xl border border-white/25 bg-[#04243a]/94 p-3 text-white shadow-2xl backdrop-blur-xl lg:absolute lg:right-[1.2%] lg:top-[9%] lg:w-[21.5%] lg:p-3 xl:p-4" aria-live="polite">
-                <button type="button" onClick={()=>{setSelectedMapPlace(null);setMapZoom(1)}} className="absolute right-5 top-5 z-10 grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-[#021827]/75 text-sm text-white backdrop-blur hover:bg-white hover:text-[#06223a]" aria-label={t("Close destination details")}>×</button>
-                <img key={activeMapPlace.image} src={activeMapPlace.image} alt={t(activeMapPlace.name)} className="h-40 w-full rounded-xl object-cover lg:h-[clamp(6.5rem,11vw,10rem)]" />
-                <div className="mt-3 flex items-center gap-2"><span className="text-xl" style={{color:activeMapPlace.color}}>⌖</span><h3 className="min-w-0 truncate text-2xl font-black lg:text-[clamp(1.1rem,1.7vw,1.8rem)]">{t(activeMapPlace.name)}</h3></div>
+                <button type="button" onClick={resetMap} className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-[#021827]/75 text-sm text-white backdrop-blur hover:bg-white hover:text-[#06223a] lg:right-5 lg:top-5" aria-label={t("Close destination details")}>×</button>
+                <div className="hidden lg:block">
+                  <img key={activeMapPlace.image} src={activeMapPlace.image} alt={t(activeMapPlace.name)} className="h-40 w-full rounded-xl object-cover lg:h-[clamp(6.5rem,11vw,10rem)]" />
+                </div>
+                <div className="flex items-center gap-2 pr-9 lg:mt-3 lg:pr-0"><span className="text-xl" style={{color:activeMapPlace.color}}>⌖</span><h3 className="min-w-0 truncate text-2xl font-black lg:text-[clamp(1.1rem,1.7vw,1.8rem)]">{t(activeMapPlace.name)}</h3></div>
                 <p className="mt-1 text-xs text-white/55">⌖ {t(activeMapPlace.district)}</p>
                 <p className="mt-2 text-xs font-bold text-[#ffd05e]">★ {activeMapPlace.rating} <span className="font-normal text-white/60">{t("traveller rating")}</span></p>
-                <p className="mt-3 text-xs leading-5 text-white/75 lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{t(activeMapPlace.summary)}</p>
-                <div className="mt-3 grid grid-cols-4 gap-1">{activeMapPlace.tags.map((tag)=><span key={tag} className="grid min-h-11 place-items-center rounded-lg border border-white/15 bg-white/[.04] px-1 text-center text-[8px] font-bold text-white/75">{t(tag)}</span>)}</div>
-                <button type="button" onClick={()=>onNavigate("reach-us")} className="mt-4 w-full rounded-full bg-gradient-to-r from-[#ffad19] to-[#f23f6d] px-4 py-3 text-xs font-black text-white shadow-lg">{t("Explore tours →")}</button>
-              </article> : <div className="self-end rounded-2xl border border-white/20 bg-[#032139]/80 p-4 shadow-xl backdrop-blur-xl lg:absolute lg:right-[1.5%] lg:top-[10%] lg:w-[18rem]">
+                <p className="mt-2 line-clamp-2 text-xs leading-5 text-white/75 lg:mt-3 lg:line-clamp-none lg:text-[10px] lg:leading-4 xl:text-xs xl:leading-5">{t(activeMapPlace.summary)}</p>
+                <div className="mt-3 hidden grid-cols-4 gap-1 lg:grid">{activeMapPlace.tags.map((tag)=><span key={tag} className="grid min-h-11 place-items-center rounded-lg border border-white/15 bg-white/[.04] px-1 text-center text-[8px] font-bold text-white/75">{t(tag)}</span>)}</div>
+                <button type="button" onClick={()=>onNavigate("reach-us")} className="mt-3 w-full rounded-full bg-gradient-to-r from-[#ffad19] to-[#f23f6d] px-4 py-3 text-xs font-black text-white shadow-lg lg:mt-4">{t("Explore tours →")}</button>
+              </article> : <div className="hidden self-end rounded-2xl border border-white/20 bg-[#032139]/80 p-4 shadow-xl backdrop-blur-xl lg:absolute lg:right-[1.5%] lg:top-[10%] lg:block lg:w-[18rem]">
                 <p className="text-[9px] font-black uppercase tracking-[.2em] text-[#60bdf3]">{t("Interactive map")}</p>
                 <p className="mt-2 text-sm leading-6 text-white/75">{t("Choose a destination from the list or tap a coloured map pin to open its details.")}</p>
               </div>}
 
               <div className="absolute bottom-4 right-4 hidden flex-col overflow-hidden rounded-xl border border-white/25 bg-[#031b2d]/90 shadow-xl backdrop-blur lg:flex">
-                <button type="button" onClick={()=>{setSelectedMapPlace(null);setMapZoom(1)}} className="grid h-10 w-10 place-items-center border-b border-white/15 text-xs hover:bg-white/10" aria-label={t("Show the full island map")}>⌂</button>
+                <button type="button" onClick={resetMap} className="grid h-10 w-10 place-items-center border-b border-white/15 text-xs hover:bg-white/10" aria-label={t("Show the full island map")}>⌂</button>
                 <button type="button" onClick={()=>setMapZoom((zoom)=>Math.min(1.55,Number((zoom+.12).toFixed(2))))} className="grid h-10 w-10 place-items-center border-b border-white/15 text-lg hover:bg-white/10" aria-label={t("Zoom map in")}>+</button>
                 <button type="button" onClick={()=>setMapZoom((zoom)=>Math.max(1,Number((zoom-.12).toFixed(2))))} className="grid h-10 w-10 place-items-center text-lg hover:bg-white/10" aria-label={t("Zoom map out")}>−</button>
               </div>
