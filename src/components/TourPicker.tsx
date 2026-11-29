@@ -1,6 +1,6 @@
 import { useLocale, type Translate } from "../locale"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import { contactDetails } from "../contact"
+import { contactDetails, createEmailDraftLinks } from "../contact"
 
 type TourPhoto = { file: string; location: string }
 
@@ -97,8 +97,7 @@ function TourQuoteRequest({ tour }: { tour: Tour }) {
     t("Thank you!"),
   ].join("\r\n")
   const draft = [t("To: {0}", recipient), t("Subject: {0}", subject), "", body].join("\r\n")
-  const gmailParameters = new URLSearchParams({ view: "cm", fs: "1", to: recipient, su: subject, body })
-  const emailHref = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  const { gmailHref, emailHref } = createEmailDraftLinks(subject, body)
 
   useEffect(() => {
     if (status === "manual") {
@@ -141,7 +140,7 @@ function TourQuoteRequest({ tour }: { tour: Tour }) {
         </div>
       </fieldset>
       <div className="mt-5 grid grid-cols-2 gap-2.5">
-        <a href={`https://mail.google.com/mail/?${gmailParameters}`} className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#17483a] px-4 py-3 text-center text-sm font-semibold text-white shadow-[0_4px_14px_#17483a29] transition-colors hover:bg-[#22614e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#27765e]" target="_blank" rel="noopener noreferrer">
+        <a href={gmailHref} className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#17483a] px-4 py-3 text-center text-sm font-semibold text-white shadow-[0_4px_14px_#17483a29] transition-colors hover:bg-[#22614e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#27765e]" target="_blank" rel="noopener noreferrer">
           {t("Open in Gmail")}{" "}<span aria-hidden="true">↗</span>
         </a>
         <a href={emailHref} className={quoteSecondaryClass}>{t("Use email app")}</a>

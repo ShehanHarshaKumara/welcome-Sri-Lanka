@@ -1,0 +1,4 @@
+project_id = "welcome-sri-lanka"
+
+[functions.send-journey-note]
+verify_jwt = false

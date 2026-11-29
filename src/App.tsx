@@ -12,7 +12,7 @@ import FooterClock from "./components/FooterClock"
 import FooterContact from "./components/FooterContact"
 import LanguagePicker from "./components/LanguagePicker"
 import PlanJourneyButton from "./components/PlanJourneyButton"
-import ApplyNowButton from "./components/ApplyNowButton"
+import JourneyButton from "./components/JourneyButton"
 import footerLogo from "./assets/lanka-ravana-tours-logo.jpg"
 
 // ─── Data ────────────────────────────────────────────────────────────────────
@@ -1361,27 +1361,12 @@ export default function App() {
             <LanguagePicker onOpen={() => setMenuOpen(false)} />
 
             {/* CTA */}
-            <button
-              className="hidden shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold transition-transform duration-200 lg:block"
-              style={{
-                background: "#ffffff",
-
-                color: "#071a15",
-
-                fontFamily: "Inter, sans-serif",
-
-                transform: "scale(1)",
-              }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.transform = "scale(1.03)")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.transform = "scale(1)")
-              }
+            <JourneyButton
+              compact
+              className="hidden shrink-0 lg:block"
+              label={homeText(lang, "cta")}
               onClick={() => showPage("destinations")}
-            >
-              {homeText(lang, "cta")}
-            </button>
+            />
 
             {/* Mobile menu */}
             <button
@@ -1427,6 +1412,12 @@ export default function App() {
                 </button>
               )
             })}
+            <JourneyButton
+              compact
+              className="mt-3"
+              label={homeText(lang, "cta")}
+              onClick={() => showPage("destinations")}
+            />
           </div>
         )}
       </nav>
@@ -1561,10 +1552,8 @@ export default function App() {
           </p>
 
           {/* Primary journey CTA */}
-          <div className="animate-fade-rise-delay-2 mt-9">
-            <ApplyNowButton onClick={() => showPage("destinations")}>
-              {homeText(lang, "cta")}
-            </ApplyNowButton>
+          <div className="animate-fade-rise-delay-2 mt-9 max-w-full">
+            <JourneyButton label={homeText(lang, "cta")} onClick={() => showPage("destinations")} />
           </div>
 
           {/* Stats */}

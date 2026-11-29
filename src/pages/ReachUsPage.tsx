@@ -1,14 +1,16 @@
 import { useLocale } from "../locale"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import colomboSkyline from "../assets/reach-us-colombo-skyline.jpg"
 import TravellerFeedback from "../components/TravellerFeedback"
-import { contactDetails } from "../contact"
+import { contactDetails, createEmailDraftLinks } from "../contact"
 import { useSriLankaClock } from "../hooks/useSriLankaClock"
+import { supabase } from "../lib/supabase"
 
 type ReachUsPageProps = { onNavigate: (page: "home" | "tours") => void }
 
 const journeyStyles = ["Culture", "Wildlife", "Coast", "Wellness", "Adventure", "Slow travel"]
 const partySizes = ["1–2 travellers", "3–4 travellers", "5–8 travellers", "9+ travellers"]
+const journeyNoteSubject = "Sri Lanka journey enquiry"
 
 function ColomboClockCard() {
   const { t } = useLocale()
@@ -33,10 +35,76 @@ function ColomboClockCard() {
 
 export default function ReachUsPage({ onNavigate }: ReachUsPageProps) {
   const { t } = useLocale()
-  const [sent, setSent] = useState(false)
+  const [draft, setDraft] = useState<ReturnType<typeof createEmailDraftLinks> | null>(null)
+  const [isSending, setIsSending] = useState(false)
   const [selectedStyle, setSelectedStyle] = useState("Culture")
   const [isVideoPlaying, setIsVideoPlaying] = useState(true)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const gmailLinkRef = useRef<HTMLAnchorElement>(null)
+  const successDialogRef = useRef<HTMLDialogElement>(null)
+  const requestIdRef = useRef<string | null>(null)
+  const sendingRef = useRef(false)
+
+  useEffect(() => {
+    if (draft) gmailLinkRef.current?.focus()
+  }, [draft])
+
+  function clearDraft() {
+    requestIdRef.current = null
+    setDraft(null)
+  }
+
+  async function sendJourneyNote(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (sendingRef.current) return
+
+    const form = event.currentTarget
+    const fields = new FormData(form)
+    const read = (name: string) => String(fields.get(name) ?? "").trim()
+    const note = {
+      name: read("name"),
+      email: read("email"),
+      dates: read("dates"),
+      travellers: read("travellers"),
+      style: read("journeyStyle"),
+      message: read("message"),
+    }
+
+    sendingRef.current = true
+    setIsSending(true)
+    setDraft(null)
+
+    try {
+      const result = await supabase?.functions.invoke<{ sent: boolean }>("send-journey-note", {
+        body: { ...note, requestId: requestIdRef.current ??= crypto.randomUUID() },
+        timeout: 20_000,
+      })
+      if (result?.error || result?.data?.sent !== true) throw new Error("Journey note was not confirmed")
+    } catch {
+      const body = [
+        t("Hello Lanka Ravana Tours,"),
+        "",
+        note.message,
+        "",
+        `${t("Your name")}: ${note.name}`,
+        `${t("Email address")}: ${note.email}`,
+        `${t("Travel style")}: ${t(note.style)}`,
+        `${t("Travel window")}: ${note.dates || t("Flexible")}`,
+        `${t("Travellers")}: ${t(note.travellers)}`,
+      ].join("\r\n")
+
+      setDraft(createEmailDraftLinks(journeyNoteSubject, body))
+      return
+    } finally {
+      sendingRef.current = false
+      setIsSending(false)
+    }
+
+    form.reset()
+    setSelectedStyle(journeyStyles[0])
+    clearDraft()
+    successDialogRef.current?.showModal()
+  }
 
   const toggleVideo = () => {
     const video = videoRef.current
@@ -89,42 +157,75 @@ export default function ReachUsPage({ onNavigate }: ReachUsPageProps) {
               </div>
             </div>
 
-            <form className="rounded-[2rem] border border-white bg-white/85 p-6 shadow-[0_35px_100px_rgba(10,47,41,.12)] backdrop-blur-xl sm:p-9 lg:p-11" onSubmit={(event) => { event.preventDefault(); setSent(true) }}>
+            <form className="rounded-[2rem] border border-white bg-white/85 p-6 shadow-[0_35px_100px_rgba(10,47,41,.12)] backdrop-blur-xl sm:p-9 lg:p-11" onSubmit={sendJourneyNote} onChange={clearDraft} aria-busy={isSending}>
               <div className="mb-8 flex items-start justify-between gap-5">
-                <div><p className="mb-2 text-[9px] font-black uppercase tracking-[.25em] text-[#14856d]">{t("Smart trip enquiry")}</p><h2 className="font-['Instrument_Serif'] text-4xl font-normal sm:text-5xl">{t("Let’s shape your journey.")}</h2></div>
+                <div><p className="mb-2 text-[9px] font-black uppercase tracking-[.25em] text-[#14856d]">{t("Smart trip enquiry")}</p><h2 className="font-['Instrument_Serif'] text-4xl font-normal sm:text-5xl">{t("lets ride with us your journey")}</h2></div>
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0a2f29] text-lg text-white" aria-hidden="true">✦</span>
               </div>
 
               <fieldset className="mb-7">
                 <legend className="mb-3 text-xs font-bold">{t("What are you drawn to?")}</legend>
                 <div className="flex flex-wrap gap-2">
-                  {journeyStyles.map((style) => <button key={style} type="button" onClick={() => setSelectedStyle(style)} className={`rounded-full border px-4 py-2 text-[11px] font-bold transition ${selectedStyle === style ? "border-[#14856d] bg-[#14856d] text-white" : "border-[#0a2f29]/10 bg-[#f6faf7] text-[#526e67] hover:border-[#14856d]"}`}>{t(style)}</button>)}
+                  {journeyStyles.map((style) => <button key={style} type="button" disabled={isSending} onClick={() => { setSelectedStyle(style); clearDraft() }} aria-pressed={selectedStyle === style} className={`rounded-full border px-4 py-2 text-[11px] font-bold transition ${selectedStyle === style ? "border-[#14856d] bg-[#14856d] text-white" : "border-[#0a2f29]/10 bg-[#f6faf7] text-[#526e67] hover:border-[#14856d]"}`}>{t(style)}</button>)}
                 </div>
                 <input type="hidden" name="journeyStyle" value={selectedStyle} />
               </fieldset>
 
               <div className="grid gap-5 sm:grid-cols-2">
-                <label className="text-xs font-bold">{t("Your name")}<input required name="name" className="mt-2 w-full rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10" placeholder={t("How should we greet you?")} /></label>
-                <label className="text-xs font-bold">{t("Email address")}<input required type="email" name="email" className="mt-2 w-full rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10" placeholder="you@example.com" /></label>
-                <label className="text-xs font-bold">{t("Travel window")}<input name="dates" className="mt-2 w-full rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10" placeholder={t("Month or dates")} /></label>
+                <label className="text-xs font-bold">{t("Your name")}<input required name="name" maxLength={120} disabled={isSending} className="mt-2 w-full rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10" placeholder={t("How should we greet you?")} /></label>
+                <label className="text-xs font-bold">{t("Email address")}<input required type="email" name="email" maxLength={254} disabled={isSending} className="mt-2 w-full rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10" placeholder="you@example.com" /></label>
+                <label className="text-xs font-bold">
+                  {t("Travel window")}
+                  <input
+                    type="date"
+                    name="dates"
+                    disabled={isSending}
+                    className="mt-2 block w-full min-w-0 rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10"
+                  />
+                </label>
                 <label className="text-xs font-bold">{t("Travellers")}
-                  <select name="travellers" className="mt-2 w-full rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10">
+                  <select name="travellers" disabled={isSending} className="mt-2 w-full rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10">
                     {partySizes.map((size) => <option key={size} value={size}>{t(size)}</option>)}
                   </select>
                 </label>
               </div>
 
-              <label className="mt-5 block text-xs font-bold">{t("Tell us what would make it unforgettable")}<textarea required name="message" rows={5} className="mt-2 w-full resize-none rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal leading-6 outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10" placeholder={t("Places, pace, celebrations, interests—or simply the feeling you want...")} /></label>
+              <label className="mt-5 block text-xs font-bold">{t("Tell us what would make it unforgettable")}<textarea required name="message" rows={5} maxLength={2000} disabled={isSending} className="mt-2 w-full resize-none rounded-xl border border-[#0a2f29]/10 bg-[#f6faf7] px-4 py-3.5 font-normal leading-6 outline-none transition focus:border-[#14856d] focus:ring-4 focus:ring-[#14856d]/10" placeholder={t("Places, pace, celebrations, interests—or simply the feeling you want...")} /></label>
 
               <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="max-w-xs text-[10px] leading-5 text-[#789089]">{t("Your details are used only to help our local team respond to this trip enquiry.")}</p>
-                <button type="submit" className="rounded-full bg-[#0a2f29] px-7 py-3.5 text-xs font-black text-white transition hover:-translate-y-0.5 hover:bg-[#14856d]">{t("Send my journey note →")}</button>
+                <button type="submit" disabled={isSending} className="rounded-full bg-[#0a2f29] px-7 py-3.5 text-xs font-black text-white transition enabled:hover:-translate-y-0.5 enabled:hover:bg-[#14856d] disabled:opacity-60">{isSending ? t("Sending your journey note…") : t("Send my journey note →")}</button>
               </div>
-              {sent && <p role="status" className="mt-5 rounded-xl bg-[#dcf7e7] px-4 py-3 text-sm font-bold text-[#07614f]">{t("Thank you—your journey note is ready for our local team.")}</p>}
+              {draft && (
+                <div className="mt-5 rounded-xl bg-[#dcf7e7] p-4 text-[#07614f]">
+                  <p role="alert" className="text-sm font-semibold">{t("We couldn’t confirm your note was sent. Try again or open an email draft.")}</p>
+                  <p className="mt-2 text-xs [overflow-wrap:anywhere]">{t("To: {0}", contactDetails.email)}</p>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    <a ref={gmailLinkRef} href={draft.gmailHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#0a2f29] px-3 py-2 text-center text-sm font-semibold text-white hover:bg-[#14856d] focus-visible:outline-2 focus-visible:outline-offset-2">
+                      {t("Open in Gmail")} <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href={draft.emailHref} className="flex min-h-11 items-center justify-center rounded-lg border border-[#0a2f29]/20 bg-white px-3 py-2 text-center text-sm font-semibold hover:bg-[#f6faf7] focus-visible:outline-2 focus-visible:outline-offset-2">
+                      {t("Use email app")}
+                    </a>
+                  </div>
+                </div>
+              )}
             </form>
           </div>
         </div>
       </section>
+
+      <dialog
+        ref={successDialogRef}
+        aria-labelledby="journey-note-success"
+        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-[#0a2f29]/10 bg-white p-6 text-center text-[#0a2f29] shadow-xl backdrop:bg-[#041e2d]/65"
+      >
+        <span aria-hidden="true" className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-[#dcf7e7] text-xl text-[#07614f]">✓</span>
+        <h2 id="journey-note-success" className="text-xl font-bold">{t("Email sent successfully")}</h2>
+        <button type="button" onClick={() => successDialogRef.current?.close()} className="mt-5 min-h-11 rounded-full bg-[#0a2f29] px-6 py-2 text-sm font-semibold text-white hover:bg-[#14856d] focus-visible:outline-2 focus-visible:outline-offset-2">
+          {t("Close")}
+        </button>
+      </dialog>
 
       <TravellerFeedback />
 

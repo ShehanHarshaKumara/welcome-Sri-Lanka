@@ -43,13 +43,39 @@ function readStoredEntry(key: string): FeedbackEntry | null {
   return null
 }
 
+async function removeWithdrawnLocalReview(entries: FeedbackEntry[]) {
+  if (!globalThis.crypto?.subtle) return entries
+
+  // Match the withdrawn review without putting its name or message in the site bundle.
+  const start = Date.parse("2026-11-29T00:00:00+05:30")
+  const cutoff = Date.parse("2026-11-29T15:48:00Z")
+  const fingerprint = "c170fbba546bebc0017b406ad4da447225cde38db5a3458d6fbda8da2a4fe5de"
+  const candidates = entries.filter((entry) => {
+    const submitted = Date.parse(entry.created_at)
+    return entry.rating === 3 && submitted >= start && submitted < cutoff
+  })
+  const matches = await Promise.all(candidates.map(async (entry) => {
+    const identifyingText = JSON.stringify([entry.display_name, entry.message])
+    const bytes = new TextEncoder().encode(identifyingText)
+    const digest = await crypto.subtle.digest("SHA-256", bytes)
+    const hex = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("")
+    return hex === fingerprint ? entry : null
+  }))
+  const exactMatches = matches.filter((entry) => entry !== null)
+  if (exactMatches.length !== 1) return entries
+
+  const review = exactMatches[0]
+  localStorage.removeItem(storagePrefix + review.id)
+  return entries.filter((entry) => entry.id !== review.id)
+}
+
 export async function loadFeedback(): Promise<FeedbackEntry[]> {
   if (!supabase) {
     const entries = Object.keys(localStorage)
       .filter((key) => key.startsWith(storagePrefix))
       .map(readStoredEntry)
       .filter((entry) => entry !== null)
-    return latestFeedback(entries)
+    return latestFeedback(await removeWithdrawnLocalReview(entries))
   }
 
   const { data, error } = await supabase.from(table).select(columns)

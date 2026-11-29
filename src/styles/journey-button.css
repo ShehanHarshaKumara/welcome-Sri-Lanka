@@ -1,0 +1,98 @@
+.journey-button {
+  --journey-button-background: #fec195;
+  --journey-button-hover-border: #f3b182;
+  --journey-button-gradient: linear-gradient(85deg, #fec195, #fcc196, #fabd92, #fac097, #fac39c);
+  border-color: var(--journey-button-background);
+  background-color: var(--journey-button-background);
+  color: #181818;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  filter: drop-shadow(2px 2px 3px rgb(0 0 0 / 20%));
+}
+
+.journey-button--compact {
+  --journey-button-background: #0b5799;
+  --journey-button-hover-border: #79baff;
+  --journey-button-gradient: linear-gradient(85deg, #0b5799, #176aba, #0d4e93);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.journey-button:is(:hover, :focus-visible, :active) {
+  border-color: var(--journey-button-hover-border);
+  background-image: var(--journey-button-gradient);
+  background-size: 200% 100%;
+}
+
+.journey-button__leaf {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  fill: currentColor;
+  transform: rotate(var(--leaf-rest-angle));
+  filter: drop-shadow(2px 2px 3px rgb(0 0 0 / 50%));
+}
+
+.journey-button__leaf--right {
+  right: 0;
+  width: 25px;
+  transform-origin: top left;
+  filter: drop-shadow(2px 2px 3px rgb(0 0 0 / 30%));
+  --leaf-rest-angle: 10deg;
+  --leaf-start-angle: 10deg;
+  --leaf-sway-angle: -5deg;
+}
+
+.journey-button__leaf--inner-left {
+  left: 25px;
+  width: 12px;
+  transform-origin: top center;
+  --leaf-rest-angle: 10deg;
+  --leaf-sway-angle: 15deg;
+  --leaf-delay: 1s;
+}
+
+.journey-button__leaf--left {
+  left: 0;
+  width: 18px;
+  transform-origin: top center;
+  --leaf-rest-angle: -5deg;
+  --leaf-sway-angle: -5deg;
+  --leaf-duration: 2s;
+  --leaf-delay: 1s;
+}
+
+.journey-button--compact .journey-button__leaf--right {
+  width: 17px;
+}
+
+.journey-button--compact .journey-button__leaf--inner-left {
+  left: 15px;
+  width: 8px;
+}
+
+.journey-button--compact .journey-button__leaf--left {
+  width: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-button:is(:hover, :focus-visible, :active) {
+    animation: journey-button-gradient 2s ease-in-out infinite;
+  }
+
+  .journey-button:is(:hover, :focus-visible, :active) > .journey-button__leaf {
+    animation: journey-button-leaf var(--leaf-duration, 3s) cubic-bezier(.52, 0, .58, 1) var(--leaf-delay, 0s) infinite;
+  }
+}
+
+@keyframes journey-button-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes journey-button-leaf {
+  0%, 100% { transform: rotate(var(--leaf-start-angle, 0deg)); }
+  50% { transform: rotate(var(--leaf-sway-angle)); }
+}
