@@ -1,5 +1,37 @@
 # Welcome Sri Lanka
 
+Welcome Sri Lanka is the travel website for Lanka Ravana Tours. Explore destinations, compare tour packages, browse island experiences and photo galleries, or send an enquiry to plan a trip.
+
+[Visit the live website](https://welcome-sri-lanka.vercel.app/)
+
+## Website screenshots
+
+Each JPG shows the laptop and mobile layouts side by side. The previews use 1440 × 900 px laptop and 390 × 844 px mobile viewports.
+
+![Welcome Sri Lanka home page on laptop and mobile](Sri%20Lanka%20Website%20Images/Pages/home.jpg)
+
+| Page | First screen | Full page | Individual sections |
+| --- | --- | --- | --- |
+| Home | [Preview](Sri%20Lanka%20Website%20Images/Pages/home.jpg) | [Full page](Sri%20Lanka%20Website%20Images/Full%20Pages/home.jpg) | [Sections](Sri%20Lanka%20Website%20Images/Sections/home) |
+| Destinations | [Preview](Sri%20Lanka%20Website%20Images/Pages/destinations.jpg) | [Full page](Sri%20Lanka%20Website%20Images/Full%20Pages/destinations.jpg) | [Sections](Sri%20Lanka%20Website%20Images/Sections/destinations) |
+| Tours | [Preview](Sri%20Lanka%20Website%20Images/Pages/tours.jpg) | [Full page](Sri%20Lanka%20Website%20Images/Full%20Pages/tours.jpg) | [Sections](Sri%20Lanka%20Website%20Images/Sections/tours) |
+| Experiences | [Preview](Sri%20Lanka%20Website%20Images/Pages/experiences.jpg) | [Full page](Sri%20Lanka%20Website%20Images/Full%20Pages/experiences.jpg) | [Sections](Sri%20Lanka%20Website%20Images/Sections/experiences) |
+| Gallery | [Preview](Sri%20Lanka%20Website%20Images/Pages/gallery.jpg) | [Full page](Sri%20Lanka%20Website%20Images/Full%20Pages/gallery.jpg) | [Sections](Sri%20Lanka%20Website%20Images/Sections/gallery) |
+| Reach Us | [Preview](Sri%20Lanka%20Website%20Images/Pages/reach-us.jpg) | [Full page](Sri%20Lanka%20Website%20Images/Full%20Pages/reach-us.jpg) | [Sections](Sri%20Lanka%20Website%20Images/Sections/reach-us) |
+
+The 32 destination guides also have [page previews](Sri%20Lanka%20Website%20Images/Destination%20Guides/Pages) and [individual section images](Sri%20Lanka%20Website%20Images/Destination%20Guides/Sections).
+
+## Run locally
+
+The frontend uses React, TypeScript, Vite, and Tailwind CSS. From a local clone, install dependencies and start Vite. The development server uses port `8443` by default.
+
+```sh
+npm ci
+npm run dev
+```
+
+Use `npm run build` to generate the production site in `dist/`.
+
 ## Supabase setup
 
 1. Create a Supabase project, then open its **Connect** dialog.
