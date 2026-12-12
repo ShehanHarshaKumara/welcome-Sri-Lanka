@@ -1,5 +1,5 @@
 import { LANGUAGES, useLocale } from "./locale"
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import DestinationsPage from "./pages/DestinationsPage"
 import ExperiencesPage from "./pages/ExperiencesPage"
 import GalleryPage from "./pages/GalleryPage"
@@ -983,13 +983,36 @@ export default function App() {
       meta.setAttribute("content", t("Explore Sri Lanka's destinations, tours, experiences, and island stories with Lanka Ravana Tours."))
     })
   }, [page, t])
-  const mobileNavItems: Array<{ label: string; icon: string; target: Page }> = [
-    { label: "Home", icon: "⌂", target: "home" },
-    { label: "Places", icon: "⌖", target: "destinations" },
-    { label: "Tours", icon: "◇", target: "tours" },
-    { label: "Gallery", icon: "▧", target: "gallery" },
-    { label: "Contact", icon: "✦", target: "reach-us" },
+  const mobileNavItems: Array<{ label: string; target: Page; outline: string; detail: string }> = [
+    {
+      label: "Home", target: "home",
+      outline: "m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+      detail: "M9.5 21v-5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V21",
+    },
+    {
+      label: "Places", target: "destinations",
+      outline: "M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z",
+      detail: "M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z",
+    },
+    {
+      label: "Tours", target: "tours",
+      outline: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z",
+      detail: "M16 8l-2.5 5.5L8 16l2.5-5.5L16 8Z",
+    },
+    {
+      label: "Gallery", target: "gallery",
+      outline: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z",
+      detail: "M3 16l5-5 4 4 3-3 6 6 M16.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z",
+    },
+    {
+      label: "Contact", target: "reach-us",
+      outline: "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
+      detail: "m3.5 7.5 7.4 4.9a2 2 0 0 0 2.2 0l7.4-4.9",
+    },
   ]
+  const mobileNavIndex = mobileNavItems.findIndex((item) => item.target === page)
+  const mobileNavPosition = mobileNavIndex < 0 ? 0.5 : (mobileNavIndex + 0.5) / mobileNavItems.length
+  const mobileNavGradientId = useId()
   const [experienceSlide, setExperienceSlide] = useState(0)
   const [experiencePaused, setExperiencePaused] = useState(false)
   const [experienceInView, setExperienceInView] = useState(false)
@@ -2356,19 +2379,41 @@ export default function App() {
         </div>
       </footer>
 
-      <nav className={`mobile-app-nav ${page === "reach-us" ? "mobile-app-nav--glass" : ""}`} aria-label={t("Mobile app navigation")}>
+      <nav
+        className="mobile-app-nav pointer-events-none fixed inset-x-0 bottom-0 z-[90] isolate hidden grid-cols-5 max-md:grid"
+        style={{ "--mobile-nav-target-position": mobileNavPosition } as CSSProperties}
+        data-active={mobileNavIndex >= 0 ? "" : undefined}
+        aria-label={t("Mobile app navigation")}
+      >
+        <div className="mobile-app-nav__surface absolute inset-0 -z-10" aria-hidden="true" />
         {mobileNavItems.map((item) => {
           const isActive = page === item.target
+          const gradientId = `${mobileNavGradientId}-${item.target}`
           return (
             <button
               type="button"
               key={item.target}
-              className={isActive ? "is-active" : ""}
+              className="pointer-events-auto relative grid min-h-16 min-w-0 cursor-pointer content-center justify-items-center gap-1 px-1"
               aria-current={isActive ? "page" : undefined}
               onClick={() => showPage(item.target)}
             >
-              <span aria-hidden="true">{item.icon}</span>
-              <small>{t(item.label)}</small>
+              <span className="grid size-6 place-items-center" aria-hidden="true">
+                <span className="mobile-app-nav__icon grid place-items-center">
+                  <svg className={isActive ? "size-7" : "size-6"} data-icon={item.target} viewBox="0 0 24 24" fill="none" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                    <defs>
+                      <linearGradient id={gradientId} x1="12%" y1="0%" x2="82%" y2="100%">
+                        <stop offset="0%" stopColor="var(--mobile-icon-highlight)" />
+                        <stop offset="46%" stopColor="var(--mobile-icon-mid)" />
+                        <stop offset="100%" stopColor="var(--mobile-icon-shade)" />
+                      </linearGradient>
+                    </defs>
+                    <path className="mobile-app-nav__icon-depth" d={item.outline} transform="translate(.65 1.35)" />
+                    <path className="mobile-app-nav__icon-face" d={item.outline} fill={`url(#${gradientId}) currentColor`} />
+                    <path className="mobile-app-nav__icon-detail" d={item.detail} strokeWidth="1.55" />
+                  </svg>
+                </span>
+              </span>
+              <small className="max-w-full truncate text-[0.65rem] leading-tight font-semibold">{t(item.label)}</small>
             </button>
           )
         })}
